@@ -1,5 +1,7 @@
 # MAPF Splice
 
+[![CI](https://github.com/TSUNGYENTSAI/mapf-splice/actions/workflows/ci.yml/badge.svg)](https://github.com/TSUNGYENTSAI/mapf-splice/actions/workflows/ci.yml)
+
 **A reference architecture for inserting scoped MAPF recovery into a continuously running, asynchronous AMR fleet.**
 
 MAPF research usually ends when a solver returns collision-free synchronized
@@ -204,7 +206,7 @@ only to run the browser tests or capture media.
 ### Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/TSUNGYENTSAI/mapf-splice.git
 cd mapf-splice
 uv sync --frozen
 ```
@@ -239,9 +241,18 @@ The full suite:
 uv run pytest -q
 ```
 
+Static checks and package build:
+
+```bash
+uv run ruff check .
+uv build
+```
+
 The browser-based Story Display tests skip automatically when Node.js,
 Playwright, or Chromium are unavailable; every other test runs from a bare
-`uv sync` install.
+`uv sync` install. GitHub Actions runs those browser contracts separately with
+the required Playwright environment, in addition to the Python 3.11 and 3.12
+test matrix.
 
 ## How to read the replays
 
@@ -477,8 +488,10 @@ semantics before introducing vendor protocols and physical integration.
 - [Story capture storyboard](docs/storyboards/V0_1_CAPTURE_STORYBOARD.md)
 - [Story Display playback specification](docs/storyboards/V0_1_STORY_PLAYBACK_SPEC.md)
 - [Deterministic capture tooling](tools/story_media/README.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Vendored and external components
-retain their own notices in [NOTICE](NOTICE).
+Licensed under the [Apache License 2.0](LICENSE). Vendored and external
+components retain their own notices in
+[third-party notices](THIRD_PARTY_NOTICES.md).

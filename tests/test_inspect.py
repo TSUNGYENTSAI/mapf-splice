@@ -57,7 +57,10 @@ def test_inspector_validates_and_serves_only_selected_replay(tmp_path: Path) -> 
             story_css = response.read()
             assert b"splice-visual" in story_css
             assert b"adg-visual" in story_css
-            assert b"grid-template-columns:225px 36px 62px 36px 110px 94px 104px" in story_css
+            assert (
+                b"grid-template-columns:225px 36px 62px 36px 110px 94px 104px"
+                in story_css
+            )
         with urllib.request.urlopen(f"{base}/app.js") as response:
             app = response.read()
             assert b"dependencyGraph" in app

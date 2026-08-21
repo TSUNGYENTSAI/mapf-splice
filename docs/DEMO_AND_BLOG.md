@@ -1,4 +1,8 @@
-# Demo and Technical Article Plan
+# Demo and Technical Narrative
+
+Status: the v0.1 README narrative and replay-backed A-F story package are
+implemented and frozen. This document remains the communication contract for
+future corrections or revisions.
 
 ## Communication goal
 
@@ -9,15 +13,15 @@ The audience should understand the value proposition from a short animation:
 > synchronized recovery paths into an asynchronous fleet executor.
 
 The v0.1 deliverable is not merely a finished runtime and test suite. It is a
-clean set of visual assets, a concise README, and a technical article that
-explain how bounded local MAPF recovery can be integrated into a continuously
-operating asynchronous fleet. Runtime expansion stops here unless communication
-work reproduces a correctness defect in an existing contract.
+clean set of visual assets and a technical README narrative that explain how
+bounded local MAPF recovery can be integrated into a continuously operating
+asynchronous fleet. Runtime expansion stops here unless communication work
+reproduces a correctness defect in an existing contract.
 
 ## Narrative backbone
 
-README, animation, and article use the same six design problems in the same
-order:
+README, animation, and supporting documentation use the same six design
+problems in the same order:
 
 1. **From synchronized paths to executable actions.** A solver path is compiled
    into explicit move/wait actions, same-robot sequencing, and cross-robot

@@ -4,11 +4,29 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mapf-splice"
-version = "0.0.0"
-description = "On-demand MAPF deadlock recovery for continuous robot fleets"
+version = "0.1.0"
+description = "Reference architecture for scoped MAPF recovery in asynchronous AMR fleets"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
+authors = [{ name = "Tsung-Yen Tsai" }]
+keywords = [
+  "action-dependency-graph",
+  "amr",
+  "deadlock-recovery",
+  "fleet-management",
+  "mapf",
+  "robotics",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
   "jsonschema>=4,<5",
   "pillow>=10,<13",
@@ -20,6 +38,11 @@ dependencies = [
 recovery = [
   "numpy>=1.25,<3",
 ]
+
+[project.urls]
+Homepage = "https://github.com/TSUNGYENTSAI/mapf-splice"
+Repository = "https://github.com/TSUNGYENTSAI/mapf-splice"
+Issues = "https://github.com/TSUNGYENTSAI/mapf-splice/issues"
 
 [project.scripts]
 mapf-splice-render = "mapf_splice.render:main"
@@ -40,12 +63,26 @@ dev = [
 packages = ["src/mapf_splice"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"schemas/scenario.v0.1.schema.json" = "mapf_splice/schemas/scenario.v0.1.schema.json"
 "schemas/simulation-run.v0.2.schema.json" = "mapf_splice/schemas/simulation-run.v0.2.schema.json"
 "src/mapf_splice/_vendor/pypibt/LICENSE" = "mapf_splice/_vendor/pypibt/LICENSE"
 "src/mapf_splice/_vendor/pypibt/PROVENANCE.md" = "mapf_splice/_vendor/pypibt/PROVENANCE.md"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "schemas", "docs", "tests", "tools", "README.md", "LICENSE", "pyproject.toml"]
+include = [
+  "src",
+  "schemas",
+  "scenarios",
+  "validation",
+  "docs",
+  "tests",
+  "tools",
+  "CHANGELOG.md",
+  "README.md",
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -60,3 +97,6 @@ select = ["E", "F", "I", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # Vendored upstream PIBT is kept verbatim; do not reformat it to our rules.
 "src/mapf_splice/_vendor/**" = ["E", "F", "I", "UP", "N"]
+# These tests embed intentionally compact JavaScript programs passed to Node.
+"tests/test_web_browser.py" = ["E501"]
+"tests/test_web_playback.py" = ["E501"]

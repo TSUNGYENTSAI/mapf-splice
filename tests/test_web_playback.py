@@ -10,15 +10,14 @@ import pytest
 
 from mapf_splice.lifelong import LifelongRunConfig, run_lifelong_validation
 
-
 ROOT = Path(__file__).parents[1]
 PLAYBACK = ROOT / "src/mapf_splice/web_inspector/playback.js"
 CASES = ROOT / "validation/lifelong"
 
 
 def _missing_dependency(reason: str) -> None:
-    """Skip locally, but fail in CI so the JS contract is never silently unverified."""
-    if os.environ.get("CI"):
+    """Skip optional web tests unless their dedicated gate requires them."""
+    if os.environ.get("MAPF_SPLICE_REQUIRE_WEB_TESTS") == "1":
         pytest.fail(reason, pytrace=False)
     pytest.skip(reason)
 
