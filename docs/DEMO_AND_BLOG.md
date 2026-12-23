@@ -20,8 +20,8 @@ reproduces a correctness defect in an existing contract.
 
 ## Narrative backbone
 
-README, animation, and supporting documentation use the same six design
-problems in the same order:
+Animation and supporting documentation use the same six design problems in the same
+order. The README condenses them into one table:
 
 1. **From synchronized paths to executable actions.** A solver path is compiled
    into explicit move/wait actions, same-robot sequencing, and cross-robot
@@ -53,21 +53,19 @@ How to execute the result asynchronously
 
 ## README communication structure
 
-The README should ultimately use this order:
+The README is a front page that can be read in a few minutes. Details belong in
+the documents it links to; do not repeat them there. It uses this order:
 
-1. **Hero:** title, the one-sentence thesis above, and one 20–30 second four-
-   robot animation showing normal work, local cyclic risk, scoped recovery,
-   unrelated progress, ADG execution, and resumed work.
-2. **Why this project exists:** briefly state the gap between a bounded
-   synchronized solver output and a fleet with continuous tasks, rolling
-   authority, asynchronous execution, and live plan replacement.
-3. **Six feature sections:** each uses `Problem → Design response → 5–10 second
-   loop → one-sentence takeaway` and follows the narrative backbone.
-4. **One whole-system flow:** lifelong task stream → independent A* → rolling
-   normal authority → stable local risk → contain and confirm → scoped MAPF →
-   atomic splice → ADG-aware execution → lifelong operation.
-5. **Project positioning:** MAPF Splice is a reference integration pattern, not
-   another MAPF solver or a production fleet manager.
+1. **Hero:** title, one-sentence thesis, a short paragraph in plain words, and the
+   Story B animation.
+2. **The problem it solves:** one table with a row per integration question: the
+   question, the answer in one or two sentences, and a link to the recorded run.
+3. **How it works:** one flow from normal traffic through recovery and back, and the
+   Story G animation for successive recoveries.
+4. **Try it:** the commands that open the Inspector, and how to run the tests.
+5. **Limits:** what is simulated, assumed, and not guaranteed.
+
+Only Stories B and G are embedded. The other five are links.
 
 Long Inspector recordings, raw test matrices, field dumps, and benchmark
 dashboards do not belong in the README hero path. They remain reproducible
