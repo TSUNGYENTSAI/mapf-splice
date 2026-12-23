@@ -7,7 +7,8 @@ const {chromium}=require('playwright');
 const [baseUrl,outputRoot,storyList]=process.argv.slice(2);
 if(!baseUrl||!outputRoot||!storyList)throw new Error('usage: capture_browser.mjs BASE_URL OUTPUT_ROOT A,B,...');
 
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-features=Translate,MediaRouter','--disable-sync']});
+const channel=process.env.MAPF_SPLICE_BROWSER_CHANNEL||'chrome';
+const browser=await chromium.launch({...(channel==='playwright'?{}:{channel}),headless:true,args:['--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-features=Translate,MediaRouter','--disable-sync']});
 const context=await browser.newContext({viewport:{width:1440,height:810},deviceScaleFactor:1,locale:'en-US',timezoneId:'UTC',colorScheme:'light',reducedMotion:'reduce'});
 const page=await context.newPage();
 const problems=[];

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mapf-splice"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reference architecture for scoped MAPF recovery in asynchronous AMR fleets"
 readme = "README.md"
 requires-python = ">=3.11"

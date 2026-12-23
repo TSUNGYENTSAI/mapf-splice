@@ -111,6 +111,12 @@ uses probability `0.35` and one to three extra ticks. Generated release stops at
 tick 35. The selected stream creates sequential recovery incidents through
 ordinary task dispatch and runtime observation; no controller state is reset.
 
+Both four-robot cases add one task to the scenario with `extra_tasks`. In
+`four-robot-nonparticipant` it keeps R4 at work far away from the recovery. In
+`four-robot-successive-recoveries` it leads R4 into R1 while the robots of the first
+splice are still driving. v0.1.0 stops for good in that run: nothing moves after tick
+33.
+
 The three-robot cases need idle-robot relocation: R3 finishes on D2, the station
 that R1's next task needs, and has nothing else to do. With
 `"relocate_idle_robots": false` in the config the same runs stop with 4/5 tasks and
@@ -127,7 +133,8 @@ uv run mapf-splice-lifelong \
 ```
 
 Replace the config name with `three-robot-k4`, `three-robot-k5`,
-`three-robot-delayed`, `four-robot-nonparticipant`, or `safe-solver-failure`.
+`three-robot-delayed`, `four-robot-nonparticipant`,
+`four-robot-successive-recoveries`, or `safe-solver-failure`.
 The checked-in corpus verified these outcomes:
 
 | Case | Final tick | Tasks | Recoveries | Termination |
@@ -136,7 +143,8 @@ The checked-in corpus verified these outcomes:
 | three-robot K=4 | 77 | 5/5 | 3/3 | `COMPLETED_AND_DRAINED` |
 | three-robot K=5 | 77 | 5/5 | 3/3 | `COMPLETED_AND_DRAINED` |
 | deterministic delay | 108 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
-| four-robot non-participant | 35 | 4/4 | 1/1 | `COMPLETED_AND_DRAINED` |
+| four-robot non-participant | 45 | 5/5 | 1/1 | `COMPLETED_AND_DRAINED` |
+| four-robot successive recoveries | 50 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
 | solver max-timestep failure | 116 | 0/5 | 0/0 | `SAFE_RECOVERY_FAILURE` |
 
 Every row completed with zero aggregate invariant violations. Two independent

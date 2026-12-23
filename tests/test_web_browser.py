@@ -51,6 +51,7 @@ def test_all_stories_execute_in_a_real_browser_without_console_errors() -> None:
         "four-robot-nonparticipant.json",
         "three-robot-delayed.json",
         "random-k3-two-recoveries-seed615.json",
+        "four-robot-successive-recoveries.json",
     ]
     replays = {
         name.removesuffix(".json"): run_lifelong_validation(
@@ -76,7 +77,7 @@ const {chromium}=require('playwright');
   await page.goto(process.argv[1]);
   await page.waitForFunction(()=>window.__MAPF_SPLICE_STORY__?.sequence.length>0);
   const summaries={};
-  for(const id of ['A','B','C','D','E','F']){
+  for(const id of ['A','B','C','D','E','F','G']){
     await page.selectOption('#storySelect',id);
     await page.waitForFunction(expected=>window.__MAPF_SPLICE_STORY__?.storyId===expected&&window.__MAPF_SPLICE_STORY__.sequence.length>0,id);
     const summary=await page.evaluate(()=>{const api=window.__MAPF_SPLICE_STORY__,sequence=api.sequence;return {count:sequence.length,first:[sequence[0].kind,sequence[0].sourceFrames[0].tick,sequence[0].sourceFrames[0].checkpoint],terminal:[sequence.at(-1).kind,sequence.at(-1).sourceFrames.at(-1).tick,sequence.at(-1).sourceFrames.at(-1).checkpoint],gaps:sequence.filter(item=>item.kind==='montage-gap').length};});
@@ -101,6 +102,12 @@ const {chromium}=require('playwright');
       await page.locator('#storySlider').evaluate((slider,value)=>{slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}));},String(publication));
       if(await page.locator('.splice-visual[data-publication="true"]').count()!==1)throw new Error('Story D publication is not atomic');
       if((await page.textContent('.transaction-gate')).includes('✓'))throw new Error('Story D fabricated validation checkmarks');
+    }
+    if(id==='G'){
+      const at=async stage=>{const cursor=await page.evaluate(id=>window.__MAPF_SPLICE_STORY__.sequence.findIndex(item=>item.presentation.stageId===id),stage);await page.locator('#storySlider').evaluate((slider,value)=>{slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}));},String(cursor));return page.locator('.splice-member').evaluateAll(rows=>rows.map(row=>row.innerText.split(/\s*\n\s*/).join(' ')));};
+      summaries.gStates={first:await at('first-splice'),second:await at('second-splice'),done:await at('all-done')};
+      await at('second-deadlock');
+      if((await page.textContent('#logicalVisual')).includes('active non-participant'))throw new Error('Story G labels a participant as non-participant');
     }
     await page.locator('#storySlider').evaluate(slider=>{slider.value=slider.max;slider.dispatchEvent(new Event('input',{bubbles:true}));});
     if((await page.textContent('#play'))!=='Restart')throw new Error(`Story ${id} terminal control is not Restart`);
@@ -140,6 +147,24 @@ const {chromium}=require('playwright');
             147,
             "after-task-advance",
         ]
+        assert payload["summaries"]["gStates"] == {
+            "first": [f"{robot} plan v3 on its way" for robot in ("R1", "R2", "R3")],
+            "second": [
+                "R1 plan v3 replaced again",
+                "R2 plan v3 on its way",
+                "R3 plan v3 on its way",
+                "R1 plan v4 on its way",
+                "R4 plan v4 on its way",
+            ],
+            "done": [
+                "R1 plan v3 replaced again",
+                "R2 plan v3 arrived",
+                "R3 plan v3 arrived",
+                "R1 plan v4 arrived",
+                "R4 plan v4 arrived",
+                "R1 YIELD-0001 out of the way",
+            ],
+        }
         assert 0 <= payload["eOrder"][0] < payload["eOrder"][1]
         assert payload["cOrder"] == sorted(payload["cOrder"])
         # R4's "active non-participant" label is provenance-gated: absent in the

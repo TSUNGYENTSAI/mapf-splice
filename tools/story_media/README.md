@@ -6,6 +6,8 @@ capture bridge. It never parses story manifests or implements another timeline.
 
 Requirements: Node.js, Playwright with Chrome/Chromium, FFmpeg, and FFprobe.
 On Codex desktop, the script discovers the bundled Node runtime automatically.
+Elsewhere set `NODE_PATH` to the `node_modules` that contains Playwright, and
+`MAPF_SPLICE_BROWSER_CHANNEL=playwright` to use its Chromium instead of Chrome.
 
 ```bash
 uv run python tools/story_media/capture_story_media.py --all
@@ -16,7 +18,7 @@ uv run python tools/story_media/capture_story_media.py --verify-only
 
 Lossless frames, timing metadata, WebM, and MP4 remain in ignored `artifacts/`.
 The optimized GIFs, posters, and freeze manifest are copied into
-`docs/assets/story-media/v0.1/` only after a complete canonical A–F run.
+`docs/assets/story-media/v0.2/` only after a complete canonical A–G run.
 Story-specific fixed encoding scales preserve every emitted item and its
 controller-recorded relative timing while fitting the approved README duration;
 the exact scale and terminal loop hold are recorded in the freeze manifest.

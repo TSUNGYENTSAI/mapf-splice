@@ -2,7 +2,7 @@
 
 All notable changes to MAPF Splice are documented in this file.
 
-## Unreleased
+## 0.2.0 - 2026-12-23
 
 A recovery incident now ends when its splice is published.
 
@@ -28,6 +28,11 @@ A recovery incident now ends when its splice is published.
   help, instead of a silent wait.
 - An idle robot that blocks others is moved to a nearby free cell. Switch it off
   with `relocate_idle_robots=False`.
+
+- Story G and the `four-robot-successive-recoveries` case: a second recovery while
+  the first group is still driving, and an idle robot that makes room.
+- `extra_tasks` in validation configs. `four-robot-nonparticipant` uses it to keep R4
+  busy during the whole recovery; before, R4 was done two ticks after the splice.
 
 ### Removed
 

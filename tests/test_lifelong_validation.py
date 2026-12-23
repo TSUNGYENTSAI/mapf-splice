@@ -211,6 +211,22 @@ def test_four_robot_nonparticipant_stays_outside_recovery_and_progresses() -> No
     assert result.summary["termination_reason"] == "completed-and-drained"
 
 
+def test_extra_tasks_lead_to_a_second_recovery_before_the_first_arrival() -> None:
+    config = _config("four-robot-successive-recoveries.json")
+    result = run_lifelong_validation(config)
+    summary = result.summary
+    assert summary["termination_reason"] == "completed-and-drained"
+    assert summary["final_tick"] == 50
+    assert summary["tasks_completed"] == 5
+    assert summary["recoveries_installed"] == 2
+    assert summary["idle_robot_relocations"] == 1
+    json.dumps(config.stable_dict())
+    with pytest.raises(ValueError, match="T5 already exists"):
+        run_lifelong_validation(
+            replace(config, extra_tasks=config.extra_tasks + config.extra_tasks)
+        )
+
+
 def test_solver_failure_is_typed_safe_and_serializable() -> None:
     result = run_lifelong_validation(_config("safe-solver-failure.json"))
     assert result.summary["termination_reason"] == "safe-recovery-failure"

@@ -16,9 +16,9 @@ def _module():
     return module
 
 
-def test_story_media_contract_covers_a_through_f() -> None:
+def test_story_media_contract_covers_a_through_g() -> None:
     module = _module()
-    assert list(module.STORY_CASES) == list("ABCDEF")
+    assert list(module.STORY_CASES) == list("ABCDEFG")
     assert module.TARGET_MS["B"] == (20_000, 30_000)
     assert module.POSTER_CURSOR["F"] == -1
 

@@ -260,6 +260,7 @@ not authorize an implementation to choose different boundaries.
 | D | T18 `after-recovery-install` |
 | E | T36 `after-action-start` |
 | F | T147 `after-task-advance` |
+| G | T49 `after-task-advance` |
 
 ### Exact stage manifest
 
@@ -300,6 +301,16 @@ not authorize an implementation to choose different boundaries.
 | F later useful work | T48 `after-action-start` | T52 `after-action-start` |
 | F second recovery tail | T92 `after-action-start` | T95 `after-recovery-completion` |
 | F clean drain | T143 `after-action-start` | T147 `after-task-advance` |
+| G first deadlock | T18 `after-confirmation` | T18 `after-confirmation` |
+| G first splice | T18 `after-recovery-install` | T18 `after-recovery-install` |
+| G everybody drives | T19 `after-action-start` | T26 `after-action-start` |
+| G head-on | T27 `after-action-start` | T29 `after-preview` |
+| G second deadlock | T29 `after-confirmation` | T29 `after-confirmation` |
+| G second splice | T29 `after-recovery-install` | T29 `after-recovery-install` |
+| G both groups arrive | T30 `after-action-start` | T38 `after-task-advance` |
+| G R1 is in the way | T39 `after-action-start` | T46 `after-action-start` |
+| G R1 makes room | T46 `after-preview` | T48 `after-action-start` |
+| G all tasks done | T49 `after-task-advance` | T49 `after-task-advance` |
 
 Repeated source frames in A, C, and D emit distinct `explain` items. Repeated
 runtime anchors do not create duplicate runtime items.
@@ -476,13 +487,14 @@ lead-in; T16–34 are the incident window.
 | T17–18 | committed authority drains | `after-completions`, `after-action-start`, `after-preview` | show each tick and completion-driven movement; no confirmed-deadlock claim before confirmation |
 | T18 | quiescence and confirmation | `after-preview`, `after-confirmation` | hold quiescence 700 ms, then switch to authoritative confirmed graph and proposal paths |
 | T18 | atomic splice | `after-recovery-install` | versions R1–R3 v2→v3 and R4 v2→v2; hold 900 ms |
-| T19–33 | recovery admission and execution | `after-completions`, relevant `after-admission`, `after-action-start` for every tick | show grants, waiting, running actions, completions, remaining ticks, and all five recorded R4 move completions |
-| T34 | recovery completes | `after-completions`, `after-recovery-completion` | show terminal completion and incident release; hold 1,000 ms |
+| T19–33 | recovery admission and execution | `after-completions`, relevant `after-admission`, `after-action-start` for every tick | show grants, waiting, running actions, completions, remaining ticks, and R4 at work in every tick except T20 |
+| T34 | recovery completes | `after-completions`, `after-recovery-completion` | show the last replacement action; the incident already ended at T18; hold 1,000 ms |
 
 No tick from T12 through T34 may be absent. Prospective graph overlays are
 shown only from `after-preview` evidence. Confirmed graph overlays begin only at
-`after-confirmation`. R4's unchanged version and non-participant status are
-read from before/after replay frames, not constant strings.
+`after-confirmation`. R4's version across the splice and its non-participant status
+are read from before/after replay frames, not constant strings. R4 gets plan v3 at
+T21 with its next task, from ordinary dispatch.
 
 ## Story C — Detect, contain, then confirm
 
@@ -585,6 +597,24 @@ reservation remains. The replay also has top-level `termination_reason` and
 `final_tick`, but the browser does not convert those fields into a new typed
 `COMPLETED_AND_DRAINED` outcome. It must not require
 `frame.tick >= final_tick` when the last recorded tick is `final_tick - 1`.
+
+## Story G — Recover again before anyone arrives
+
+**Source:** `four-robot-successive-recoveries`.
+
+**Mode:** continuous runtime replay, T18 `after-confirmation` through T49
+`after-task-advance`, one frame per tick plus the frames that carry an incident or a
+splice.
+
+The logical view lists every recorded `recovery-install-succeeded` event up to the
+current frame. For each robot in it the view compares recorded plan versions and
+action states: `on its way` (the plan is current and has actions left), `replaced
+again` (a later plan took its place first), or `arrived`. An idle robot appears once
+its `task-assigned` event with `relocates_idle_robot` has been recorded. Its task is
+not counted in `tasks completed`.
+
+Activation fails unless the second splice precedes the first recorded recovery
+completion and all tasks are completed at the terminal frame.
 
 ## Physical, logical, overlay, and caption contract
 
@@ -739,7 +769,7 @@ nearby frame.
 - Playback emits every tick T12–34.
 - T17–18 drain frames appear before confirmation.
 - T19–33 each contain a recovery execution frame.
-- All five recorded R4 move completions appear during the incident.
+- R4 moves in every tick T12–33 except T20.
 - R4 unchanged-version text is produced by exact before/after comparison.
 
 ### Story C
@@ -773,6 +803,13 @@ nearby frame.
 - Both recovery completion events have distinct preceding execution windows.
 - The terminal clean-drain frame resolves exactly and displays drained task
   state.
+
+### Story G
+
+- Playback emits every tick T18–49.
+- The second splice precedes the first arrival.
+- Each robot is listed with the right state after both splices and at the end.
+- A participant is never labeled as an active non-participant.
 
 ### Evidence/schema tests
 

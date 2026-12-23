@@ -132,12 +132,13 @@ def load_lifelong_cases(config_dir: Path) -> dict[str, dict]:
     review_order = {
         "three-robot-k3": 0,
         "four-robot-nonparticipant": 1,
-        "three-robot-delayed": 2,
-        "random-k3-flow-seed590": 3,
-        "random-k3-one-recovery-seed202": 4,
-        "random-k3-two-recoveries-seed615": 5,
-        "random-k3-three-recoveries-seed213": 6,
-        "random-k3-four-recoveries-seed1043": 7,
+        "four-robot-successive-recoveries": 2,
+        "three-robot-delayed": 3,
+        "random-k3-flow-seed590": 4,
+        "random-k3-one-recovery-seed202": 5,
+        "random-k3-two-recoveries-seed615": 6,
+        "random-k3-three-recoveries-seed213": 7,
+        "random-k3-four-recoveries-seed1043": 8,
     }
     selected = []
     for path in paths:
@@ -147,6 +148,7 @@ def load_lifelong_cases(config_dir: Path) -> dict[str, dict]:
             in {
                 "three-robot-k3",
                 "four-robot-nonparticipant",
+                "four-robot-successive-recoveries",
                 "three-robot-delayed",
             }
             or config.randomize_initial_tasks

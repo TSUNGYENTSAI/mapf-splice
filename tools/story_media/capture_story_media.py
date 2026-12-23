@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import threading
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -16,8 +17,8 @@ from mapf_splice.lifelong import LifelongRunConfig, run_lifelong_validation
 
 ROOT = Path(__file__).parents[2]
 CASES = ROOT / "validation/lifelong"
-DEFAULT_OUTPUT = ROOT / "artifacts/story-media/v0.1"
-DOC_OUTPUT = ROOT / "docs/assets/story-media/v0.1"
+DEFAULT_OUTPUT = ROOT / "artifacts/story-media/v0.2"
+DOC_OUTPUT = ROOT / "docs/assets/story-media/v0.2"
 BUNDLED_MODULES = (
     Path.home()
     / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
@@ -29,6 +30,7 @@ STORY_CASES = {
     "D": "four-robot-nonparticipant",
     "E": "three-robot-delayed",
     "F": "random-k3-two-recoveries-seed615",
+    "G": "four-robot-successive-recoveries",
 }
 SLUGS = {
     "A": "paths-to-actions",
@@ -37,8 +39,9 @@ SLUGS = {
     "D": "atomic-splice",
     "E": "asynchronous-adg",
     "F": "lifelong-operation",
+    "G": "successive-recoveries",
 }
-POSTER_CURSOR = {"A": 3, "B": 12, "C": 8, "D": 2, "E": 5, "F": -1}
+POSTER_CURSOR = {"A": 3, "B": 12, "C": 8, "D": 2, "E": 5, "F": -1, "G": 16}
 TARGET_MS = {
     "A": (6000, 8000),
     "B": (20000, 30000),
@@ -46,6 +49,7 @@ TARGET_MS = {
     "D": (5000, 7000),
     "E": (6000, 8000),
     "F": (8000, 12000),
+    "G": (20000, 30000),
 }
 TERMINAL_HOLD_MS = {
     "A": 1000,
@@ -54,8 +58,9 @@ TERMINAL_HOLD_MS = {
     "D": 2500,
     "E": 1000,
     "F": 1000,
+    "G": 1000,
 }
-TIME_SCALE = {"A": 1.0, "B": 1.0, "C": 1.05, "D": 1.0, "E": 1.3, "F": 0.45}
+TIME_SCALE = {"A": 1.0, "B": 1.0, "C": 1.05, "D": 1.0, "E": 1.3, "F": 0.45, "G": 1.0}
 
 
 def sha256(path: Path) -> str:
@@ -265,7 +270,9 @@ def build_manifest(
                     / "playwright/package.json"
                 ).read_text()
             )["version"],
-            "chromium": "Google Chrome (Playwright channel)",
+            "chromium": (
+                f"{os.environ.get('MAPF_SPLICE_BROWSER_CHANNEL', 'chrome')} channel"
+            ),
             "ffmpeg": command_version(tools["ffmpeg"]),
         },
         "stories": {},
@@ -416,8 +423,7 @@ def main() -> None:
     thread.start()
     try:
         env = os.environ.copy()
-        module_root = BUNDLED_MODULES
-        env["NODE_PATH"] = str(module_root)
+        env.setdefault("NODE_PATH", str(BUNDLED_MODULES))
         subprocess.run(
             [
                 tools["node"],
@@ -434,11 +440,12 @@ def main() -> None:
         server.shutdown()
         server.server_close()
         thread.join()
-    for story_id in stories:
-        frames = output / f"story-{story_id.lower()}" / "frames"
-        for frame in sorted(frames.glob("*.png")):
-            normalize_png(frame)
-        encode_story(story_id, output / f"story-{story_id.lower()}", tools)
+    story_dirs = [output / f"story-{story_id.lower()}" for story_id in stories]
+    with ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
+        frames = [f for path in story_dirs for f in sorted(path.glob("frames/*.png"))]
+        list(pool.map(normalize_png, frames))
+    for story_id, story_dir in zip(stories, story_dirs, strict=True):
+        encode_story(story_id, story_dir, tools)
     manifest = build_manifest(output, replay_data, tools, stories)
     (output / "media-freeze.json").write_text(json.dumps(manifest, indent=2) + "\n")
     if stories == list(STORY_CASES) and output == DEFAULT_OUTPUT:

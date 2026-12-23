@@ -1,6 +1,6 @@
 # Demo and Technical Narrative
 
-Status: the v0.1 README narrative and replay-backed A-F story package are
+Status: the README narrative and replay-backed A-G story package are
 implemented and frozen. This document remains the communication contract for
 future corrections or revisions.
 
@@ -139,6 +139,17 @@ drawer.
 - **Takeaway:** robots return to normal dispatch and later incidents after a
   recovery is released.
 
+### Clip 7 — Recovery does not have to finish first
+
+- **Problem:** if a recovery lasts until its robots have arrived, nobody looks after
+  the next deadlock in the meantime.
+- **Visual:** first splice → R1 meets R4 head-on while R2 and R3 are still driving →
+  second splice for R1 and R4 only → everybody arrives → idle R1 makes room for R4.
+- **Takeaway:** an incident ends when its plans are published; recoveries follow each
+  other as often as traffic requires.
+- **Comparison:** v0.1.0 stops for good in the same run. Say so in words; do not
+  weaken the current kernel to stage it.
+
 ## Case roles and exploration gate
 
 The case corpus exists to produce clear visual evidence, not to increase stress
@@ -159,6 +170,7 @@ proof. Existing cases have these intended roles:
 | transactional splice | the same four-robot fixture and installation checkpoint |
 | delayed cross-robot ADG unlock | purpose-built `three-robot-delayed` fixture |
 | repeated lifelong recovery | random seed 615 |
+| second recovery before the first arrival, idle robot makes room | purpose-built `four-robot-successive-recoveries` fixture |
 | external-wait supporting evidence | random seed 1067 |
 
 The evidence predicates are strict:
@@ -224,24 +236,23 @@ state.
 
 ### Round-one fixture audit
 
-The frozen v0.1 media were made with the 0.1.0 kernel. Since then an incident ends
-at its splice. The story windows below exist unchanged in the current replays,
-except for the external wait, which moved to another seed.
+Since 0.2.0 an incident ends at its splice. The story windows of 0.1.0 still exist
+unchanged, except for the external wait, which moved to another seed.
 
 | Claim | Source and window | Result |
 | --- | --- | --- |
 | paths → executable actions | four-robot fixture, incident 1 at confirmation tick 18 | PASS: 3 synchronized paths → 33 move actions, 30 same-robot and 10 cross-robot dependencies |
-| local coordination | four-robot fixture, tick 16–34 | GAP: all core predicates pass, including R4 `v2 → v2` and 5 R4 completions; no task progress occurs after recovery because release stops after bootstrap |
+| local coordination | four-robot fixture, tick 16–34 | PASS: R4 `v2 → v2` across the splice, 18 R4 completions, and task progress after the recovery |
 | detect → contain → confirm | three-robot hero, tick 14–18 | PASS: stable/containment tick 16, quiescence/confirmation tick 18, prospective core/scope R1–R3, confirmed cyclic SCC R1–R2 |
 | transactional splice | four-robot fixture, tick 18 `after-confirmation → after-recovery-install` | PASS: R1–R3 change `v2 → v3` together; R4 remains `v2` |
 | delayed ADG unlock | three-robot delayed, `R2@3:2 → R1@3:2`, tick 33–36 | PASS: predecessor receives 2 extra ticks, completes at tick 36, successor starts at tick 36, no external wait |
 | lifelong continuation | seed 615 | PASS: recovery completions at ticks 26 and 95 with intervening task progress and clean drain |
+| successive recoveries | four-robot successive fixture, tick 18–49 | PASS: splices at ticks 18 and 29, first arrival at tick 32, idle R1 sent aside at tick 46, clean drain |
 | external wait support | seed 1067 | PASS supporting evidence: 5 external-wait ticks, each followed by a recovery grant or start |
 
-The delayed proof therefore requires no new delay seed. The four-robot fixture
-is already the correct local-scope and splice source; only the strict
-post-recovery task-progress predicate remains unresolved for using the same
-window as the complete README hero.
+The delayed proof therefore requires no new delay seed. The four-robot fixture is the
+local-scope and splice source and passes every strict predicate since it gives R4 a
+second task.
 
 Do not search for more recovery counts, larger fleets, random maps, concurrent
 incidents, global-MAPF comparisons, or throughput winners. A new case is kept

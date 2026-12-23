@@ -37,7 +37,7 @@ export const STORIES = {
       explainStep('running-context','Running context',[anchor(19,'after-action-start')],['robots[].active_action_ref','robots[].remaining_ticks'],'running-context','compiler','Independently timed actions now run under the compiled precedence.',900)
     ]
   }]},
-  B:{id:'B',title:'Local Recovery, Not Global Replanning',claim:'Only the affected robots enter recovery; normal work continues outside the scope.',caseId:'four-robot-nonparticipant',conclusion:'R1–R3 coordinated locally · R4 keeps its plan.',terminalFrame:anchor(34,'after-recovery-completion'),segments:[{
+  B:{id:'B',title:'Local Recovery, Not Global Replanning',claim:'Only the affected robots enter recovery; normal work continues outside the scope.',caseId:'four-robot-nonparticipant',conclusion:'R1–R3 coordinated locally · R4 keeps working.',terminalFrame:anchor(34,'after-recovery-completion'),segments:[{
     id:'local-recovery',playbackMode:'continuous',canonicalCheckpoint:'after-action-start',interval:{from:anchor(12,'after-action-start'),to:anchor(34,'after-recovery-completion')},selection:{visibleFields:graphFields,eventKinds:graphEvents,mandatoryCheckpoints:graphCheckpoints},stages:[
       runtimeStage('all-active','All robots active',anchor(12,'after-action-start'),anchor(13,'after-preview'),'prospective-scc','Four robots retain ordinary plan authority.'),
       runtimeStage('prospective','Prospective dependencies',anchor(14,'after-action-start'),anchor(15,'after-preview'),'prospective-scc','Recorded future dependencies form before containment.',{overlays:['prospective-edges']}),
@@ -45,7 +45,7 @@ export const STORIES = {
       runtimeStage('authority-drain','Committed authority drains',anchor(17,'after-completions'),anchor(18,'after-action-start'),'prospective-scc','Already committed actions finish before confirmation.',{overlays:['prospective-edges','affected-scope']}),
       runtimeStage('quiescence-confirmation','Quiescence & confirmation',anchor(18,'after-preview'),anchor(18,'after-confirmation'),'confirmed-scc','Quiescence precedes the authoritative confirmed wait-for graph.',{overlays:['affected-scope','confirmed-edges'],holds:[{at:anchor(18,'after-preview'),durationMs:700}]}),
       runtimeStage('atomic-splice','Atomic splice',anchor(18,'after-recovery-install'),anchor(18,'after-recovery-install'),'splice','Participant plans publish together; R4 is compared from exact frames.',{holds:[{at:anchor(18,'after-recovery-install'),durationMs:900}]}),
-      runtimeStage('recovery-execution','Recovery execution',anchor(19,'after-completions'),anchor(33,'after-action-start'),'execution','Admission, starts, completions, and remaining ticks come from each replay frame.'),
+      runtimeStage('recovery-execution','Recovery execution',anchor(19,'after-completions'),anchor(33,'after-action-start'),'execution','R1–R3 carry out their new plans while R4 finishes its task and starts the next one.'),
       runtimeStage('recovery-complete','Recovery completes',anchor(34,'after-completions'),anchor(34,'after-recovery-completion'),'execution','The incident ended at the splice. This event only records that the last replacement action is done.',{holds:[{at:anchor(34,'after-recovery-completion'),durationMs:1000}]})
     ]
   }]},
@@ -83,7 +83,21 @@ export const STORIES = {
     {id:'useful-work',label:'Later useful work',playbackMode:'montage',rate:1.5,canonicalCheckpoint:'after-action-start',interval:{from:anchor(48,'after-action-start'),to:anchor(52,'after-action-start')},selection:null},
     {id:'second-tail',label:'Second recovery tail',playbackMode:'montage',rate:1,canonicalCheckpoint:'after-action-start',interval:{from:anchor(92,'after-action-start'),to:anchor(95,'after-recovery-completion')},selection:null},
     {id:'clean-drain',label:'Clean drain',playbackMode:'montage',rate:2,canonicalCheckpoint:'after-action-start',interval:{from:anchor(143,'after-action-start'),to:anchor(147,'after-task-advance')},selection:null}
-  ].map(segment => ({...segment,selection:{visibleFields:['robots[].position','robots[].active_action_ref','robots[].remaining_ticks','robots[].plan_version','tasks[].status','tasks[].assigned_robot_id','deadlock.containment','confirmed_wait_for','recovery.state','recovery.installed_plan_versions','reservations'],eventKinds:['task-released','task-assigned','task-status-changed','plan-installed','action-completed','action-started','containment-started','confirmed-wait-for-built','recovery-install-succeeded','recovery-completed'],mandatoryCheckpoints:['after-completions','after-release','after-task-advance','after-action-start','after-preview','after-confirmation','after-recovery-install','after-recovery-completion']},stages:[runtimeStage(segment.id,segment.label,segment.interval.from,segment.interval.to,'lifecycle',segment.label)]}))}
+  ].map(segment => ({...segment,selection:{visibleFields:['robots[].position','robots[].active_action_ref','robots[].remaining_ticks','robots[].plan_version','tasks[].status','tasks[].assigned_robot_id','deadlock.containment','confirmed_wait_for','recovery.state','recovery.installed_plan_versions','reservations'],eventKinds:['task-released','task-assigned','task-status-changed','plan-installed','action-completed','action-started','containment-started','confirmed-wait-for-built','recovery-install-succeeded','recovery-completed'],mandatoryCheckpoints:['after-completions','after-release','after-task-advance','after-action-start','after-preview','after-confirmation','after-recovery-install','after-recovery-completion']},stages:[runtimeStage(segment.id,segment.label,segment.interval.from,segment.interval.to,'lifecycle',segment.label)]}))},
+  G:{id:'G',title:'Recover Again Before Anyone Arrives',claim:'A recovery ends when its plans are published, so the next one can start while the first group is still driving.',caseId:'four-robot-successive-recoveries',conclusion:'Splice → Drive on → Splice again → Make room → Done.',terminalFrame:anchor(49,'after-task-advance'),segments:[{
+    id:'successive-recoveries',playbackMode:'continuous',canonicalCheckpoint:'after-action-start',interval:{from:anchor(18,'after-confirmation'),to:anchor(49,'after-task-advance')},selection:{visibleFields:['robots[].position','robots[].plan_version','deadlock.containment','confirmed_wait_for'],eventKinds:['stable-scc-detected','quiescence-reached','confirmed-wait-for-built','recovery-install-succeeded'],mandatoryCheckpoints:['after-confirmation','after-recovery-install']},stages:[
+      runtimeStage('first-deadlock','First deadlock',anchor(18,'after-confirmation'),anchor(18,'after-confirmation'),'confirmed-scc','R1, R2, and R3 block each other. R4 is busy elsewhere.',{overlays:['affected-scope','confirmed-edges'],holds:[{at:anchor(18,'after-confirmation'),durationMs:1200}]}),
+      runtimeStage('first-splice','First splice',anchor(18,'after-recovery-install'),anchor(18,'after-recovery-install'),'splices','R1–R3 get new plans together. The incident is over now, long before they arrive.',{holds:[{at:anchor(18,'after-recovery-install'),durationMs:1800}]}),
+      runtimeStage('driving-on','Everybody drives',anchor(19,'after-action-start'),anchor(26,'after-action-start'),'splices','R1–R3 carry out their new plans. R4 finishes a task and takes the next one.'),
+      runtimeStage('head-on','Head-on',anchor(27,'after-action-start'),anchor(29,'after-preview'),'prospective-scc','R1 and R4 meet in one aisle. R2 and R3 are still driving on their new plans.',{overlays:['prospective-edges','affected-scope'],holds:[{at:anchor(27,'after-preview'),durationMs:1200}]}),
+      runtimeStage('second-deadlock','Second deadlock',anchor(29,'after-confirmation'),anchor(29,'after-confirmation'),'confirmed-scc','Confirmed while the first group is still on its way. Only R1 and R4 are involved.',{overlays:['affected-scope','confirmed-edges'],holds:[{at:anchor(29,'after-confirmation'),durationMs:1200}]}),
+      runtimeStage('second-splice','Second splice',anchor(29,'after-recovery-install'),anchor(29,'after-recovery-install'),'splices','R1 and R4 get new plans. R2 and R3 keep the ones from the first splice.',{holds:[{at:anchor(29,'after-recovery-install'),durationMs:1800}]}),
+      runtimeStage('both-groups','Both groups arrive',anchor(30,'after-action-start'),anchor(38,'after-task-advance'),'splices','Robots of both splices share the aisles under one set of reservations.'),
+      runtimeStage('parked','R1 is in the way',anchor(39,'after-action-start'),anchor(46,'after-action-start'),'splices','R1 has no work left and is parked on the cell that R4 has to reach.'),
+      runtimeStage('makes-room','R1 makes room',anchor(46,'after-preview'),anchor(48,'after-action-start'),'splices','The kernel sends the idle robot one cell aside.',{holds:[{at:anchor(46,'after-preview'),durationMs:1200}]}),
+      runtimeStage('all-done','All tasks done',anchor(49,'after-task-advance'),anchor(49,'after-task-advance'),'splices','R4 delivers. Nobody waits any more.',{holds:[{at:anchor(49,'after-task-advance'),durationMs:1200}]})
+    ]
+  }]}
 };
 
 export const STORY_C_PLAYBACK = STORIES.C;
@@ -173,6 +187,12 @@ function validateStorySpecific(story, sequence, terminal, replay) {
     if ((terminal.robots || []).some(robot => robot.active_action_ref || robot.remaining_ticks)) fail('Story F terminal has a running action');
     if ((terminal.reservations || []).length) fail('Story F terminal has reservations');
     if (!replay.termination_reason || replay.final_tick === undefined) fail('Story F termination metadata is absent');
+  }
+  if (story.id === 'G') {
+    const eventTicks = kind => [...new Set(replay.frames.flatMap(frame => frame.events || []).filter(event => event.kind === kind).map(event => event.tick))];
+    const [first,second] = eventTicks('recovery-install-succeeded'),[arrival] = eventTicks('recovery-completed');
+    if (!(first < second && second < arrival)) fail('Story G second splice does not precede the first arrival');
+    if ((terminal.tasks || []).some(task => task.status !== 'completed')) fail('Story G terminal tasks are not drained');
   }
 }
 

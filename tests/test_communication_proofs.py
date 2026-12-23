@@ -27,18 +27,17 @@ def _report(name: str, **changes):
     return report
 
 
-def test_four_robot_fixture_has_local_scope_proof_with_one_lifecycle_gap() -> None:
+def test_four_robot_fixture_proves_local_scope() -> None:
     report = _report("four-robot-nonparticipant.json")
     candidate = report["local_scope"][0]
     assert candidate["affected_scope"] == ["R1", "R2", "R3"]
     assert candidate["active_nonparticipants"] == ["R4"]
     assert candidate["versions_before"]["R4"] == 2
     assert candidate["versions_after"]["R4"] == 2
-    assert candidate["nonparticipant_move_completions"] == 5
+    assert candidate["nonparticipant_move_completions"] == 18
     assert candidate["unrelated_stable_cycles"] == 0
-    assert candidate["checks"]["post_recovery_task_progress"] is False
-    assert sum(not value for value in candidate["checks"].values()) == 1
-    assert candidate["strict_pass"] is False
+    assert all(candidate["checks"].values())
+    assert candidate["strict_pass"] is True
     splice = report["transactional_splice"][0]
     assert splice["participants"] == ["R1", "R2", "R3"]
     assert splice["nonparticipants"] == ["R4"]

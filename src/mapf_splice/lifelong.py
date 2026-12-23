@@ -8,7 +8,13 @@ from pathlib import Path
 from typing import Any
 
 from mapf_splice.delay import DeterministicDelaySchedule
-from mapf_splice.domain import ActionStatus, EdgeResource, TaskStatus, VertexResource
+from mapf_splice.domain import (
+    ActionStatus,
+    EdgeResource,
+    Task,
+    TaskStatus,
+    VertexResource,
+)
 from mapf_splice.replay import FrameRecorder, replay_json, validate_replay
 from mapf_splice.scenario import load_scenario
 from mapf_splice.simulation import DeterministicSimulator
@@ -23,6 +29,16 @@ class TerminationReason(StrEnum):
     SAFE_RECOVERY_FAILURE = "safe-recovery-failure"
     INVARIANT_VIOLATION = "invariant-violation"
     UNHANDLED_EXCEPTION = "unhandled-exception"
+
+
+@dataclass(frozen=True, slots=True)
+class ExtraTask:
+    """A task on top of the scenario's own ones, to bring about a certain event."""
+
+    id: str
+    release_tick: int
+    pickup_station_id: str
+    delivery_station_id: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,6 +57,7 @@ class LifelongRunConfig:
     randomize_initial_tasks: bool = False
     expect_drain: bool = True
     relocate_idle_robots: bool = True
+    extra_tasks: tuple[ExtraTask, ...] = ()
 
     def __post_init__(self) -> None:
         if self.release_until_tick < 0 or self.max_drain_ticks < 1:
@@ -62,9 +79,9 @@ class LifelongRunConfig:
         scenario_path = Path(value["scenario_path"])
         if not scenario_path.is_absolute():
             scenario_path = (path.parent / scenario_path).resolve()
+        extra_tasks = tuple(ExtraTask(**task) for task in value.get("extra_tasks", ()))
         return cls(
-            scenario_path=scenario_path,
-            **{k: v for k, v in value.items() if k != "scenario_path"},
+            **value | {"scenario_path": scenario_path, "extra_tasks": extra_tasks}
         )
 
     def stable_dict(self) -> dict[str, Any]:
@@ -367,6 +384,15 @@ def run_lifelong_validation(config: LifelongRunConfig) -> LifelongRunResult:
         config.randomize_initial_tasks,
     )
     simulator.task_stream.prepare_initial_tasks(simulator.world)
+    for extra in config.extra_tasks:
+        if extra.id in simulator.world.tasks:
+            raise ValueError(f"extra task {extra.id} already exists")
+        simulator.world.tasks[extra.id] = Task(
+            extra.id,
+            scenario.stations[extra.pickup_station_id],
+            scenario.stations[extra.delivery_station_id],
+            extra.release_tick,
+        )
     delay = scenario.data["execution"]["delay_schedule"]
     simulator.delay_schedule = DeterministicDelaySchedule(
         seed=config.delay_seed if config.delay_seed is not None else delay["seed"],

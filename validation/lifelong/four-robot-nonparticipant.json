@@ -8,5 +8,13 @@
   "delay_seed": 7719,
   "delay_probability": 0.0,
   "delay_minimum_extra_ticks": 1,
-  "delay_maximum_extra_ticks": 3
+  "delay_maximum_extra_ticks": 3,
+  "extra_tasks": [
+    {
+      "id": "T5",
+      "release_tick": 20,
+      "pickup_station_id": "P2",
+      "delivery_station_id": "D3"
+    }
+  ]
 }

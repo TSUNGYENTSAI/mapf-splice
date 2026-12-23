@@ -81,15 +81,15 @@ interval leading to the anchor.
 - **Primary subject:** map with R1–R3 scope halo and uncontained R4 motion.
 - **Required overlays:** four active robots; affected scope R1–R3; R4 as active
   non-participant; R1–R3 `v2 → v3`; R4 `v2 → v2`; recovery state.
-- **Required text:** `R1–R3 coordinated locally · R4 keeps its plan`.
+- **Required text:** `R1–R3 coordinated locally · R4 keeps working`.
 - **Hide:** raw action refs, full ADG, reservation rows, checkpoint names, task
   metadata unrelated to active role.
 - **Key frames:** Before `T16 after-preview`; Transition `T18
   after-recovery-install`; After `T34 after-recovery-completion`.
-- **End state:** recovery completed; R4 has five visible completions during the
-  incident. Post-recovery task progress remains a known hero-tail gap.
-- **README takeaway:** the unaffected robot keeps its plan and never enters the
-  MAPF problem.
+- **End state:** recovery completed; R4 has moved in every tick except T20, in which
+  it changes from its first task to the second.
+- **README takeaway:** the unaffected robot keeps working and never enters the MAPF
+  problem.
 - **Blog topic:** local planning with global safety arbitration.
 
 ## Clip C — Detect, contain, then confirm
@@ -170,6 +170,25 @@ interval leading to the anchor.
 - **End state:** two completed recoveries and all released work drained.
 - **README takeaway:** recovery returns robots to normal dispatch and later work.
 - **Blog topic:** incident release and sequential recovery identity.
+
+## Clip G — Recover again before anyone arrives
+
+- **Title:** Recover Again Before Anyone Arrives
+- **Design problem:** a recovery that lasts until arrival is blind to the next
+  deadlock.
+- **Source replay:** `four-robot-successive-recoveries`
+- **Window:** tick 18–49, continuous.
+- **Target duration:** 20–30 seconds.
+- **Primary subject:** map with both groups; one card per splice in the logical rail.
+- **Required overlays:** affected scope R1–R3, then R1 and R4; per robot whether its
+  plan is still in use, replaced again, or done; the idle robot that is sent aside.
+- **Required text:** `Splice → Drive on → Splice again → Make room → Done`.
+- **Hide:** action refs, ADG, reservation rows.
+- **Key frames:** `T18 after-recovery-install`; `T27 after-preview`; `T29
+  after-recovery-install`; `T46 after-preview`; `T49 after-task-advance`.
+- **End state:** five tasks done, two splices, one idle robot moved by one cell.
+- **README takeaway:** recoveries follow each other as often as traffic requires.
+- **Blog topic:** why the end of an incident is the publication, not the arrival.
 
 ## Media-freeze record
 

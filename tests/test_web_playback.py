@@ -156,6 +156,7 @@ def production_replays(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Pa
         "D": "four-robot-nonparticipant.json",
         "E": "three-robot-delayed.json",
         "F": "random-k3-two-recoveries-seed615.json",
+        "G": "four-robot-successive-recoveries.json",
     }
     paths = {}
     generated = {}
@@ -194,6 +195,7 @@ def test_all_production_story_manifests_activate_and_end_exactly(
         "D": [18, "after-recovery-install"],
         "E": [36, "after-action-start"],
         "F": [147, "after-task-advance"],
+        "G": [49, "after-task-advance"],
     }
     for story_id, terminal in expected.items():
         result = _story_result(
@@ -228,11 +230,13 @@ def test_story_b_continuity_execution_and_r4_evidence(
     result = _story_result(
         "B",
         production_replays["B"],
-        "(()=>{const ticks=[...new Set(runtime.map(item=>item.sourceFrames[0].tick))],before=replay.frames.find(frame=>frame.tick===18&&frame.checkpoint==='after-confirmation'),after=replay.frames.find(frame=>frame.tick===18&&frame.checkpoint==='after-recovery-install'),r4Completions=runtime.filter(item=>item.sourceFrames[0].tick>=15).flatMap(item=>item.sourceFrames[0].events).filter(event=>event.kind==='action-completed'&&event.robot_id==='R4').map(event=>event.action_ref.label);return {ticks,execution:[...Array(15)].every((_,offset)=>runtime.some(item=>item.sourceFrames[0].tick===19+offset&&(item.sourceFrames[0].robots.some(robot=>robot.active_action_ref)||item.sourceFrames[0].events.some(event=>['action-completed','recovery-admission-evaluated','recovery-prefix-granted'].includes(event.kind))))),r4Completions:[...new Set(r4Completions)],r4Versions:[before.robots.find(robot=>robot.robot_id==='R4').plan_version,after.robots.find(robot=>robot.robot_id==='R4').plan_version],confirmationIndex:runtime.findIndex(item=>item.sourceFrames[0].events.some(event=>event.kind==='confirmed-wait-for-built')),quiescenceIndex:runtime.findIndex(item=>item.sourceFrames[0].events.some(event=>event.kind==='quiescence-reached'))};})()",
+        "(()=>{const ticks=[...new Set(runtime.map(item=>item.sourceFrames[0].tick))],before=replay.frames.find(frame=>frame.tick===18&&frame.checkpoint==='after-confirmation'),after=replay.frames.find(frame=>frame.tick===18&&frame.checkpoint==='after-recovery-install'),r4Completions=runtime.filter(item=>item.sourceFrames[0].tick>=15).flatMap(item=>item.sourceFrames[0].events).filter(event=>event.kind==='action-completed'&&event.robot_id==='R4').map(event=>event.action_ref.label);return {ticks,execution:[...Array(15)].every((_,offset)=>runtime.some(item=>item.sourceFrames[0].tick===19+offset&&(item.sourceFrames[0].robots.some(robot=>robot.active_action_ref)||item.sourceFrames[0].events.some(event=>['action-completed','recovery-admission-evaluated','recovery-prefix-granted'].includes(event.kind))))),r4Completions:[...new Set(r4Completions)],r4Moving:[...new Set(runtime.map(item=>item.sourceFrames[0]).filter(frame=>frame.checkpoint==='after-action-start'&&frame.robots.find(robot=>robot.robot_id==='R4').active_action_ref).map(frame=>frame.tick))],r4Versions:[before.robots.find(robot=>robot.robot_id==='R4').plan_version,after.robots.find(robot=>robot.robot_id==='R4').plan_version],confirmationIndex:runtime.findIndex(item=>item.sourceFrames[0].events.some(event=>event.kind==='confirmed-wait-for-built')),quiescenceIndex:runtime.findIndex(item=>item.sourceFrames[0].events.some(event=>event.kind==='quiescence-reached'))};})()",
     )
     assert result["ticks"] == list(range(12, 35))
     assert result["execution"] is True
-    assert len(result["r4Completions"]) == 5
+    # R4 works all the time, except for the tick in which it changes its task.
+    assert result["r4Moving"] == [tick for tick in range(12, 34) if tick != 20]
+    assert len(result["r4Completions"]) == 18
     assert result["r4Versions"] == [2, 2]
     assert 0 <= result["quiescenceIndex"] < result["confirmationIndex"]
 
@@ -254,6 +258,21 @@ def test_story_e_handoff_uses_recorded_action_state(
     )
     assert completion < started
     assert [row[4] for row in result["rows"] if row[0:2] == [33, "after-action-start"]] == [3]
+
+
+def test_story_g_recovers_again_and_moves_the_idle_robot(
+    production_replays: dict[str, Path],
+) -> None:
+    result = _story_result(
+        "G",
+        production_replays["G"],
+        "(()=>{const events=[...new Map(replay.frames.flatMap(frame=>frame.events).map(event=>[event.sequence,event])).values()],of=kind=>events.filter(event=>event.kind===kind);return {ticks:[...new Set(runtime.map(item=>item.sourceFrames[0].tick))],stages:[...new Set(sequence.map(item=>item.presentation.stageId))],splices:of('recovery-install-succeeded').map(event=>[event.tick,event.details.versions]),arrivals:of('recovery-completed').map(event=>event.tick),relocated:of('task-assigned').filter(event=>event.details.relocates_idle_robot).map(event=>[event.tick,event.robot_id])};})()",
+    )
+    assert result["ticks"] == list(range(18, 50))
+    assert len(result["stages"]) == 10
+    assert result["splices"] == [[18, "R1@3,R2@3,R3@3"], [29, "R1@4,R4@4"]]
+    assert result["arrivals"] == [33, 38]
+    assert result["relocated"] == [[46, "R1"]]
 
 
 def test_story_f_montage_windows_gaps_and_terminal_state(
