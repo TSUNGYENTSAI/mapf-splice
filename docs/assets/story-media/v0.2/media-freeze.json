@@ -1,10 +1,10 @@
 {
   "schema_version": "story-media-freeze.v1",
-  "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
+  "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
   "viewport": {
     "width": 1440,
     "height": 810,
-    "device_scale_factor": 1
+    "device_scale_factor": 2
   },
   "tool_versions": {
     "node": "v24.21.0",
@@ -16,8 +16,8 @@
     "A": {
       "story_id": "A",
       "case_id": "four-robot-nonparticipant",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "b616918ea66578b1f8f162aa350c658bca8a05f4dfb4475507a2daa7594ce394",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "758b33a869f5b7710819ddd9005304d299fbda3d31bef3578cc04bf4b0338059",
       "first_item": {
         "kind": "explain",
         "tick": 18,
@@ -55,10 +55,10 @@
         "mp4": "story-a.mp4"
       },
       "output_sha256": {
-        "poster": "74a86bda99b4165297d20512b9d13783eec7448beda6abd3df65bdc5c8577449",
-        "gif": "e96eb356f07a9349b65e75aebd2fc70ee8b35d86bbdc15f8d8366b5729f1f237",
-        "webm": "6e03c8eb1a40f10ce7ebcd0afcd62437e924e7e2f8ad68db63cc80f5bf1a893a",
-        "mp4": "be6e1d9f721d88173de895f82b1609dd7422a6b22a77391271dc30fbd87fe82e"
+        "poster": "9fe74393df424f44c665c39ff68088d2517c6d8df43b03041e3c42442e118e40",
+        "gif": "ad5ff1370409ed9569942b8a5a8eb94e157752f189d9dbc812dbaf058e49f05f",
+        "webm": "267d5894e24bda46f3c31028dad4e7bd2b2e0494585138e5107812593f67532e",
+        "mp4": "a805892ac17a356d420db06a3510aa6cb65bb521a1d42fe77564a72ffcdda9e9"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "export-view compact overview"
@@ -66,8 +66,8 @@
     "B": {
       "story_id": "B",
       "case_id": "four-robot-nonparticipant",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "b616918ea66578b1f8f162aa350c658bca8a05f4dfb4475507a2daa7594ce394",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "758b33a869f5b7710819ddd9005304d299fbda3d31bef3578cc04bf4b0338059",
       "first_item": {
         "kind": "runtime",
         "tick": 12,
@@ -105,10 +105,10 @@
         "mp4": "story-b.mp4"
       },
       "output_sha256": {
-        "poster": "d0b869c5d8b2e2fd19a6ec361a05c6b523392bce561c22207ef3ef9cb08a38b2",
-        "gif": "f8ad6feaee7a229a15afc3264edea52485c9d7d2f305cb99528de3a455ff1f52",
-        "webm": "7b34aba849d2f05619cc66282c50eaedc1c80895c1a4f35285186388c1f265fa",
-        "mp4": "dd879f3c96ea65c5d1f34f65d9a7b83c0bb19c90531034e646bb8ae6280007c7"
+        "poster": "4759f12c6786b18495e4330851c96920b922f9432c1028c7fa965b6f6323dd40",
+        "gif": "130e85e9dc47aa4601f038665b303c417cc7423d81630c0b5617c5ebf13e3e6b",
+        "webm": "32ef069f8a23b764ccaa0e361d1226dab423850452dad76f16ae98dc0776f0ca",
+        "mp4": "3f1d003d1c29d803b62db0396a2fef8d7b42e20db878f74d56a30acaf09853c9"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "exact emitted-item seeking"
@@ -116,8 +116,8 @@
     "C": {
       "story_id": "C",
       "case_id": "three-robot-k3",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "ae0c84d05f5790f7410f70579c15329988c3b59e5af853183aab450201481aef",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "53894a296de8c86e840e6e57e8073bfa07dc243cd90f6607c7a6a0b956e84354",
       "first_item": {
         "kind": "runtime",
         "tick": 14,
@@ -155,10 +155,10 @@
         "mp4": "story-c.mp4"
       },
       "output_sha256": {
-        "poster": "8fa20fc4a662bc10602cd7bbe9640b5abb9d2510a8fb48f55d35e394bb09b459",
-        "gif": "8f936f4618781376b6ae085d71b6fcd097d7da09dce95226cb86eb618c495b65",
-        "webm": "eb8074c576038018a22e85d0ccd844f16d3abee147f5c436692b4e7e3a2b30f2",
-        "mp4": "9a58a6fad6cd5a79d7c9484393b46aeafa6cf6ba1832f92d47cf5ee5b73a497e"
+        "poster": "e307fb0cf56506da882563699c1b4112093ae507f9080cae5d62e05d6db9f9e6",
+        "gif": "c8001abab24a5d33add3f32e133b09fb060c9aad47719c893a8d558e3e0a3b06",
+        "webm": "539a4d5de93bb87781d7df5ce769f909dec336b0d4377412f9303361fe4d0052",
+        "mp4": "08c4a335a7822292483205f227127ce2b4c56bb3883ca1246651f371b000a733"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "exact emitted-item seeking"
@@ -166,8 +166,8 @@
     "D": {
       "story_id": "D",
       "case_id": "four-robot-nonparticipant",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "b616918ea66578b1f8f162aa350c658bca8a05f4dfb4475507a2daa7594ce394",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "758b33a869f5b7710819ddd9005304d299fbda3d31bef3578cc04bf4b0338059",
       "first_item": {
         "kind": "explain",
         "tick": 18,
@@ -205,10 +205,10 @@
         "mp4": "story-d.mp4"
       },
       "output_sha256": {
-        "poster": "4d9362b73a7bcc5bf9f45da258907f8e8f148e8bf010de8838f76bf5e8781b72",
-        "gif": "76f927b66c7eb80b89a7e9fb23730d480d58acf59ea64b7b5c3288ec7350c32d",
-        "webm": "22fdb4507d070172c7b9f1ecfcba9475e0e444f50f904d288185a903347089ef",
-        "mp4": "7a4dec62135126808b7c086bcd5f22bbb92f6fb3212e27332f31420914ba740d"
+        "poster": "1fae67214e0c05d1148af88ada3be75710321958ecc0f94fc18bfef94553a43a",
+        "gif": "ca2e689d38318078314dbed041c021b5cc85c342e9b520ea3f7644d90f49d962",
+        "webm": "ee4d1c73b8dc6d6735ee8eb81d2c9581da3d6a320690eb2b6527ceea6fadf9c1",
+        "mp4": "1853249008b2f16461fe5fe51df375258a80b42cc287d413c79048b80ca53ee8"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "exact emitted-item seeking"
@@ -216,8 +216,8 @@
     "E": {
       "story_id": "E",
       "case_id": "three-robot-delayed",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "029369542d9415902602e2e87cc88987d2b3937ae551a7db3faefa90066a4838",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "fabe135f82674ad7b7a725072b378475c894de1da510bdaa3d4daf933a4e82f7",
       "first_item": {
         "kind": "runtime",
         "tick": 33,
@@ -255,10 +255,10 @@
         "mp4": "story-e.mp4"
       },
       "output_sha256": {
-        "poster": "856717f594bb2de88202263892b631df626090b6386e25e30dc0e55f49dcd866",
-        "gif": "a98ac4140ee2aae06c9a5178ca786190622aa2eb547e9de547257f157f017287",
-        "webm": "db23053b30713ecd119993db1e99d44284cf382e1237e86beb36539571b38826",
-        "mp4": "2e20e8339746081ba3954adf99dcec4721d313ce99ff54a8b4cbebb3cca6d882"
+        "poster": "e545e3d4403e0fb1bd534c398f8e4ae93c2f19a287624dc0d5b21f3b163ce5be",
+        "gif": "f4ee99d8c89ac1398527303ccda3105ceb10c341247910c77d6dcbde36955057",
+        "webm": "21a90e34adfb9af88d522b207e373eddf94dfa8ae366853d2ccfb6671b672a4d",
+        "mp4": "fb09be58405d4e431211df69add5da5af1cd8231979a5e6620ab1b2fc1002a0d"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "exact emitted-item seeking"
@@ -266,8 +266,8 @@
     "F": {
       "story_id": "F",
       "case_id": "random-k3-two-recoveries-seed615",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "f4fdf73e8acf6f5654bbf830dcdc66ed1b089f685c60628d1b2eb1c790dae577",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "bf8c5017d53c4eb99810039d6a6d34403655a7dcd365503ec0e7c0dbc8c2d16d",
       "first_item": {
         "kind": "runtime",
         "tick": 6,
@@ -305,10 +305,10 @@
         "mp4": "story-f.mp4"
       },
       "output_sha256": {
-        "poster": "4ce25020b153c0415559eda202fdd8ab762d3a1e4e0379e7ff45e67c2b75fa66",
-        "gif": "8fd3d180d957a02733d2e19b838fd86d807440ad2468bd64d70f7c565b3d02ff",
-        "webm": "36f3a4afa26c8fcbbf94b4976ee9ca002ba1a345259b285d6a3eb35478658608",
-        "mp4": "4d8f7340a4394b79ef15cfdfada44bd5b279431eedbe5ac14f3900b794baa13a"
+        "poster": "3537c98fdc83c3922afa9071c17ffca6e15a093df9e0eba100bcc4025dade0f0",
+        "gif": "5dd8ea083cb60c2804f1b70d61e4a55a472236939124212d7e658666d99260dd",
+        "webm": "75ef1f8fd61a722f1feeabf32dadd1cb3b9aa014ba73029c24a16e5717b9dbd6",
+        "mp4": "c093589faa86c6dfd1afc468a0b4964b8003b490986673037ec9ff1cda3bce5b"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "five labeled montage gaps"
@@ -316,8 +316,8 @@
     "G": {
       "story_id": "G",
       "case_id": "four-robot-successive-recoveries",
-      "source_commit": "cf2ebba3ec02926dbed2e7675c96bd29772d4885",
-      "replay_sha256": "5e8250d2b2130ec114af7ac49725481178becb92c26af3afb08b08872fa5cb8e",
+      "source_commit": "8becb779b1280c251b12186e160ac6a1008d22e8",
+      "replay_sha256": "06233cc5a02f5637317655b65d510ef24ff86c5b61d032b381cc606bd6bf91e7",
       "first_item": {
         "kind": "runtime",
         "tick": 18,
@@ -355,10 +355,10 @@
         "mp4": "story-g.mp4"
       },
       "output_sha256": {
-        "poster": "b1db64ce6591fc8dc9350b318137646cc1ae331c589c2aa3430ef1ea5a8e5401",
-        "gif": "8e50567e5d6ae18bd7ce975fd687da178db6d200af0921b54d41f02bc4505261",
-        "webm": "11c9bb81dd2d0bb6527a27b56b3e5ee62c6d2d2009266ea70c36a3f45d8df61d",
-        "mp4": "4caa94d6d23fe53a6be01d05c6b56529114b741720bec55b1839d784bc13109d"
+        "poster": "cd702406dbb5b76d640a6120d6265b1611a484edefa6cba55dedb3e29823c2ed",
+        "gif": "358201d4b86dcd5e04be1bc61bdaec188b527d6cbaff50d7c6c93332634787c3",
+        "webm": "1a11486d3a422ffa58ccdfd70d44fab6025f603e81f4abebb2631acf8c4fc8a9",
+        "mp4": "62b85d1924e5f340c3b0885fd5bd6459bfec13866ce87d29533ad8a90dbd181a"
       },
       "intentional_checkpoint_suppression": "production emitted sequence; no capture-side selection",
       "capture_choreography": "exact emitted-item seeking"
