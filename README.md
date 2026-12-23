@@ -16,6 +16,16 @@ speed. The rest of the fleet keeps working.
 R1–R3 block each other and get new plans together. R4 is not part of the group: it
 finishes its task and takes the next one.
 
+<p align="center">
+  <a href="https://youtu.be/ldbatjyPOHA"><img src="docs/assets/film.png" width="100%" alt="The film: Beyond MAPF, a planning and execution framework for robot fleets. Opens on YouTube."></a>
+</p>
+
+**[Watch the film](https://youtu.be/ldbatjyPOHA)** (under 5 minutes, English): which
+robots plan together, how a timetable becomes an order of actions, how plans are
+replaced while the fleet is running, and what is still missing. The
+[30-second short](https://youtube.com/shorts/F3_LfxbWa0I) shows why hand-written rules
+for giving way are not enough.
+
 ## The problem it solves
 
 A MAPF solver returns synchronized, collision-free paths. A running fleet still has

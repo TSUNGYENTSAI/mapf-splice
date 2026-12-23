@@ -56,8 +56,9 @@ How to execute the result asynchronously
 The README is a front page that can be read in a few minutes. Details belong in
 the documents it links to; do not repeat them there. It uses this order:
 
-1. **Hero:** title, one-sentence thesis, a short paragraph in plain words, and the
-   Story B animation.
+1. **Hero:** title, one-sentence thesis, a short paragraph in plain words, the
+   Story B animation, and one picture that links to the film on YouTube. The short is
+   a text link.
 2. **The problem it solves:** one table with a row per integration question: the
    question, the answer in one or two sentences, and a link to the recorded run.
 3. **How it works:** one flow from normal traffic through recovery and back, and the
