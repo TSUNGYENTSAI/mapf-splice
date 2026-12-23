@@ -35,16 +35,17 @@ to answer these questions:
 flowchart LR
     A["Normal traffic"]
     B["Hold the group,<br/>let granted<br/>moves finish"]
-    C{"Still<br/>deadlocked?"}
-    D["Plan the group<br/>with MAPF"]
-    E["Replace its<br/>plans together"]
+    C["Plan the group<br/>with MAPF"]
+    D["Replace its<br/>plans together"]
+    X["&emsp;&emsp;&emsp;&emsp;&emsp;"]
 
-    A -- stable cycle ahead --> B
-    B --> C
-    C -- No --> A
-    C -- Yes --> D
-    D --> E
-    E --> A
+    A -- stable cycle --> B
+    B -- cycle gone --> A
+    B -- deadlock --> C
+    C --> D
+    D --> A
+    D ~~~ X
+    style X fill:none,stroke:none
 ```
 
 The kernel is deterministic and does not depend on a certain solver or on the
