@@ -17,6 +17,7 @@ uv run python tools/story_media/capture_story_media.py --verify-only
 ```
 
 Lossless frames, timing metadata, WebM, and MP4 remain in ignored `artifacts/`.
+The layout is 1440 × 810; frames, WebM, and MP4 have twice that resolution.
 The optimized GIFs, posters, and freeze manifest are copied into
 `docs/assets/story-media/v0.2/` only after a complete canonical A–G run.
 Story-specific fixed encoding scales preserve every emitted item and its

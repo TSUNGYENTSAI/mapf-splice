@@ -121,9 +121,10 @@ const {chromium}=require('playwright');
   await page.waitForFunction(()=>window.__MAPF_SPLICE_STORY__?.storyId==='B'&&window.__MAPF_SPLICE_STORY__.sequence.length>0);
   const bCursors=await page.evaluate(()=>{const sequence=window.__MAPF_SPLICE_STORY__.sequence,idOf=value=>value&&value.robot_id?value.robot_id:value,has=index=>(sequence[index].sourceFrames[0].recovery?.active_nonparticipants||[]).map(idOf).includes('R4');return {present:sequence.findIndex((item,index)=>item.kind==='runtime'&&has(index)),absent:sequence.findIndex((item,index)=>item.kind==='runtime'&&!has(index))};});
   const seekText=async cursor=>{await page.locator('#storySlider').evaluate((slider,value)=>{slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}));},String(cursor));return (await page.textContent('#logicalVisual'))||'';};
+  const bOutside=[];for(let cursor=0;cursor<await page.evaluate(()=>window.__MAPF_SPLICE_STORY__.sequence.length);cursor+=1){await seekText(cursor);const value=await page.locator('.metric',{hasText:'outside the scope'}).locator('strong').innerText();if(bOutside.at(-1)!==value)bOutside.push(value);}
   const bLabel={cursors:bCursors,absent:(await seekText(bCursors.absent)).includes('active non-participant'),present:(await seekText(bCursors.present)).includes('active non-participant')};
   await browser.close();
-  console.log(JSON.stringify({summaries,errors,eOrder,cOrder,bLabel}));
+  console.log(JSON.stringify({summaries,errors,eOrder,cOrder,bLabel,bOutside}));
 })().catch(error=>{console.error(error);process.exit(1);});
 """
         result = subprocess.run(
@@ -167,6 +168,13 @@ const {chromium}=require('playwright');
         }
         assert 0 <= payload["eOrder"][0] < payload["eOrder"][1]
         assert payload["cOrder"] == sorted(payload["cOrder"])
+        # Story B never loses sight of R4, not even before the deadlock is confirmed.
+        assert payload["bOutside"] == [
+            "R1, R2, R3, R4",
+            "R4",
+            "R4 between tasks",
+            "R4",
+        ]
         # R4's "active non-participant" label is provenance-gated: absent in the
         # pre-recovery lead-in, present only once the frame records it.
         assert payload["bLabel"]["cursors"]["absent"] >= 0

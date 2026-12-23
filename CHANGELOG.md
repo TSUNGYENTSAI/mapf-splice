@@ -2,6 +2,15 @@
 
 All notable changes to MAPF Splice are documented in this file.
 
+## 0.2.1 - 2026-12-23
+
+The kernel is unchanged.
+
+- Story B names the robots outside the affected scope in every frame. Before, it said
+  "none recorded" until the deadlock was confirmed, although R4 was at work.
+- Story media are recorded with twice the pixels (2880 × 1620 for MP4 and WebM).
+- The README is a short front page; details are in the linked documents.
+
 ## 0.2.0 - 2026-12-23
 
 A recovery incident now ends when its splice is published.

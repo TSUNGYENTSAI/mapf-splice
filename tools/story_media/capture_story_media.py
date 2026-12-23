@@ -8,9 +8,10 @@ import re
 import shutil
 import subprocess
 import threading
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from mapf_splice.inspect import create_case_server
@@ -75,16 +76,13 @@ def sha256(path: Path) -> str:
 def normalize_png(path: Path) -> None:
     """Canonicalize insignificant browser anti-alias rounding, then save losslessly."""
     with Image.open(path) as image:
-        rgb = image.convert("RGB")
-        normalized = []
-        for pixel in rgb.get_flattened_data():
-            value = tuple(min(255, ((channel + 8) // 16) * 16) for channel in pixel)
-            if min(value) >= 224 and max(value) - min(value) <= 32:
-                gray = min(255, ((sum(value) // 3 + 8) // 16) * 16)
-                value = (gray, gray, gray)
-            normalized.append(value)
-        rgb.putdata(normalized)
-        rgb.save(path, optimize=True)
+        rgb = np.asarray(image.convert("RGB")).astype(np.uint16)
+    rounded = np.minimum(255, (rgb + 8) // 16 * 16)
+    low, high = rounded.min(axis=2), rounded.max(axis=2)
+    gray = np.minimum(255, (rounded.sum(axis=2) // 3 + 8) // 16 * 16)
+    near_white = (low >= 224) & (high - low <= 32)
+    rounded[near_white] = gray[near_white][:, None]
+    Image.fromarray(rounded.astype(np.uint8)).save(path)
 
 
 def command_version(command: str) -> str:
@@ -255,7 +253,7 @@ def build_manifest(
     manifest = {
         "schema_version": "story-media-freeze.v1",
         "source_commit": source_commit,
-        "viewport": {"width": 1440, "height": 810, "device_scale_factor": 1},
+        "viewport": {"width": 1440, "height": 810, "device_scale_factor": 2},
         "tool_versions": {
             "node": subprocess.run(
                 [tools["node"], "--version"], check=True, capture_output=True, text=True
@@ -446,8 +444,8 @@ def main() -> None:
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
         frames = [f for path in story_dirs for f in sorted(path.glob("frames/*.png"))]
         list(pool.map(normalize_png, frames))
-    for story_id, story_dir in zip(stories, story_dirs, strict=True):
-        encode_story(story_id, story_dir, tools)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(encode_story, stories, story_dirs, [tools] * len(stories)))
     manifest = build_manifest(output, replay_data, tools, stories)
     (output / "media-freeze.json").write_text(json.dumps(manifest, indent=2) + "\n")
     if stories == list(STORY_CASES) and output == DEFAULT_OUTPUT:
