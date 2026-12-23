@@ -37,15 +37,17 @@ flowchart LR
     B["Hold the group,<br/>let granted<br/>moves finish"]
     C["Plan the group<br/>with MAPF"]
     D["Replace its<br/>plans together"]
-    X["&emsp;&emsp;&emsp;&emsp;&emsp;"]
+    X[" "]
+    Y[" "]
 
     A -- stable cycle --> B
     B -- cycle gone --> A
     B -- deadlock --> C
     C --> D
     D --> A
-    D ~~~ X
+    D ~~~ X ~~~ Y
     style X fill:none,stroke:none
+    style Y fill:none,stroke:none
 ```
 
 The kernel is deterministic and does not depend on a certain solver or on the
