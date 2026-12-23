@@ -140,9 +140,9 @@ admission without being silently converted into part of the recovery problem.
 Recovery is also short. The incident ends when the new plans are published, not
 when the robots arrive: whatever ordering they still need is part of their plans.
 If the same robots run into another deadlock on the way, the next incident handles
-it. A block that recovery cannot resolve, such as a parked robot in a one-lane
-aisle, is reported with its reason. Moving an idle robot aside is available as
-`relocate_idle_robots`, off by default.
+it. An idle robot that others wait for is moved to a nearby free cell; set
+`relocate_idle_robots=False` if only an operator may do that. A block that recovery
+cannot resolve is reported with its reason.
 
 ### 3. A MAPF path is compiled, not executed directly
 

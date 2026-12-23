@@ -369,9 +369,11 @@ normal traffic.
   (every arrangement was searched), `no-joint-plan` (a bounded search failed,
   which proves nothing), or `no-net-progress` (each member took part in 12
   interventions without finishing a task phase).
-- **Idle robots in the way.** By default they are only reported. With
-  `relocate_idle_robots=True` an idle robot that others wait for is sent to the
-  nearest cell that no plan, open task, station, or robot needs.
+- **Idle robots in the way.** An idle robot that others have waited for on two
+  consecutive ticks gets a relocation task to the nearest cell that no plan, open
+  task, station, or robot needs. It travels like any other robot and is available
+  for dispatch again on arrival. If there is no such cell, or with
+  `relocate_idle_robots=False`, the block is escalated as `blocked-by-occupancy`.
 
 ### MAPF adapter
 

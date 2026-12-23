@@ -146,10 +146,8 @@ def test_obligations_are_met_one_by_one_and_leave_an_ordinary_plan() -> None:
 # -- a robot without work is in the way
 
 
-def test_an_idle_robot_in_the_way_is_reported_and_not_moved() -> None:
-    sim = _simulator((21, "P4", "D1"))
-    assert sim.orchestrator.relocate_idle_robots is False
-    assert RecoveryOrchestrator().relocate_idle_robots is False
+def test_an_idle_robot_in_the_way_is_only_reported_if_it_may_not_be_moved() -> None:
+    sim = _simulator((21, "P4", "D1"), relocate_idle_robots=False)
     for _ in range(120):
         _tick(sim)
     escalated = [
@@ -165,7 +163,7 @@ def test_an_idle_robot_in_the_way_is_reported_and_not_moved() -> None:
 
 def test_a_reported_block_dissolves_once_the_idle_robot_gets_work() -> None:
     later = ((50, "P3", "D6"), (50, "P2", "D3"), (50, "P1", "D2"))
-    sim = _simulator((21, "P4", "D1"), *later)
+    sim = _simulator((21, "P4", "D1"), *later, relocate_idle_robots=False)
     while not _all_done(sim, 8):
         assert sim.world.tick < 300
         _tick(sim)
@@ -173,8 +171,9 @@ def test_a_reported_block_dissolves_once_the_idle_robot_gets_work() -> None:
     assert not sim.orchestrator.escalations
 
 
-def test_an_idle_robot_makes_room_if_the_operator_allows_it() -> None:
-    sim = _simulator((21, "P4", "D1"), relocate_idle_robots=True)
+def test_an_idle_robot_in_the_way_makes_room_by_default() -> None:
+    sim = _simulator((21, "P4", "D1"))
+    assert RecoveryOrchestrator().relocate_idle_robots is True
     while not _all_done(sim, 5):
         assert sim.world.tick < 100
         _tick(sim)
@@ -188,9 +187,7 @@ def test_random_workloads_that_stopped_v0_1_are_finished(seed: int) -> None:
     config = LifelongRunConfig.from_json(
         ROOT / "validation/lifelong/random-k3-four-recoveries-seed1043.json"
     )
-    summary = run_lifelong_validation(
-        replace(config, workload_seed=seed, relocate_idle_robots=True)
-    ).summary
+    summary = run_lifelong_validation(replace(config, workload_seed=seed)).summary
     assert summary["termination_reason"] == "completed-and-drained"
     assert summary["tasks_completed"] == summary["tasks_released"]
     assert summary["invariant_violation_count"] == 0

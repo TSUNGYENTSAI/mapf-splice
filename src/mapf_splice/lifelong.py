@@ -40,7 +40,7 @@ class LifelongRunConfig:
     recovery_max_timestep: int = 256
     randomize_initial_tasks: bool = False
     expect_drain: bool = True
-    relocate_idle_robots: bool = False
+    relocate_idle_robots: bool = True
 
     def __post_init__(self) -> None:
         if self.release_until_tick < 0 or self.max_drain_ticks < 1:

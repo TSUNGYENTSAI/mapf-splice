@@ -61,9 +61,10 @@ class Escalation:
 class RecoveryOrchestrator:
     warehouse_map: WarehouseMap | None = None
     station_cells: frozenset[Cell] = frozenset()
-    # Send an idle robot that is in the way to a free cell nearby. Off by default:
-    # moving a robot nobody asked to move is a decision of the fleet operator.
-    relocate_idle_robots: bool = False
+    # Send an idle robot that is in the way to a free cell nearby. Switch it off for a
+    # fleet in which only the operator may move a robot without a task; the block is
+    # then escalated instead.
+    relocate_idle_robots: bool = True
     # Ticks an idle robot has to be in the way before anything is done about it.
     patience: int = 2
     escalations: dict[Scope, Escalation] = field(default_factory=dict, init=False)

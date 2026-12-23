@@ -17,8 +17,8 @@ A recovery incident now ends when its splice is published.
 - Recovery completion is evidence only (`InstalledRecovery`). Nothing waits for it.
 - A plan that never got its first window takes part in deadlock detection.
 - A lifelong run no longer ends at the first failed recovery, but when nothing
-  moves any more. `three-robot-*` validation cases switch on idle-robot relocation
-  and finish at other ticks than in 0.1.0.
+  moves any more. The `three-robot-*` validation cases finish at other ticks than
+  in 0.1.0.
 
 ### Added
 
@@ -26,8 +26,8 @@ A recovery incident now ends when its splice is published.
   also when two robots share a goal.
 - Typed escalations (`recovery-escalated`) for blocked groups the kernel cannot
   help, instead of a silent wait.
-- `relocate_idle_robots`, off by default: move an idle robot that blocks others to
-  a nearby free cell.
+- An idle robot that blocks others is moved to a nearby free cell. Switch it off
+  with `relocate_idle_robots=False`.
 
 ### Removed
 

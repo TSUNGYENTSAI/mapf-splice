@@ -111,9 +111,10 @@ uses probability `0.35` and one to three extra ticks. Generated release stops at
 tick 35. The selected stream creates sequential recovery incidents through
 ordinary task dispatch and runtime observation; no controller state is reset.
 
-The three-robot cases switch on `relocate_idle_robots`: R3 finishes on D2, the
-station that R1's next task needs, and has nothing else to do. Without the option
-the same runs stop with 4/5 tasks and report R3 on that cell. In v0.1.0 they
+The three-robot cases need idle-robot relocation: R3 finishes on D2, the station
+that R1's next task needs, and has nothing else to do. With
+`"relocate_idle_robots": false` in the config the same runs stop with 4/5 tasks and
+report R3 on that cell. In v0.1.0 they
 drained without it only because the first incident held R3 back until all three
 robots had arrived, which changed who got the next task.
 
@@ -151,8 +152,8 @@ with each kernel:
 | Kernel | Drained | Stopped with a reason | Otherwise | Tasks |
 | --- | ---: | ---: | ---: | ---: |
 | v0.1.0 | 1 | 7 | 92 | 551/1249 |
-| current, default | 21 | 79 | 0 | 1258/1353 |
-| current, `relocate_idle_robots` | 100 | 0 | 0 | 1353/1353 |
+| current, default | 100 | 0 | 0 | 1353/1353 |
+| current, `relocate_idle_robots` off | 21 | 79 | 0 | 1258/1353 |
 
 The generator holds tasks back while too many are pending, so a kernel that
 finishes less is also asked for less. No run violated an invariant. This is one

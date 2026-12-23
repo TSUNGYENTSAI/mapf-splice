@@ -62,7 +62,7 @@ class DeterministicSimulator:
         scenario: ScenarioBundle,
         *,
         committed_horizon: int | None = None,
-        relocate_idle_robots: bool = False,
+        relocate_idle_robots: bool = True,
     ) -> DeterministicSimulator:
         execution = scenario.data["execution"]
         delay = execution["delay_schedule"]

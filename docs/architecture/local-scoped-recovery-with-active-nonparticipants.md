@@ -91,8 +91,8 @@ There is no terminal stalled state. Four things can come of a wait:
 - it resolves itself;
 - it is part of a cycle, which preview analysis reports and the next incident
   replaces;
-- it leads to an idle robot, which is escalated as `blocked-by-occupancy` or, if
-  the operator has allowed it, moved aside;
+- it leads to an idle robot, which is moved aside or, if that is switched off or
+  impossible, escalated as `blocked-by-occupancy`;
 - the planner fails on it, or replanning brings no net progress, which is
   escalated.
 
