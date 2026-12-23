@@ -179,8 +179,6 @@ def test_recovery_state_values() -> None:
         "install-failed",
         "installed",
         "executing",
-        "admission-failed",
-        "admission-stalled",
         "completed",
     }
 

@@ -494,7 +494,8 @@ def test_hero_reaches_quiescence_then_confirms(horizon: int) -> None:
         if event.kind is EventKind.HARD_DEADLOCK_CONFIRMED
     ]
     assert [dict(event.details)["members"] for event in hard] == ["R1@2,R2@2,R3@2"]
-    assert (
-        simulator.deadlock_controller.containment.state
-        is ContainmentState.CONFIRMED_DEADLOCK
-    )
+    # The splice ended the incident in the same tick; its evidence stays available.
+    assert simulator.deadlock_controller.containment is None
+    recovery = simulator.deadlock_controller.installed_recoveries[-1]
+    assert recovery.installation_tick == hard[0].tick
+    assert recovery.confirmed_graph.cyclic_sccs == (("R1", "R2"),)

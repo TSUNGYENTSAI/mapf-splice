@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,13 @@ class WarehouseMap:
 
     def is_traversable(self, cell: Cell) -> bool:
         return self.contains(cell) and self.symbol_at(cell) != "#"
+
+    def with_closed(self, cells: Iterable[Cell]) -> WarehouseMap:
+        """The same map with some cells turned into walls."""
+        rows = [list(row) for row in self.rows]
+        for cell in cells:
+            rows[cell.row][cell.col] = "#"
+        return WarehouseMap(tuple("".join(row) for row in rows))
 
 
 @dataclass(frozen=True, slots=True)

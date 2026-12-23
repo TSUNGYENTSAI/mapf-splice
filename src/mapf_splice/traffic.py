@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import TYPE_CHECKING
 
 from mapf_splice.domain import (
     Action,
@@ -14,9 +13,6 @@ from mapf_splice.domain import (
     Resource,
     VertexResource,
 )
-
-if TYPE_CHECKING:
-    from mapf_splice.recovery import RecoveryIncidentRef
 
 
 class TrafficError(ValueError):
@@ -53,56 +49,10 @@ class RecoveryBlockedReason(StrEnum):
     PLAN_COMPLETE = "plan-complete"
 
 
-class RecoveryAdmissionFailureReason(StrEnum):
-    NO_ACTIVE_RECOVERY = "no-active-recovery"
-    RECOVERY_GENERATION_MISMATCH = "recovery-generation-mismatch"
-    PARTICIPANT_COVERAGE_MISMATCH = "participant-coverage-mismatch"
-    STALE_PLAN_VERSION = "stale-plan-version"
-    TASK_OR_PHASE_CHANGED = "task-or-phase-changed"
-    INVALID_CURRENT_FRONTIER = "invalid-current-frontier"
-    INVALID_RECOVERY_PLAN = "invalid-recovery-plan"
-    RESERVATION_STATE_MISMATCH = "reservation-state-mismatch"
-    ATOMIC_PUBLICATION_FAILED = "atomic-publication-failed"
-
-
-@dataclass(frozen=True, slots=True)
-class RecoveryAdmissionFailure:
-    reason: RecoveryAdmissionFailureReason
-    detail: str
-    tick: int
-
-
-class RecoveryAdmissionError(TrafficError):
-    def __init__(self, reason: RecoveryAdmissionFailureReason, detail: str) -> None:
-        super().__init__(detail)
-        self.reason = reason
-        self.detail = detail
-
-
-@dataclass(frozen=True, slots=True)
-class RecoveryAdmissionRequest:
-    incident_ref: RecoveryIncidentRef
-    installed_versions: tuple[tuple[str, int], ...]
-    participants: tuple[str, ...]
-    horizon: int
-    tick: int
-
-    def __post_init__(self) -> None:
-        if self.participants != tuple(sorted(set(self.participants))):
-            raise TrafficError("recovery participants must be sorted and unique")
-        if self.installed_versions != tuple(sorted(set(self.installed_versions))):
-            raise TrafficError("installed recovery versions must be sorted and unique")
-        installed_robot_ids = tuple(robot_id for robot_id, _ in self.installed_versions)
-        if len(installed_robot_ids) != len(set(installed_robot_ids)):
-            raise TrafficError("installed recovery robot ids must be unique")
-        if installed_robot_ids != self.participants:
-            raise TrafficError("installed recovery robot ids must match participants")
-        if self.horizon < 1 or self.tick < 0:
-            raise TrafficError("recovery horizon must be positive and tick nonnegative")
-
-
 @dataclass(frozen=True, slots=True)
 class RecoveryBlocker:
+    """``internal`` blockers are awaited by the ADG or are coordinated themselves."""
+
     resource: Resource | None
     robot_id: str
     action_ref: ActionRef | None
@@ -129,15 +79,16 @@ class RecoveryRobotAdmissionResult:
 @dataclass(frozen=True, slots=True)
 class RecoveryAdmissionResult:
     profile: AdmissionProfile
-    request: RecoveryAdmissionRequest
+    tick: int
+    horizon: int
     robots: tuple[RecoveryRobotAdmissionResult, ...]
     evaluation_order: tuple[ActionRef, ...]
     staged_grants: tuple[ActionRef, ...]
     published: bool
 
     @property
-    def any_new_authority(self) -> bool:
-        return bool(self.staged_grants)
+    def participants(self) -> tuple[str, ...]:
+        return tuple(robot.robot_id for robot in self.robots)
 
     @property
     def has_external_block(self) -> bool:
@@ -450,276 +401,176 @@ class CommittedReservationLedger:
 
     def admit_recovery_group(
         self,
-        request: RecoveryAdmissionRequest,
         plans: Sequence[Plan],
         *,
         occupied: Mapping[Cell, str],
+        tick: int,
     ) -> RecoveryAdmissionResult:
-        """Atomically grant deterministic ADG-aware bounded prefixes."""
-        if request.horizon != self.horizon or request.horizon < 1:
-            raise RecoveryAdmissionError(
-                RecoveryAdmissionFailureReason.RECOVERY_GENERATION_MISMATCH,
-                "recovery request horizon does not match ledger",
-            )
-        by_robot: dict[str, Plan] = {}
-        for plan in plans:
-            if plan.robot_id in by_robot:
-                raise RecoveryAdmissionError(
-                    RecoveryAdmissionFailureReason.PARTICIPANT_COVERAGE_MISMATCH,
-                    f"duplicate recovery plan for {plan.robot_id}",
-                )
-            by_robot[plan.robot_id] = plan
-        incident_participants = tuple(
-            robot_id for robot_id, _ in request.incident_ref.scope_identity
-        )
-        if incident_participants != request.participants:
-            raise RecoveryAdmissionError(
-                RecoveryAdmissionFailureReason.RECOVERY_GENERATION_MISMATCH,
-                "recovery request incident scope does not match participants",
-            )
-        if tuple(sorted(by_robot)) != request.participants:
-            raise RecoveryAdmissionError(
-                RecoveryAdmissionFailureReason.PARTICIPANT_COVERAGE_MISMATCH,
-                "recovery participant coverage mismatch",
-            )
-        versions = dict(request.installed_versions)
-        if set(versions) != set(by_robot):
-            raise RecoveryAdmissionError(
-                RecoveryAdmissionFailureReason.PARTICIPANT_COVERAGE_MISMATCH,
-                "recovery installed-version coverage mismatch",
-            )
-        expected_installed = {
-            robot_id: old_version + 1
-            for robot_id, old_version in request.incident_ref.scope_identity
-        }
-        if versions != expected_installed:
-            raise RecoveryAdmissionError(
-                RecoveryAdmissionFailureReason.RECOVERY_GENERATION_MISMATCH,
-                "installed versions do not match incident generations",
-            )
+        """Grant bounded prefixes to plans that still have to wait for other robots.
+
+        The plans may come from different splices. In every layer each robot asks for
+        one more action, so nobody takes a whole window ahead of the others. An action
+        with an open obligation is never granted: a grant would reserve ground that
+        its predecessor may still need.
+        """
+        by_robot = {plan.robot_id: plan for plan in plans}
+        if len(by_robot) != len(plans):
+            raise TrafficError("recovery admission contains duplicate robots")
+        participants = tuple(sorted(by_robot))
 
         staged_owners = {
             resource: set(owners)
             for resource, owners in self._owners_by_resource.items()
         }
-        all_actions = {
-            action.ref: action for plan in plans for action in plan.actions
-        }
-        state: dict[str, dict[str, object]] = {}
-        for robot_id in request.participants:
+        completed: dict[str, int] = {}
+        existing: dict[str, tuple[ActionRef, ...]] = {}
+        for robot_id in participants:
             plan = by_robot[robot_id]
-            if plan.version != versions[robot_id]:
-                raise RecoveryAdmissionError(
-                    RecoveryAdmissionFailureReason.STALE_PLAN_VERSION,
-                    f"stale recovery plan version for {robot_id}",
-                )
-            try:
-                completed = self._completed_prefix(plan)
-            except TrafficError as error:
-                raise RecoveryAdmissionError(
-                    RecoveryAdmissionFailureReason.INVALID_CURRENT_FRONTIER,
-                    f"invalid completed recovery frontier for {robot_id}: {error}",
-                ) from error
-            try:
-                committed = self.committed_actions(robot_id, plan.version)
-            except TrafficError as error:
-                raise RecoveryAdmissionError(
-                    RecoveryAdmissionFailureReason.RESERVATION_STATE_MISMATCH,
-                    f"invalid recovery reservation state for {robot_id}: {error}",
-                ) from error
+            prefix = self._completed_prefix(plan)
+            committed = self.committed_actions(robot_id, plan.version)
             indices = tuple(ref.action_index for ref in committed)
-            if any(index < completed for index in indices) or (
-                indices
-                and indices != tuple(range(completed, completed + len(indices)))
-            ):
-                raise RecoveryAdmissionError(
-                    RecoveryAdmissionFailureReason.INVALID_CURRENT_FRONTIER,
-                    f"invalid recovery committed frontier for {robot_id}",
+            if indices != tuple(range(prefix, prefix + len(indices))):
+                raise TrafficError(
+                    f"committed actions of {robot_id} do not form its frontier"
                 )
             if len(committed) > self.horizon:
-                raise RecoveryAdmissionError(
-                    RecoveryAdmissionFailureReason.INVALID_CURRENT_FRONTIER,
-                    f"recovery committed prefix exceeds horizon for {robot_id}",
-                )
-            state[robot_id] = {
-                "completed": completed,
-                "existing": committed,
-                "capacity": self.horizon - len(committed),
-                "evaluated": [],
-                "granted": [],
-                "blocked": False,
-                "blocked_action": None,
-                "blocked_reason": None,
-                "blocking_resource": None,
-                "blockers": (),
-            }
+                raise TrafficError(f"committed prefix of {robot_id} exceeds horizon")
+            completed[robot_id], existing[robot_id] = prefix, committed
 
+        evaluated: dict[str, list[ActionRef]] = {r: [] for r in participants}
+        granted: dict[str, list[ActionRef]] = {r: [] for r in participants}
+        blocked: dict[
+            str,
+            tuple[
+                RecoveryBlockedReason,
+                ActionRef | None,
+                Resource | None,
+                tuple[RecoveryBlocker, ...],
+            ],
+        ] = {}
         evaluation_order: list[ActionRef] = []
         staged: list[Action] = []
-        staged_refs: set[ActionRef] = set()
         for _layer in range(self.horizon):
-            for robot_id in request.participants:
-                data = state[robot_id]
-                if data["blocked"] or int(data["capacity"]) <= len(data["granted"]):
-                    continue
+            for robot_id in participants:
                 plan = by_robot[robot_id]
-                index = (
-                    int(data["completed"])
-                    + len(data["existing"])
-                    + len(data["granted"])
-                )
+                held = len(existing[robot_id]) + len(granted[robot_id])
+                if robot_id in blocked or held >= self.horizon:
+                    continue
+                index = completed[robot_id] + held
                 if index >= len(plan.actions):
-                    data["blocked"] = True
-                    data["blocked_reason"] = RecoveryBlockedReason.PLAN_COMPLETE
+                    blocked[robot_id] = (
+                        RecoveryBlockedReason.PLAN_COMPLETE,
+                        None,
+                        None,
+                        (),
+                    )
                     continue
                 action = plan.actions[index]
                 evaluation_order.append(action.ref)
-                data["evaluated"].append(action.ref)
-                missing_dependency = next(
-                    (
-                        dependency
-                        for dependency in action.dependencies
-                        if dependency not in all_actions
-                    ),
-                    None,
-                )
-                if missing_dependency is not None:
-                    raise RecoveryAdmissionError(
-                        RecoveryAdmissionFailureReason.INVALID_RECOVERY_PLAN,
-                        "recovery dependency does not reference an installed "
-                        f"recovery action: {missing_dependency}",
-                    )
-                unmet_cross = next(
-                    (
-                        dependency
-                        for dependency in action.dependencies
-                        if dependency.robot_id != robot_id
-                        and all_actions[dependency].status is not ActionStatus.COMPLETED
-                    ),
-                    None,
-                )
-                if unmet_cross is not None:
-                    data["blocked"] = True
-                    data["blocked_action"] = action.ref
-                    data["blocked_reason"] = (
-                        RecoveryBlockedReason.UNMET_CROSS_ROBOT_DEPENDENCY
-                    )
-                    data["blockers"] = (
-                        RecoveryBlocker(
-                            None,
-                            unmet_cross.robot_id,
-                            unmet_cross,
-                            unmet_cross.robot_id in request.participants,
-                        ),
+                evaluated[robot_id].append(action.ref)
+                if action.obligations:
+                    awaited = min(action.obligations)
+                    blocked[robot_id] = (
+                        RecoveryBlockedReason.UNMET_CROSS_ROBOT_DEPENDENCY,
+                        action.ref,
+                        None,
+                        (RecoveryBlocker(None, awaited.robot_id, awaited, True),),
                     )
                     continue
-                for dependency in action.dependencies:
-                    if dependency.robot_id == robot_id and not (
-                        all_actions[dependency].status is ActionStatus.COMPLETED
-                        or dependency in data["existing"]
-                        or dependency in staged_refs
-                    ):
-                        raise RecoveryAdmissionError(
-                            RecoveryAdmissionFailureReason.INVALID_RECOVERY_PLAN,
-                            "invalid same-robot recovery dependency",
-                        )
                 conflicts = self._conflicts_for(action, occupied, staged_owners)
                 if conflicts:
-                    data["blocked"] = True
-                    data["blocked_action"] = action.ref
-                    first_conflict = conflicts[0]
-                    blockers: set[tuple[Resource, str, ActionRef | None]] = set()
-                    for conflict in conflicts:
-                        if conflict.occupied_by is not None:
-                            blockers.add(
-                                (conflict.resource, conflict.occupied_by, None)
-                            )
-                        blockers.update(
-                            (conflict.resource, owner.robot_id, owner)
-                            for owner in conflict.reserved_by
-                        )
-                    data["blocking_resource"] = first_conflict.resource
-                    data["blockers"] = tuple(
-                        RecoveryBlocker(
-                            resource,
-                            blocker_id,
-                            blocker_ref,
-                            blocker_id in request.participants,
-                        )
-                        for resource, blocker_id, blocker_ref in sorted(
-                            blockers,
-                            key=lambda item: (
-                                repr(item[0]),
-                                item[1],
-                                (-1, "") if item[2] is None else (
-                                    item[2].action_index,
-                                    repr(item[2]),
-                                ),
-                            ),
-                        )
+                    blocked[robot_id] = self._describe_block(
+                        action, conflicts, participants
                     )
-                    live_conflict = any(
-                        conflict.reserved_by
-                        and any(
-                            owner in self._resources_by_action
-                            for owner in conflict.reserved_by
-                        )
-                        for conflict in conflicts
-                    )
-                    if any(c.occupied_by is not None for c in conflicts):
-                        reason = RecoveryBlockedReason.OCCUPIED_RESOURCE
-                    elif live_conflict:
-                        reason = RecoveryBlockedReason.COMMITTED_RESOURCE_CONFLICT
-                    else:
-                        reason = RecoveryBlockedReason.STAGED_RESOURCE_CONFLICT
-                    data["blocked_reason"] = reason
                     continue
                 self._stage((action,), staged_owners)
                 staged.append(action)
-                staged_refs.add(action.ref)
-                data["granted"].append(action.ref)
+                granted[robot_id].append(action.ref)
 
-        try:
-            self._publish_recovery_grants(staged, staged_owners)
-        except TrafficError as error:
-            raise RecoveryAdmissionError(
-                RecoveryAdmissionFailureReason.ATOMIC_PUBLICATION_FAILED,
-                str(error),
-            ) from error
-        for robot_id in request.participants:
-            if state[robot_id]["granted"]:
-                self._initialized_plans.add((robot_id, versions[robot_id]))
-        robot_results = []
-        for robot_id in request.participants:
-            data = state[robot_id]
-            completed = int(data["completed"])
-            existing = tuple(data["existing"])
-            granted = tuple(data["granted"])
-            frontier = completed + len(existing)
-            robot_results.append(
+        self._publish_recovery_grants(staged, staged_owners)
+        robots = []
+        for robot_id in participants:
+            plan = by_robot[robot_id]
+            if granted[robot_id]:
+                self._initialized_plans.add((robot_id, plan.version))
+            frontier = completed[robot_id] + len(existing[robot_id])
+            reason, action_ref, resource, blockers = blocked.get(
+                robot_id, (None, None, None, ())
+            )
+            robots.append(
                 RecoveryRobotAdmissionResult(
-                    robot_id,
-                    versions[robot_id],
-                    completed,
-                    existing,
-                    int(data["capacity"]),
-                    frontier if frontier < len(by_robot[robot_id].actions) else None,
-                    tuple(data["evaluated"]),
-                    granted,
-                    data["blocked_action"],
-                    data["blocked_reason"],
-                    data["blocking_resource"],
-                    tuple(data["blockers"]),
-                    len(existing) + len(granted),
+                    robot_id=robot_id,
+                    plan_version=plan.version,
+                    completed_prefix_length=completed[robot_id],
+                    existing_committed_prefix=existing[robot_id],
+                    remaining_capacity=self.horizon - len(existing[robot_id]),
+                    candidate_frontier_index=(
+                        frontier if frontier < len(plan.actions) else None
+                    ),
+                    evaluated_actions=tuple(evaluated[robot_id]),
+                    granted_actions=tuple(granted[robot_id]),
+                    first_blocked_action=action_ref,
+                    blocked_reason=reason,
+                    blocking_resource=resource,
+                    blockers=blockers,
+                    resulting_committed_prefix_length=(
+                        len(existing[robot_id]) + len(granted[robot_id])
+                    ),
                 )
             )
         return RecoveryAdmissionResult(
-            AdmissionProfile.RECOVERY_ADG_BOUNDED_PREFIX,
-            request,
-            tuple(robot_results),
-            tuple(evaluation_order),
-            tuple(action.ref for action in staged),
-            True,
+            profile=AdmissionProfile.RECOVERY_ADG_BOUNDED_PREFIX,
+            tick=tick,
+            horizon=self.horizon,
+            robots=tuple(robots),
+            evaluation_order=tuple(evaluation_order),
+            staged_grants=tuple(action.ref for action in staged),
+            published=True,
+        )
+
+    def _describe_block(
+        self,
+        action: Action,
+        conflicts: tuple[ReservationConflict, ...],
+        participants: tuple[str, ...],
+    ) -> tuple[
+        RecoveryBlockedReason, ActionRef, Resource, tuple[RecoveryBlocker, ...]
+    ]:
+        """Every blocker of one refused action, whoever it belongs to."""
+        blockers: set[tuple[Resource, str, ActionRef | None]] = set()
+        for conflict in conflicts:
+            if conflict.occupied_by is not None:
+                blockers.add((conflict.resource, conflict.occupied_by, None))
+            blockers |= {
+                (conflict.resource, owner.robot_id, owner)
+                for owner in conflict.reserved_by
+            }
+        if any(conflict.occupied_by is not None for conflict in conflicts):
+            reason = RecoveryBlockedReason.OCCUPIED_RESOURCE
+        elif any(
+            owner in self._resources_by_action
+            for conflict in conflicts
+            for owner in conflict.reserved_by
+        ):
+            reason = RecoveryBlockedReason.COMMITTED_RESOURCE_CONFLICT
+        else:
+            reason = RecoveryBlockedReason.STAGED_RESOURCE_CONFLICT
+        return (
+            reason,
+            action.ref,
+            conflicts[0].resource,
+            tuple(
+                RecoveryBlocker(resource, blocker_id, ref, blocker_id in participants)
+                for resource, blocker_id, ref in sorted(
+                    blockers,
+                    key=lambda item: (
+                        repr(item[0]),
+                        item[1],
+                        -1 if item[2] is None else item[2].action_index,
+                        repr(item[2]),
+                    ),
+                )
+            ),
         )
 
     def _release_action_unchecked(self, action_ref: ActionRef) -> None:

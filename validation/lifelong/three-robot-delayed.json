@@ -8,5 +8,6 @@
   "delay_seed": 7719,
   "delay_probability": 0.35,
   "delay_minimum_extra_ticks": 1,
-  "delay_maximum_extra_ticks": 3
+  "delay_maximum_extra_ticks": 3,
+  "relocate_idle_robots": true
 }

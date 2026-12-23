@@ -118,6 +118,17 @@ class WorldState:
             ):
                 raise WorldStateError("current plan does not match active task")
 
+        for robot_id, predecessor in self.obligations():
+            plan = self.plans.get(predecessor.robot_id)
+            if (
+                plan is None
+                or plan.version != predecessor.plan_version
+                or predecessor.action_index >= len(plan.actions)
+            ):
+                raise WorldStateError(
+                    f"{robot_id} waits for {predecessor}, which is in no current plan"
+                )
+
         for action_ref in self.reservations.all_committed_actions():
             robot = self.robots.get(action_ref.robot_id)
             if robot is None or robot.plan_version != action_ref.plan_version:
@@ -159,10 +170,8 @@ class WorldState:
                 raise WorldStateError(
                     "active action does not own all required resources"
                 )
-            for dependency in action.dependencies:
-                dependency_action = self.action(dependency)
-                if dependency_action.status is not ActionStatus.COMPLETED:
-                    raise WorldStateError("active action has an unmet dependency")
+            if self.has_unmet_dependency(action):
+                raise WorldStateError("active action has an unmet dependency")
 
     def occupied_cells(self) -> dict[Cell, str]:
         return {robot.position: robot.id for robot in self.robots.values()}
@@ -179,6 +188,36 @@ class WorldState:
         if action.ref != action_ref:
             raise WorldStateError("action reference does not match current plan")
         return action
+
+    def has_unmet_dependency(self, action: Action) -> bool:
+        return any(
+            self.action(dependency).status is not ActionStatus.COMPLETED
+            for dependency in action.dependencies
+            if dependency not in action.discharged
+        )
+
+    def obligations(self) -> set[tuple[str, ActionRef]]:
+        """(waiting robot, awaited action) for every cross-robot dependency left."""
+        return {
+            (robot_id, predecessor)
+            for robot_id, plan in self.plans.items()
+            for action in plan.remaining
+            for predecessor in action.obligations
+        }
+
+    def discharge_met_obligations(self) -> None:
+        """Let go of every cross-robot dependency whose predecessor has completed.
+
+        This has to happen before the predecessor's plan can be retired or replaced;
+        ``validate`` rejects a world in which somebody waits for a plan that is gone.
+        """
+        for plan in self.plans.values():
+            for action in plan.remaining:
+                action.discharged |= {
+                    predecessor
+                    for predecessor in action.obligations
+                    if self.action(predecessor).status is ActionStatus.COMPLETED
+                }
 
     def assign_task(self, task_id: str, robot_id: str) -> None:
         self.validate()

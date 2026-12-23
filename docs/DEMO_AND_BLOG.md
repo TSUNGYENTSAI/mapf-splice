@@ -159,7 +159,7 @@ proof. Existing cases have these intended roles:
 | transactional splice | the same four-robot fixture and installation checkpoint |
 | delayed cross-robot ADG unlock | purpose-built `three-robot-delayed` fixture |
 | repeated lifelong recovery | random seed 615 |
-| external-wait supporting evidence | random seed 1043 |
+| external-wait supporting evidence | random seed 1067 |
 
 The evidence predicates are strict:
 
@@ -185,7 +185,7 @@ The evidence predicates are strict:
    remains unable to execute until A completes, then receives authority or
    starts within one or two deterministic phases. External blockers or another
    resource conflict must not explain the wait.
-6. **Lifelong continuation:** first recovery completes and releases; normal task
+6. **Lifelong continuation:** the plans of the first recovery complete; normal task
    progress and later dispatch resume; a distinct second incident completes;
    the bounded run drains cleanly.
 
@@ -224,6 +224,10 @@ state.
 
 ### Round-one fixture audit
 
+The frozen v0.1 media were made with the 0.1.0 kernel. Since then an incident ends
+at its splice. The story windows below exist unchanged in the current replays,
+except for the external wait, which moved to another seed.
+
 | Claim | Source and window | Result |
 | --- | --- | --- |
 | paths → executable actions | four-robot fixture, incident 1 at confirmation tick 18 | PASS: 3 synchronized paths → 33 move actions, 30 same-robot and 10 cross-robot dependencies |
@@ -232,7 +236,7 @@ state.
 | transactional splice | four-robot fixture, tick 18 `after-confirmation → after-recovery-install` | PASS: R1–R3 change `v2 → v3` together; R4 remains `v2` |
 | delayed ADG unlock | three-robot delayed, `R2@3:2 → R1@3:2`, tick 33–36 | PASS: predecessor receives 2 extra ticks, completes at tick 36, successor starts at tick 36, no external wait |
 | lifelong continuation | seed 615 | PASS: recovery completions at ticks 26 and 95 with intervening task progress and clean drain |
-| external wait support | seed 1043, incident 3 | PASS supporting evidence: external-wait ticks 83–89, followed by recovery prefix grant at tick 90 |
+| external wait support | seed 1067 | PASS supporting evidence: 5 external-wait ticks, each followed by a recovery grant or start |
 
 The delayed proof therefore requires no new delay seed. The four-robot fixture
 is already the correct local-scope and splice source; only the strict

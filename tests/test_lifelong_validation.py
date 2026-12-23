@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -67,8 +68,8 @@ def test_random_initial_tasks_are_seeded_unique_and_simultaneous() -> None:
         ("random-k3-flow-seed590.json", 0, 127),
         ("random-k3-one-recovery-seed202.json", 1, 134),
         ("random-k3-two-recoveries-seed615.json", 2, 148),
-        ("random-k3-three-recoveries-seed213.json", 3, 123),
-        ("random-k3-four-recoveries-seed1043.json", 4, 128),
+        ("random-k3-three-recoveries-seed213.json", 4, 133),
+        ("random-k3-four-recoveries-seed1043.json", 4, 127),
     ],
 )
 def test_random_review_cases_give_every_robot_three_tasks_and_drain(
@@ -107,12 +108,12 @@ def test_progress_watchdog_respects_legitimate_wait_and_times_out() -> None:
 @pytest.mark.parametrize(
     "name,expected_tick",
     [
-        ("three-robot-k3.json", 71),
-        ("three-robot-k4.json", 71),
-        ("three-robot-k5.json", 72),
+        ("three-robot-k3.json", 76),
+        ("three-robot-k4.json", 77),
+        ("three-robot-k5.json", 77),
     ],
 )
-def test_horizon_cases_complete_two_sequential_recoveries(
+def test_horizon_cases_complete_sequential_recoveries(
     name: str, expected_tick: int
 ) -> None:
     result = run_lifelong_validation(_config(name))
@@ -121,10 +122,28 @@ def test_horizon_cases_complete_two_sequential_recoveries(
     )
     assert result.summary["final_tick"] == expected_tick
     assert result.summary["tasks_released"] == result.summary["tasks_completed"] == 5
-    assert result.summary["recoveries_installed"] == 2
-    assert result.summary["recoveries_completed"] == 2
+    assert result.summary["recoveries_installed"] == 3
+    assert result.summary["recoveries_completed"] == 3
+    # An idle robot parked on a delivery station had to make room once.
+    assert result.summary["idle_robot_relocations"] == 1
     assert result.summary["invariant_violation_count"] == 0
     assert result.failure is None
+
+
+def test_without_relocation_the_run_ends_with_the_robot_that_is_in_the_way() -> None:
+    config = replace(_config("three-robot-k3.json"), relocate_idle_robots=False)
+    result = run_lifelong_validation(config)
+    assert result.summary["termination_reason"] == "safe-recovery-failure"
+    assert result.summary["tasks_completed"] == 4
+    assert result.summary["idle_robot_relocations"] == 0
+    assert result.summary["invariant_violation_count"] == 0
+    assert result.failure["escalations"] == [
+        {
+            "reason": "blocked-by-occupancy",
+            "scope": ["R1"],
+            "blockers": [{"robot_id": "R3", "cell": {"row": 7, "col": 2}}],
+        }
+    ]
 
 
 def test_delayed_run_is_exactly_reproducible_and_uses_multitick_actions() -> None:
@@ -195,7 +214,9 @@ def test_four_robot_nonparticipant_stays_outside_recovery_and_progresses() -> No
 def test_solver_failure_is_typed_safe_and_serializable() -> None:
     result = run_lifelong_validation(_config("safe-solver-failure.json"))
     assert result.summary["termination_reason"] == "safe-recovery-failure"
+    # The same hopeless problem is not handed to the solver again and again.
     assert result.summary["recovery_planning_failures"] == 1
+    assert result.summary["recovery_escalations"] == 1
     assert result.summary["recoveries_installed"] == 0
     assert result.summary["invariant_violation_count"] == 0
     assert result.failure is not None

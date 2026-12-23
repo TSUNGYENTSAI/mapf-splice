@@ -176,7 +176,11 @@ same frontier rather than skipping it. Plan replacement may release only
 planned actions and can never release a running edge or target claim.
 
 Preview analysis starts at the first action beyond the committed frontier and
-inspects at most `K` actions. It emits immutable evidence containing the waiting
+inspects at most `K` actions. Two kinds of plan have no such frontier. An
+ordinary plan without its first window is asked for that whole window, because it
+is granted completely or not at all. A plan that still has to wait for another
+robot's action is only asked what holds it up now; its ADG settles the order
+further ahead. The analysis emits immutable evidence containing the waiting
 action and plan version, blocking robot and plan version, concrete resource,
 blocking committed action references, and whether current occupancy is also a
 blocker. A robot may have multiple evidence records and blockers. Preview
@@ -201,7 +205,8 @@ curve or parameter is used.
 Deadlock analysis has two deliberately separate stages:
 
 1. Build `robot -> set[blocking_robot]` prospective dependencies when preview
-   actions encounter occupied or committed resources. A stable cyclic SCC is a
+   actions encounter occupied or committed resources, or when an awaited action
+   belongs to another robot. A stable cyclic SCC is a
    cyclic risk, not yet a hard deadlock. The SCC is the trigger core; its
    upstream blocked closure is the affected scope that must be contained.
 2. Contain the affected scope, let already authorized actions reach quiescence,
@@ -246,7 +251,7 @@ A containment is quiescent only when **every scope member's** plan version is
 still current and has no active action, running action, or committed reservation.
 Remaining planned actions are preserved. Quiescence is emitted once.
 
-#### Confirmed wait-for graph (v0.1 single-incident reference mode)
+#### Confirmed wait-for graph
 
 A stable prospective SCC is only a cyclic *risk*. Once a containment is
 quiescent, confirmation rebuilds an authoritative wait-for graph and decides, one
@@ -256,26 +261,28 @@ during normal traffic, while the confirmed graph is built after quiescence over
 the **full affected scope** from each scope member's first unfinished action,
 using the same committed-reservation conflict semantics as admission. The
 confirmed graph is facts-only evidence — waiting action, required resource,
-committed and occupied blockers, in-scope versus external blocker, deterministic
-directed edges, and cyclic SCCs — and carries no classification field. The
-confirmed cyclic SCC may be smaller than the containment scope: an upstream
-blocked scope member need not belong to the confirmed cycle.
+committed and occupied blockers, awaited actions of other robots, in-scope versus
+external blocker, deterministic directed edges, and cyclic SCCs — and carries no
+classification field. The confirmed cyclic SCC may be smaller than the
+containment scope: an upstream blocked scope member need not belong to the
+confirmed cycle.
 
 Classification is separate policy. An internal cycle *anywhere inside the frozen
 scope* is a confirmed hard deadlock; every scope member need not be in that
 cycle. An acyclic, fully in-scope graph is a cleared false positive: the incident
 is released and normal admission resumes on the next tick. A blocker outside the
-containment scope is an unsupported external dependency. v0.1 is a deliberately
-limited reference mode: at most one active containment incident exists globally,
-an unsupported incident is held with its evidence but neither expanded nor
-automatically re-evaluated. Upstream blocked-closure scope expansion is
-implemented; dynamic expansion after containment starts and idle-blocker
-recruitment remain future work. Active robots outside the frozen scope continue
-normal admission and execution while sharing authoritative occupancy and the
-global reservation ledger with recovery. Multiple simultaneous cyclic cores with
-overlapping or nested affected scopes are not jointly normalized into one
-incident: the single-active-incident controller selects the first group to reach
-the threshold.
+containment scope is an external dependency: the group waits for somebody else, is
+let go, and is observed again.
+
+At most one incident exists at a time, and it is short. It starts when a
+candidate becomes stable and ends in the tick in which it is confirmed, whatever
+the outcome. It does **not** last until the replacement plans have been carried
+out. The next incident may therefore involve the same robots while they are still
+under way, and disjoint deadlocks are handled one after the other. The affected
+scope also contains every robot that waits, directly or indirectly, for an action
+of a member, since replacing a plan must not remove an action somebody waits for.
+Active robots outside the scope continue normal admission and execution while
+sharing authoritative occupancy and the global reservation ledger.
 
 In the calibrated hero the confirmed cycle is the two-robot `R1 <-> R2`
 mutual-occupancy loop while the containment scope is all three robots; `R3` waits
@@ -292,20 +299,27 @@ Coordinates the transition from normal traffic to scoped MAPF recovery:
 4. Let already authorized progress reach a well-defined quiescent state.
 5. Recompute required claims and confirm a hard reservation deadlock.
 6. Snapshot current positions, current phase goals, and relevant obstacles.
-8. Call the MAPF adapter.
-9. Reject invalid or unsupported solutions.
-10. Compile valid paths into dependency-aware actions.
+7. Call the MAPF adapter for the whole scope. If the scope cannot reach its goals
+   together, search a plan that brings one robot to its goal while the others make
+   room.
+8. Reject invalid or unsupported solutions.
+9. Compile valid paths into dependency-aware actions.
 10. Bind the proposal to immutable trigger-core, affected-scope, and
-   confirmation-tick evidence.
+    confirmation-tick evidence.
 11. Revalidate quiescence, task phase, versions, starts, and ADG, then replace
-   every remaining phase route atomically.
-12. Present the replacement ADG plans to ordinary admission and asynchronous
-   execution; record completion before task-phase advancement. Atomic K-cell
-   initial admission currently rejects the hero recovery group: R1's first
-   action awaits R2's first action, R2's awaits R3's, while R3's third action
-   awaits R1's second action. The ADG would serialize these moves, but each
-   independent initial K=3 request reserves future resources without using
-   those dependencies as admission authority.
+    every remaining phase route atomically. **The incident ends here.**
+12. The replacement plans carry their own ordering. An action that has to wait
+    for another robot's action holds an *obligation* until that action completes.
+
+A plan with open obligations is *coordinated* and uses the recovery admission
+profile. Once the last one is met, the plan is an ordinary plan again. No
+component has to remember which incident it came from.
+
+Atomic K-cell initial admission would reject the hero recovery group: R1's first
+action awaits R2's first action, R2's awaits R3's, while R3's third action awaits
+R1's second action. The ADG would serialize these moves, but each independent
+initial K=3 request reserves future resources without using those dependencies as
+admission authority.
 
 The executable milestone selects Option B explicitly:
 `RECOVERY_ADG_BOUNDED_PREFIX` is a low-speed action-boundary-stoppable profile,
@@ -316,12 +330,10 @@ Normal admission remains unchanged. This software policy assumes the vehicle
 controller can stop at every action boundary under the selected recovery speed;
 the repository does not implement or prove physical braking.
 
-In the current lifecycle, `INSTALLED` means the replacement generation is
-eligible to request recovery admission; `EXECUTING` begins only when a recovery
-action actually starts. Exact installed robot/Plan versions, task,
-phase, action state, remaining progress, and reservations are revalidated before
-recording `COMPLETED`. A stale generation is not completed and is subsequently
-invalidated by the controller's normal refresh policy.
+`InstalledRecovery` keeps the evidence of a splice after its incident:
+`INSTALLED`, `EXECUTING` once one of its actions starts, and `COMPLETED` once each
+of its plans has been carried out or replaced again. Nothing waits for these
+states.
 
 Plan splice is a group transaction, not a loop of single-robot installs. Before
 any mutation, recovery stages the complete affected set, expected current plan
@@ -334,16 +346,32 @@ unchanged; a failed candidate consumes no plan version.
 The affected scope is exactly the solver and replacement participant set, even
 when other robots have active tasks. Those non-participants keep their current
 plans and versions and continue `NORMAL_K_CRUISE`. A scoped recovery may wait on
-their occupied or committed resources through the shared ledger; such external
-blocking is retried and is not terminal admission stall. Terminal
-`ADMISSION_STALLED` requires structural internal zero-progress with no running
-or committed participant authority. The focused contract is
+their occupied or committed resources through the shared ledger and retries on
+every tick. If the wait becomes mutual, it is a new cyclic risk and starts an
+incident of its own. The focused contract is
 `docs/architecture/local-scoped-recovery-with-active-nonparticipants.md`.
 Normal admission runs before recovery admission on each phased tick. This gives
-active non-participants admission-order priority and preserves safety, but v0.1
-does not guarantee that recovery avoids long-term starvation under continuously
-replenished normal traffic. The single-active-incident policy also does not
-create a second incident if new mutual blocking arises during active recovery.
+ordinary traffic admission-order priority and preserves safety, but it does not
+guarantee that a coordinated plan is never starved by continuously replenished
+normal traffic.
+
+### Recovery across incidents
+
+`RecoveryOrchestrator` holds what a single incident cannot know:
+
+- **Staged robots.** A robot that made room keeps its task and gets a new route to
+  its real goal once the robot it made room for has finished its task phase, or as
+  soon as it stands in somebody's way itself.
+- **Failed attempts.** The same group in the same situation is not planned again.
+- **Escalations.** When the kernel cannot help a blocked group, it says why, once,
+  and leaves the group alone until its situation changes:
+  `goal-unreachable`, `blocked-by-occupancy` (with robot and cell), `impossible`
+  (every arrangement was searched), `no-joint-plan` (a bounded search failed,
+  which proves nothing), or `no-net-progress` (each member took part in 12
+  interventions without finishing a task phase).
+- **Idle robots in the way.** By default they are only reported. With
+  `relocate_idle_robots=True` an idle robot that others wait for is sent to the
+  nearest cell that no plan, open task, station, or robot needs.
 
 ### MAPF adapter
 
@@ -364,18 +392,25 @@ participants deterministically, converts project `Cell(row, col)` to PIBT
 seed (default 0) and a bounded max timestep, and independently verifies every
 goal is reached before returning project-owned types. A timeout or goals-not-
 reached result is `solver-did-not-find-supported-solution`; it does not prove
-the instance is unsatisfiable, and no fallback solver is attempted.
+the instance is unsatisfiable.
 
-`build_recovery_proposal` is staged read-only and produces a
-`RecoveryProposal` bound to one immutable `RecoveryIncidentRef` (trigger core,
-affected scope, confirmation tick) — the confirmed containment scope as
-the agent set (the cyclic core only triggers recovery), authoritative quiescent
-starts, current task-phase goals, PIBT paths re-checked by a solver-independent
-validator, and new-version ADG plans compiled through `compile_adg`. It never
-installs plans, changes versions, or mutates reservations. `commit_recovery_splice`
-clones and validates the whole group before WorldState publishes the version
-transition in one aggregate swap. The old suffix is discarded, never appended or
-rejoined; task identity, payload, phase, position, and occupancy are preserved.
+`make_way` is the fallback and has no third-party code. For one participant at a
+time, closest first, it searches the arrangements in which that robot reaches its
+goal while the others step aside. It also covers participants that share a goal.
+The search is bounded; only an exhausted search proves that there is no way. Both
+solvers first look for ways around robots that are parked outside the scope.
+
+`build_recovery_proposal` is staged read-only and produces a `RecoveryProposal`
+bound to one immutable `RecoveryIncidentRef` (trigger core, affected scope,
+confirmation tick) — the confirmed containment scope as the agent set (the
+cyclic core only triggers recovery), authoritative quiescent starts, current
+task-phase goals (or a staging cell, together with the robot it makes room for),
+paths re-checked by a solver-independent validator, and new-version ADG plans
+compiled through `compile_adg`. It never installs plans, changes versions, or
+mutates reservations. `commit_recovery_splice` clones and validates the whole
+group before WorldState publishes the version transition in one aggregate swap.
+The old suffix is discarded, never appended or rejoined; task identity, payload,
+phase, position, and occupancy are preserved.
 
 ### ADG compiler and executor
 
@@ -433,15 +468,17 @@ The normal execution tick is fixed as:
 2. validate the entire completion batch from one snapshot;
 3. atomically apply position transfers and action completion;
 4. release completed reservations;
-5. detect recovery completion, record the conditional completed checkpoint,
-   then release the completed incident;
-6. advance task phases, dispatch, and install phase plans;
+   and discharge the obligations that waited for the completed actions;
+5. record splices whose plans are done (evidence only);
+6. advance task phases, dispatch, install phase plans, and send staged robots on;
 7. collect initial and rolling admission requests;
-8. batch-admit them with explicit robot-ID arbitration;
+8. batch-admit ordinary plans with explicit robot-ID arbitration, then
+   coordinated plans;
 9. collect eligible starts from one snapshot;
 10. start every validated action;
 11. generate read-only preview evidence;
-12. confirm a quiescent containment into the confirmed wait-for graph;
+12. confirm a quiescent containment into the confirmed wait-for graph, plan and
+    publish the splice, and end the incident;
 13. append events in deterministic order;
 14. advance the tick.
 
@@ -473,6 +510,9 @@ The first implementation must encode and test at least these invariants:
 7. A solver failure leaves affected robots stopped in a diagnosable fail-safe
    state.
 8. A preview claim never owns a resource and cannot displace a committed claim.
+9. Every open obligation refers to an action of a current plan. A splice that
+   would leave one dangling is rejected.
+10. An incident never outlives the tick in which it was confirmed.
 
 ## Architectural boundary
 

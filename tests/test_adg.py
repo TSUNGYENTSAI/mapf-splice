@@ -76,14 +76,10 @@ def test_adg_rejects_a_synchronized_rotation_that_cannot_be_serialized() -> None
         )
 
 
-def test_adg_requires_stay_at_goal_semantics() -> None:
+def test_adg_accepts_a_path_that_crosses_its_own_goal() -> None:
+    # A robot that makes room may have to pass its goal before it can end there.
     paths = {
         "R1": (Cell(0, 0), Cell(0, 1), Cell(0, 0), Cell(0, 1)),
     }
-
-    with pytest.raises(MapfSolutionError, match="stay-at-goal"):
-        compile_adg(
-            paths,
-            plan_versions={"R1": 1},
-            task_ids={"R1": "T1"},
-        )
+    plans = compile_adg(paths, plan_versions={"R1": 1}, task_ids={"R1": "T1"})
+    assert [action.end for action in plans["R1"].actions] == list(paths["R1"][1:])

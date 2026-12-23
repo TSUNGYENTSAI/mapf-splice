@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from types import MappingProxyType
 
@@ -16,6 +16,7 @@ from mapf_splice.domain import (
     DomainError,
     Plan,
 )
+from mapf_splice.routing import distances_to
 from mapf_splice.scenario import WarehouseMap
 from mapf_splice.tasking import current_phase_goal
 from mapf_splice.world import WorldState
@@ -48,10 +49,9 @@ class RecoveryState(StrEnum):
     PROPOSAL_READY = "proposal-ready"
     UNSUPPORTED_OR_FAILED = "unsupported-or-failed"
     INSTALL_FAILED = "install-failed"
+    # The incident is over from here on; see deadlock.InstalledRecovery.
     INSTALLED = "installed"
     EXECUTING = "executing"
-    ADMISSION_FAILED = "admission-failed"
-    ADMISSION_STALLED = "admission-stalled"
     COMPLETED = "completed"
 
 
@@ -203,6 +203,9 @@ class RecoveryProposal:
 
     ``scope_identity`` is the full affected containment scope (the MAPF
     participant set), not merely the cyclic trigger core.
+
+    ``goals`` are where the paths end. For a *staged* participant that is not its
+    task-phase goal: it makes room and has to wait there for ``waits_for[robot]``.
     """
 
     incident_ref: RecoveryIncidentRef
@@ -212,6 +215,8 @@ class RecoveryProposal:
     solution: ScopedMapfSolution
     plans: Mapping[str, RecoveryPlanSpec | Plan]
     metadata: RecoverySolverMetadata
+    phase_goals: Mapping[str, Cell] = field(default_factory=dict)
+    waits_for: Mapping[str, str] = field(default_factory=dict)
 
     @property
     def scope_identity(self) -> tuple[tuple[str, int], ...]:
@@ -282,12 +287,23 @@ class RecoveryProposal:
         object.__setattr__(self, "starts", MappingProxyType(dict(self.starts)))
         object.__setattr__(self, "goals", MappingProxyType(dict(self.goals)))
         object.__setattr__(self, "plans", MappingProxyType(specs))
+        phase_goals = dict(self.phase_goals) or dict(self.goals)
+        staged = {r for r in ids if self.goals[r] != phase_goals.get(r)}
+        if set(phase_goals) != members or set(self.waits_for) != staged:
+            raise DomainError("exactly the participants off their goal must be staged")
+        if any(q not in members - staged for q in self.waits_for.values()):
+            raise DomainError("a staged robot must wait for one that is not staged")
+        object.__setattr__(self, "phase_goals", MappingProxyType(phase_goals))
+        object.__setattr__(self, "waits_for", MappingProxyType(dict(self.waits_for)))
 
 
 @dataclass(frozen=True, slots=True)
 class RecoveryPlanningFailure:
     reason: RecoveryFailureReason
     detail: str
+    # Every arrangement was tried: no participant can reach its goal, wherever the
+    # others stand. Otherwise the bounded search merely found nothing.
+    proven_impossible: bool = False
 
 
 class RecoveryInstallFailureReason(StrEnum):
@@ -414,23 +430,29 @@ def build_recovery_proposal(
     incident: ConfirmedRecoveryIncident,
     warehouse_map: WarehouseMap,
     *,
+    parked: Iterable[Cell] = (),
     seed: int = DEFAULT_RECOVERY_SEED,
     max_timestep: int = DEFAULT_RECOVERY_MAX_TIMESTEP,
 ) -> RecoveryProposal | RecoveryPlanningFailure:
     """Produce and validate a scoped MAPF recovery proposal (read-only).
 
-    ``scope_identity`` is the full affected containment scope; the MAPF
-    participant set equals it. This function does not rediscover or expand the
-    scope. It never mutates world state, installs plans, or changes plan
-    versions or reservations, and returns a validated, not-yet-installed
-    RecoveryProposal or a typed RecoveryPlanningFailure. The PyPIBT adapter is
-    imported lazily here to keep the module import cycle-free and NumPy-free.
+    ``scope_identity`` is the full affected containment scope; the participant set
+    equals it. This function does not rediscover or expand the scope, never mutates
+    world state, and returns a validated, not-yet-installed RecoveryProposal or a
+    typed RecoveryPlanningFailure.
+
+    First all participants to their goals. If that fails, or two of them want the
+    same cell, one participant at a time, closest first, while the others make room.
+    ``parked`` cells belong to robots outside the scope that have nothing to do.
+    Ways around them are preferred; otherwise the plan leads through them, and the
+    wait for such a robot is reported once somebody really stands in front of it.
+
+    The solvers are imported lazily to keep this module cycle-free and NumPy-free.
     """
-    from mapf_splice.mapf_pibt import solve
+    from mapf_splice import make_way, mapf_pibt
 
     scope_identity = incident.ref.scope_identity
-    scope_ids = tuple(sorted(robot_id for robot_id, _ in scope_identity))
-    expected_versions = {robot_id: version for robot_id, version in scope_identity}
+    scope_ids = tuple(robot_id for robot_id, _ in scope_identity)
 
     # The confirmed incident owns the frozen participant set. Validate those
     # members only; unrelated active robots are intentionally absent from MAPF.
@@ -461,68 +483,105 @@ def build_recovery_proposal(
             )
 
     starts = {robot_id: world.robots[robot_id].position for robot_id in scope_ids}
-    goals: dict[str, Cell] = {}
+    phase_goals: dict[str, Cell] = {}
     for robot_id in scope_ids:
         try:
-            goals[robot_id] = current_phase_goal(world, robot_id)
+            phase_goals[robot_id] = current_phase_goal(world, robot_id)
         except DomainError as error:
             return RecoveryPlanningFailure(
                 RecoveryFailureReason.INVALID_TASK_PHASE,
                 f"{robot_id}: {error}",
             )
-    if len(set(goals.values())) != len(goals):
-        return RecoveryPlanningFailure(
-            RecoveryFailureReason.DUPLICATE_GOAL,
-            "participants share a current task-phase goal",
+
+    def proposal(
+        solution: ScopedMapfSolution,
+        solver: str,
+        goals: dict[str, Cell],
+        waits_for: dict[str, str],
+        source_commit: str = "",
+    ) -> RecoveryProposal | RecoveryPlanningFailure:
+        problem = ScopedMapfProblem(
+            scope_ids, starts, goals, warehouse_map, max_timestep, seed
+        )
+        try:
+            validate_synchronized_solution(solution, problem=problem)
+        except RecoveryValidationError as error:
+            return RecoveryPlanningFailure(
+                RecoveryFailureReason.INVALID_SOLUTION, str(error)
+            )
+        try:
+            plans = compile_adg(
+                solution.paths,
+                plan_versions={r: version + 1 for r, version in scope_identity},
+                task_ids={r: world.robots[r].active_task_id for r in scope_ids},
+            )
+        except MapfSolutionError as error:
+            return RecoveryPlanningFailure(
+                RecoveryFailureReason.ADG_REJECTED, str(error)
+            )
+        return RecoveryProposal(
+            incident_ref=incident.ref,
+            expected_plan_versions=dict(scope_identity),
+            starts=starts,
+            goals=goals,
+            solution=solution,
+            plans=plans,
+            metadata=RecoverySolverMetadata(
+                solver=solver,
+                seed=seed,
+                max_timestep=max_timestep,
+                makespan=solution.makespan,
+                source_commit=source_commit,
+            ),
+            phase_goals=phase_goals,
+            waits_for=waits_for,
         )
 
-    problem = ScopedMapfProblem(
-        robot_ids=scope_ids,
-        starts=starts,
-        goals=goals,
-        warehouse_map=warehouse_map,
-        max_timestep=max_timestep,
-        seed=seed,
+    parked = frozenset(parked)
+    maps = [warehouse_map.with_closed(parked)] if parked else []
+    maps.append(warehouse_map)
+
+    failure = RecoveryPlanningFailure(
+        RecoveryFailureReason.DUPLICATE_GOAL,
+        "participants share a current task-phase goal",
     )
-    solution = solve(problem)
-    if isinstance(solution, RecoveryPlanningFailure):
-        return solution
+    if len(set(phase_goals.values())) == len(scope_ids):
+        for candidate_map in maps:
+            outcome = mapf_pibt.solve(
+                ScopedMapfProblem(
+                    scope_ids, starts, phase_goals, candidate_map, max_timestep, seed
+                )
+            )
+            if isinstance(outcome, ScopedMapfSolution):
+                outcome = proposal(
+                    outcome, "pibt", phase_goals, {}, PYPIBT_SOURCE_COMMIT
+                )
+            if isinstance(outcome, RecoveryProposal):
+                return outcome
+            failure = outcome
 
-    try:
-        validate_synchronized_solution(solution, problem=problem)
-    except RecoveryValidationError as error:
-        return RecoveryPlanningFailure(
-            RecoveryFailureReason.INVALID_SOLUTION, str(error)
+    def way_to_go(robot_id: str) -> tuple[int, str]:
+        distance = distances_to(
+            phase_goals[robot_id], is_traversable=warehouse_map.is_traversable
         )
+        return distance.get(starts[robot_id], 1 << 30), robot_id
 
-    task_ids = {
-        robot_id: world.robots[robot_id].active_task_id for robot_id in scope_ids
-    }
-    new_versions = {robot_id: expected_versions[robot_id] + 1 for robot_id in scope_ids}
-    try:
-        plans = compile_adg(
-            solution.paths,
-            plan_versions=new_versions,
-            task_ids=task_ids,
-        )
-    except MapfSolutionError as error:
-        return RecoveryPlanningFailure(RecoveryFailureReason.ADG_REJECTED, str(error))
-
-    return RecoveryProposal(
-        incident_ref=incident.ref,
-        expected_plan_versions=expected_versions,
-        starts=starts,
-        goals=goals,
-        solution=solution,
-        plans=plans,
-        metadata=RecoverySolverMetadata(
-            solver="pibt",
-            seed=seed,
-            max_timestep=max_timestep,
-            makespan=solution.makespan,
-            source_commit=PYPIBT_SOURCE_COMMIT,
-        ),
-    )
+    proven_impossible = True
+    for keeper in sorted(scope_ids, key=way_to_go):
+        for candidate_map in maps:
+            solution, exhausted = make_way.solve(
+                starts, keeper, phase_goals[keeper], candidate_map
+            )
+            if solution is not None and solution.makespan <= max_timestep:
+                goals = {r: path[-1] for r, path in solution.paths.items()}
+                staged = {r: keeper for r in scope_ids if goals[r] != phase_goals[r]}
+                outcome = proposal(solution, "make-way", goals, staged)
+                if isinstance(outcome, RecoveryProposal):
+                    return outcome
+                failure = outcome
+        # The last map has no closed cells, so only its search can prove anything.
+        proven_impossible &= solution is None and exhausted
+    return replace(failure, proven_impossible=proven_impossible)
 
 
 def _install_failure(
@@ -646,7 +705,8 @@ def commit_recovery_splice(
                 robot.active_task_id is None
                 or plan.task_id != robot.active_task_id
                 or staged[robot_id].task_id != robot.active_task_id
-                or current_phase_goal(world, robot_id) != proposal.goals[robot_id]
+                or current_phase_goal(world, robot_id)
+                != proposal.phase_goals[robot_id]
             ):
                 return _install_failure(
                     RecoveryInstallFailureReason.TASK_OR_PHASE_CHANGED, robot_id

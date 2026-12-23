@@ -20,12 +20,8 @@ def _validate_solution(paths: Mapping[str, Sequence[Cell]]) -> int:
     configuration_count = lengths.pop()
 
     for robot_id, path in paths.items():
-        goal = path[-1]
-        first_goal_index = path.index(goal)
-        if any(cell != goal for cell in path[first_goal_index:]):
-            raise MapfSolutionError(
-                f"path for {robot_id} does not use stay-at-goal semantics"
-            )
+        # A path may cross its own goal and come back, e.g. to let somebody out of a
+        # spur. A task phase ends with its plan, never by touching the goal.
         for start, end in zip(path, path[1:], strict=False):
             if start.manhattan_distance(end) not in {0, 1}:
                 raise MapfSolutionError(

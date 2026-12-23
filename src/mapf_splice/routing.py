@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import itertools
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from heapq import heappop, heappush
@@ -23,6 +24,25 @@ RouteResult = RoutePath | NoPath
 
 # The order is part of seeded reproducibility and reproduces the hero routes.
 NEIGHBOR_OFFSETS = ((1, 0), (0, -1), (0, 1), (-1, 0))
+
+
+def neighbors(cell: Cell, is_traversable: Callable[[Cell], bool]) -> list[Cell]:
+    around = (Cell(cell.row + row, cell.col + col) for row, col in NEIGHBOR_OFFSETS)
+    return [near for near in around if is_traversable(near)]
+
+
+def distances_to(
+    goal: Cell, *, is_traversable: Callable[[Cell], bool]
+) -> dict[Cell, int]:
+    """Steps to ``goal`` from every cell that can reach it, the goal included."""
+    distance, queue = {goal: 0}, deque([goal])
+    while queue:
+        cell = queue.popleft()
+        for near in neighbors(cell, is_traversable):
+            if near not in distance:
+                distance[near] = distance[cell] + 1
+                queue.append(near)
+    return distance
 
 
 def find_path(

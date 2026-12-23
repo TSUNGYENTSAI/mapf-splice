@@ -46,7 +46,7 @@ export const STORIES = {
       runtimeStage('quiescence-confirmation','Quiescence & confirmation',anchor(18,'after-preview'),anchor(18,'after-confirmation'),'confirmed-scc','Quiescence precedes the authoritative confirmed wait-for graph.',{overlays:['affected-scope','confirmed-edges'],holds:[{at:anchor(18,'after-preview'),durationMs:700}]}),
       runtimeStage('atomic-splice','Atomic splice',anchor(18,'after-recovery-install'),anchor(18,'after-recovery-install'),'splice','Participant plans publish together; R4 is compared from exact frames.',{holds:[{at:anchor(18,'after-recovery-install'),durationMs:900}]}),
       runtimeStage('recovery-execution','Recovery execution',anchor(19,'after-completions'),anchor(33,'after-action-start'),'execution','Admission, starts, completions, and remaining ticks come from each replay frame.'),
-      runtimeStage('recovery-complete','Recovery completes',anchor(34,'after-completions'),anchor(34,'after-recovery-completion'),'execution','The exact recovery-completion event releases the incident.',{holds:[{at:anchor(34,'after-recovery-completion'),durationMs:1000}]})
+      runtimeStage('recovery-complete','Recovery completes',anchor(34,'after-completions'),anchor(34,'after-recovery-completion'),'execution','The incident ended at the splice. This event only records that the last replacement action is done.',{holds:[{at:anchor(34,'after-recovery-completion'),durationMs:1000}]})
     ]
   }]},
   C:{id:'C',title:'Detect, Contain, Then Confirm',claim:'A predicted cycle is evidence of risk, not yet an authoritative deadlock.',caseId:'three-robot-k3',conclusion:'Observe → Contain → Drain → Confirm.',terminalFrame:anchor(18,'after-confirmation'),segments:[{

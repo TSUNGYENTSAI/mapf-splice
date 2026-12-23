@@ -2,6 +2,39 @@
 
 All notable changes to MAPF Splice are documented in this file.
 
+## Unreleased
+
+A recovery incident now ends when its splice is published.
+
+### Changed
+
+- An incident no longer lasts until all of its robots have reached their goals.
+  Waiting for another robot's action is an obligation of the plan. While an
+  incident was open, v0.1.0 could not see any other deadlock; two robots that met
+  head-on during a recovery stayed there for ever.
+- Coordinated admission is chosen by open obligations instead of by incident, and
+  may serve plans of several splices at once.
+- Recovery completion is evidence only (`InstalledRecovery`). Nothing waits for it.
+- A plan that never got its first window takes part in deadlock detection.
+- A lifelong run no longer ends at the first failed recovery, but when nothing
+  moves any more. `three-robot-*` validation cases switch on idle-robot relocation
+  and finish at other ticks than in 0.1.0.
+
+### Added
+
+- Fallback planning that brings one robot to its goal while the others make room,
+  also when two robots share a goal.
+- Typed escalations (`recovery-escalated`) for blocked groups the kernel cannot
+  help, instead of a silent wait.
+- `relocate_idle_robots`, off by default: move an idle robot that blocks others to
+  a nearby free cell.
+
+### Removed
+
+- `RecoveryAdmissionRequest`, `RecoveryAdmissionError`, and the recovery states
+  and events for failed and stalled admission. A stall is now detected and
+  recovered like any other deadlock; an inconsistent ledger raises `TrafficError`.
+
 ## 0.1.0 - 2026-08-21
 
 First public reference release:

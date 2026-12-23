@@ -21,22 +21,16 @@ from mapf_splice.domain import (  # noqa: E402
     VertexResource,
 )
 from mapf_splice.planning import compile_path  # noqa: E402
-from mapf_splice.recovery import (  # noqa: E402
-    RecoveryIncidentRef,  # noqa: E402
-    RecoveryState,  # noqa: E402
-)
 from mapf_splice.replay import FrameRecorder, validate_replay  # noqa: E402
 from mapf_splice.scenario import WarehouseMap, load_scenario  # noqa: E402
 from mapf_splice.simulation import DeterministicSimulator  # noqa: E402
 from mapf_splice.trace import EventKind  # noqa: E402
 from mapf_splice.traffic import (  # noqa: E402
     CommittedReservationLedger,
-    RecoveryAdmissionError,
-    RecoveryAdmissionFailureReason,
-    RecoveryAdmissionRequest,
     RecoveryBlockedReason,
     TrafficError,
 )
+from mapf_splice.world import WorldState  # noqa: E402
 
 ROOT = Path(__file__).parents[1]
 SCENARIO = ROOT / "scenarios/compact-three-robot/scenario.json"
@@ -46,10 +40,7 @@ FOUR_ROBOT_SCENARIO = ROOT / "scenarios/compact-four-robot/scenario.json"
 def _advance_to_installed(sim: DeterministicSimulator, limit: int = 100) -> None:
     for _ in range(limit):
         sim.tick()
-        containment = sim.deadlock_controller.containment
-        if containment is not None and (
-            containment.recovery_state is RecoveryState.INSTALLED
-        ):
+        if sim.deadlock_controller.installed_recoveries:
             return
     pytest.fail(f"recovery was not installed within {limit} ticks")
 
@@ -72,59 +63,27 @@ def _plan(robot_id: str, row: int, *, dependency: ActionRef | None = None) -> Pl
     return Plan(robot_id, 3, f"T-{robot_id}", Cell(row, 2), (first, second))
 
 
-def _request(ids: tuple[str, ...], horizon: int = 2) -> RecoveryAdmissionRequest:
-    return RecoveryAdmissionRequest(
-        RecoveryIncidentRef(
-            tuple((robot_id, 2) for robot_id in ids[:2]),
-            tuple((robot_id, 2) for robot_id in ids),
-            18,
-        ),
-        tuple((robot_id, 3) for robot_id in ids),
-        ids,
-        horizon,
-        19,
-    )
-
-
-def test_request_rejects_duplicate_installed_robot_id() -> None:
-    with pytest.raises(TrafficError, match="robot ids must be unique"):
-        RecoveryAdmissionRequest(
-            RecoveryIncidentRef(
-                (("A", 2), ("B", 2)), (("A", 2), ("B", 2)), 18
-            ),
-            (("A", 3), ("A", 4), ("B", 3)),
-            ("A", "B"),
-            1,
-            19,
-        )
-
-
 def test_recovery_admission_rejects_duplicate_robot_plans() -> None:
     plan = _plan("A", 0)
-    other = _plan("B", 1)
     ledger = CommittedReservationLedger(1)
-    with pytest.raises(RecoveryAdmissionError) as caught:
+    with pytest.raises(TrafficError, match="duplicate robots"):
         ledger.admit_recovery_group(
-            _request(("A", "B"), 1),
-            (plan, plan, other),
+            (plan, plan, _plan("B", 1)),
             occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
+            tick=19,
         )
-    assert (
-        caught.value.reason
-        is RecoveryAdmissionFailureReason.PARTICIPANT_COVERAGE_MISMATCH
-    )
 
 
 def test_layered_scan_order_is_observable() -> None:
     plans = tuple(_plan(robot_id, row) for row, robot_id in enumerate(("A", "B", "C")))
     ledger = CommittedReservationLedger(2)
     result = ledger.admit_recovery_group(
-        _request(("A", "B", "C")),
         plans,
         occupied={
             Cell(row, 0): robot_id
             for row, robot_id in enumerate(("A", "B", "C"))
         },
+        tick=19,
     )
     assert result.evaluation_order == (
         ActionRef("A", 3, 0),
@@ -151,14 +110,42 @@ def test_cross_robot_dependency_requires_completion(
 ) -> None:
     predecessor = _plan("A", 0)
     dependent = _plan("B", 1, dependency=predecessor.actions[0].ref)
-    predecessor.actions[0].status = status
     ledger = CommittedReservationLedger(1)
     if live_commit:
         ledger._commit((predecessor.actions[0],))
+    world = WorldState(
+        robots={
+            plan.robot_id: Robot(
+                plan.robot_id,
+                plan.actions[0].start,
+                active_task_id=plan.task_id,
+                plan_version=3,
+            )
+            for plan in (predecessor, dependent)
+        },
+        tasks={
+            plan.task_id: Task(
+                plan.task_id,
+                plan.phase_goal,
+                plan.phase_goal,
+                0,
+                TaskStatus.TO_PICKUP,
+                plan.robot_id,
+            )
+            for plan in (predecessor, dependent)
+        },
+        plans={"A": predecessor, "B": dependent},
+        reservations=ledger,
+    )
+    predecessor.actions[0].status = status
+    world.discharge_met_obligations()
+    assert dependent.is_coordinated is not allowed
+    # The evidence of the ordering survives its fulfilment.
+    assert dependent.actions[0].dependencies == (predecessor.actions[0].ref,)
     result = ledger.admit_recovery_group(
-        _request(("A", "B"), 1),
         (predecessor, dependent),
         occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
+        tick=19,
     )
     robot = next(item for item in result.robots if item.robot_id == "B")
     assert bool(robot.granted_actions) is allowed
@@ -173,9 +160,9 @@ def test_external_occupancy_is_typed_retryable_blocking_evidence() -> None:
     plans = (_plan("A", 0), _plan("B", 1))
     ledger = CommittedReservationLedger(1)
     result = ledger.admit_recovery_group(
-        _request(("A", "B"), 1),
         plans,
         occupied={Cell(0, 0): "A", Cell(1, 0): "B", Cell(0, 1): "N"},
+        tick=19,
     )
     robot = next(item for item in result.robots if item.robot_id == "A")
     assert robot.blocked_reason is RecoveryBlockedReason.OCCUPIED_RESOURCE
@@ -196,9 +183,9 @@ def test_mixed_internal_and_external_conflicts_preserve_all_blocker_evidence() -
     ledger._resources_by_action = {internal: {vertex}, external: {edge}}
 
     result = ledger.admit_recovery_group(
-        _request(("A", "B"), 1),
         plans,
         occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
+        tick=19,
     )
 
     robot = next(item for item in result.robots if item.robot_id == "A")
@@ -213,32 +200,14 @@ def test_mixed_internal_and_external_conflicts_preserve_all_blocker_evidence() -
     assert result.has_external_block is True
 
 
-def test_missing_dependency_is_invalid_recovery_plan() -> None:
-    plans = (_plan("A", 0, dependency=ActionRef("N", 9, 0)), _plan("B", 1))
-    ledger = CommittedReservationLedger(1)
-    with pytest.raises(RecoveryAdmissionError) as caught:
-        ledger.admit_recovery_group(
-            _request(("A", "B"), 1),
-            plans,
-            occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
-        )
-    assert caught.value.reason is RecoveryAdmissionFailureReason.INVALID_RECOVERY_PLAN
-
-
-def test_noncontiguous_completed_prefix_is_invalid_current_frontier() -> None:
+def test_noncontiguous_completed_prefix_is_an_invariant_violation() -> None:
     plans = (_plan("A", 0), _plan("B", 1))
     plans[0].actions[1].status = ActionStatus.COMPLETED
     ledger = CommittedReservationLedger(1)
-    with pytest.raises(RecoveryAdmissionError) as caught:
+    with pytest.raises(TrafficError):
         ledger.admit_recovery_group(
-            _request(("A", "B"), 1),
-            plans,
-            occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
+            plans, occupied={Cell(0, 0): "A", Cell(1, 0): "B"}, tick=19
         )
-    assert (
-        caught.value.reason
-        is RecoveryAdmissionFailureReason.INVALID_CURRENT_FRONTIER
-    )
 
 
 def test_blocked_frontier_prevents_later_suffix_but_other_robot_continues() -> None:
@@ -246,9 +215,9 @@ def test_blocked_frontier_prevents_later_suffix_but_other_robot_continues() -> N
     other = _plan("B", 1)
     ledger = CommittedReservationLedger(2)
     result = ledger.admit_recovery_group(
-        _request(("A", "B")),
         (blocker, other),
         occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
+        tick=19,
     )
     robots = {robot.robot_id: robot for robot in result.robots}
     assert robots["A"].evaluated_actions == (ActionRef("A", 3, 0),)
@@ -267,16 +236,10 @@ def test_atomic_publication_failure_leaves_ledger_unchanged() -> None:
     plans = (_plan("A", 0), _plan("B", 1))
     ledger = FailingLedger(2)
     before = ledger.reservation_snapshot()
-    with pytest.raises(RecoveryAdmissionError, match="injected") as caught:
+    with pytest.raises(TrafficError, match="injected"):
         ledger.admit_recovery_group(
-            _request(("A", "B")),
-            plans,
-            occupied={Cell(0, 0): "A", Cell(1, 0): "B"},
+            plans, occupied={Cell(0, 0): "A", Cell(1, 0): "B"}, tick=19
         )
-    assert (
-        caught.value.reason
-        is RecoveryAdmissionFailureReason.ATOMIC_PUBLICATION_FAILED
-    )
     assert ledger.reservation_snapshot() == before
     assert ledger.all_committed_actions() == ()
 
@@ -291,9 +254,8 @@ def test_hero_executes_recovery_and_resumes_tasks_safely(horizon: int) -> None:
         sim.tick()
         sim.world.validate()
         assert len(sim.world.occupied_cells()) == len(sim.world.robots)
-        containment = sim.deadlock_controller.containment
-        if containment and containment.installed_plan_versions:
-            for robot_id, version in containment.installed_plan_versions.items():
+        for recovery in sim.deadlock_controller.installed_recoveries:
+            for robot_id, version in recovery.installed_plan_versions.items():
                 committed = sim.world.reservations.committed_actions(robot_id, version)
                 assert len(committed) <= horizon
                 indices = tuple(ref.action_index for ref in committed)
@@ -369,11 +331,11 @@ def test_active_nonparticipant_executes_during_scoped_recovery() -> None:
     r4_task_id = initial_r4.active_task_id
     _advance_to_installed(sim)
 
-    containment = sim.deadlock_controller.containment
-    assert containment is not None
-    assert containment.scope_identity == (("R1", 2), ("R2", 2), ("R3", 2))
-    assert tuple(containment.recovery_proposal.plans) == ("R1", "R2", "R3")
-    assert containment.installed_plan_versions == {"R1": 3, "R2": 3, "R3": 3}
+    assert sim.deadlock_controller.containment is None
+    (recovery,) = sim.deadlock_controller.installed_recoveries
+    assert recovery.proposal.scope_identity == (("R1", 2), ("R2", 2), ("R3", 2))
+    assert tuple(recovery.proposal.plans) == ("R1", "R2", "R3")
+    assert recovery.installed_plan_versions == {"R1": 3, "R2": 3, "R3": 3}
     assert sim.world.robots["R4"].active_task_id == r4_task_id
     installed_r4_plan = sim.world.plans["R4"]
     assert (
@@ -484,7 +446,8 @@ def test_external_nonparticipant_releases_frontier_then_recovery_retries() -> No
     )
     assert external_wait.tick <= r4_release.tick < recovery_completed.tick
     assert not any(
-        event.kind is EventKind.RECOVERY_ADMISSION_STALLED
+        event.kind in {EventKind.CONTAINMENT_STARTED, EventKind.RECOVERY_ESCALATED}
+        and event.tick > external_wait.tick
         for event in sim.trace.events
     )
     artifact = sim.recorder.artifact(
@@ -503,27 +466,29 @@ def test_external_nonparticipant_releases_frontier_then_recovery_retries() -> No
     assert {item["resource"]["type"] for item in external_blockers} >= {"vertex"}
 
 
-def test_zero_authority_zero_grant_stalls_without_retry() -> None:
+def test_a_dependency_cycle_is_recovered_as_an_incident_of_its_own() -> None:
     sim = DeterministicSimulator.from_scenario(
         load_scenario(SCENARIO), committed_horizon=3
     )
     _advance_to_installed(sim)
+    installed_at = sim.world.tick
     plans = sim.world.plans
+    # The compiler never builds this: R3 now waits for the end of R1's plan while R1
+    # waits, through R2, for the beginning of R3's.
     plans["R3"].actions[0].dependencies = (plans["R1"].actions[-1].ref,)
-    sim.tick()
-    assert (
-        sim.deadlock_controller.containment.recovery_state
-        is RecoveryState.ADMISSION_STALLED
-    )
-    count = sum(
-        event.kind is EventKind.RECOVERY_ADMISSION_EVALUATED
+    for _ in range(100):
+        sim.tick()
+        sim.world.validate()
+        if {task.status for task in sim.world.tasks.values()} == {TaskStatus.COMPLETED}:
+            break
+    second = [
+        event
         for event in sim.trace.events
-    )
-    sim.tick()
-    assert sum(
-        event.kind is EventKind.RECOVERY_ADMISSION_EVALUATED
-        for event in sim.trace.events
-    ) == count
+        if event.kind is EventKind.RECOVERY_INSTALL_SUCCEEDED
+        and event.tick >= installed_at
+    ]
+    assert dict(second[0].details)["versions"] == "R1@4,R2@4,R3@4"
+    assert {task.status for task in sim.world.tasks.values()} == {TaskStatus.COMPLETED}
 
 
 def test_delayed_recovery_completes_with_dependency_order_preserved() -> None:
@@ -531,9 +496,10 @@ def test_delayed_recovery_completes_with_dependency_order_preserved() -> None:
         load_scenario(SCENARIO), committed_horizon=3
     )
     _advance_to_installed(sim)
+    (recovery,) = sim.deadlock_controller.installed_recoveries
     dependencies = {
         action.ref: action.dependencies
-        for plan in sim.deadlock_controller.containment.recovery_proposal.plans.values()
+        for plan in recovery.proposal.plans.values()
         for action in plan.actions
     }
     sim.delay_schedule = DeterministicDelaySchedule(7, 1.0, 2, 2)

@@ -5,7 +5,6 @@ import pytest
 
 pytest.importorskip("numpy")
 
-from mapf_splice.deadlock import ContainmentState  # noqa: E402
 from mapf_splice.recovery import (  # noqa: E402
     RecoveryFailureReason,
     RecoveryPlanningFailure,
@@ -35,11 +34,9 @@ def _run_to_recovery(horizon: int) -> DeterministicSimulator:
 @pytest.mark.parametrize("horizon", [3, 4, 5])
 def test_confirmed_deadlock_produces_recovery_proposal(horizon: int) -> None:
     sim = _run_to_recovery(horizon)
-    containment = sim.deadlock_controller.containment
-    assert containment.state is ContainmentState.CONFIRMED_DEADLOCK
-    assert containment.recovery_state is RecoveryState.INSTALLED
-    assert containment.recovery_failure is None
-    proposal = containment.recovery_proposal
+    recovery = sim.deadlock_controller.installed_recoveries[-1]
+    assert recovery.recovery_state is RecoveryState.INSTALLED
+    proposal = recovery.proposal
     assert isinstance(proposal, RecoveryProposal)
     assert set(proposal.plans) == {"R1", "R2", "R3"}
     for robot_id in ("R1", "R2", "R3"):
@@ -59,12 +56,12 @@ def test_recovery_is_attempted_exactly_once(horizon: int) -> None:
     assert len(ready) == 1
 
 
-def test_record_recovery_does_not_overwrite_existing_result() -> None:
+def test_a_result_without_a_confirmed_incident_is_ignored() -> None:
     sim = _run_to_recovery(3)
     controller = sim.deadlock_controller
-    original = controller.containment.recovery_proposal
+    before = controller.installed_recoveries
     controller.record_recovery(
         RecoveryPlanningFailure(RecoveryFailureReason.SOLVER_NO_SOLUTION, "ignored")
     )
-    assert controller.containment.recovery_proposal is original
-    assert controller.containment.recovery_state is RecoveryState.INSTALLED
+    assert controller.containment is None
+    assert controller.installed_recoveries == before

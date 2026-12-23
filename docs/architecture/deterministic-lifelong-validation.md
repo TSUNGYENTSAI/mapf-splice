@@ -37,14 +37,15 @@ plan, payload, action, or reservation remains active.
 
 ## 4. Progress and watchdog
 
-Production trace events define observable progress: task assignment or status
-change, plan installation, action start/completion, stable SCC detection,
-containment transition, recovery proposal/installation/admission progress,
-recovery completion, and containment release. Reservation-frontier progress is
-represented by accepted admission or recovery-prefix grants. A future release,
-a running multi-tick action, or a deterministic delay is legitimate waiting and
-does not expire the watchdog. The runner records the last progress tick, maximum
-and current no-progress intervals, and final blocking evidence.
+Production trace events define observable progress: task release, assignment or
+status change, plan installation, action start/completion, recovery
+installation, and granted authority. Detecting, containing, or refuting a
+deadlock is not progress, because it can go on for ever without moving a robot.
+Reservation-frontier progress is represented by accepted admission or
+recovery-prefix grants. A future release, a running multi-tick action, or a
+deterministic delay is legitimate waiting and does not expire the watchdog. The
+runner records the last progress tick, maximum and current no-progress
+intervals, and final blocking evidence.
 
 ## 5. Typed termination
 
@@ -52,10 +53,11 @@ Every run ends as exactly one of:
 
 - `COMPLETED_AND_DRAINED`: all released work and aggregate authority drained.
 - `HORIZON_REACHED_SAFE`: bounded stress horizon ended in a valid world.
-- `NO_PROGRESS_TIMEOUT`: no production progress within the configured bound.
-- `SAFE_RECOVERY_FAILURE`: a typed planning, installation, admission, or stall
-  path preserved valid authoritative state.
-- `EXPECTED_UNSUPPORTED_BOUNDARY`: a documented v0.1 boundary was encountered.
+- `NO_PROGRESS_TIMEOUT`: no production progress within the configured bound, and
+  no explanation. This would be a defect.
+- `SAFE_RECOVERY_FAILURE`: no production progress within the configured bound, and
+  the kernel has escalated the reason. One failed attempt does not end a run: the
+  rest of the fleet may go on, or change the situation.
 - `INVARIANT_VIOLATION`: project-owned validation rejected aggregate state.
 - `UNHANDLED_EXCEPTION`: an exception escaped the supported runtime paths.
 
@@ -79,7 +81,7 @@ Sequential incidents must have distinct immutable incident identities.
 Checked-in configurations cover: the K=3 three-robot lifelong baseline; K=4 and
 K=5 horizon variants; nonzero deterministic delay and exact rerun equality; the
 four-robot case where R4 is active before containment and remains outside the
-three-robot recovery; two production-stream sequential recovery lifecycles; and
+three-robot recovery; production-stream sequential recovery lifecycles; and
 a production-faithful typed safe recovery failure. Tests use public runtime APIs,
 bounded loops, and no private ledger/controller mutation.
 
@@ -97,19 +99,23 @@ run artifacts are not checked in.
 
 This contract does not claim random/procedural topology robustness, general
 fuzzing, fairness, starvation freedom, global liveness, concurrent incidents,
-dynamic containment expansion, idle-blocker recruitment, global MAPF, rule-based
-comparison, performance benchmarking, failure minimization, or production
-safety. Normal-first admission starvation, a second incident while one is
-active, external-scope dependencies, and independent concurrent cyclic cores
-remain typed or diagnosable unsupported outcomes.
+expansion of a running incident, global MAPF, rule-based comparison, performance
+benchmarking, failure minimization, or production safety. Normal-first admission
+starvation remains possible and would be diagnosed by the watchdog.
 
 ## 10. Verified corpus and reproduction
 
 All supported cases use workload seed `12` and delay seed `7719`. The baseline,
 K variants, and four-robot case have zero delay probability. The delayed case
 uses probability `0.35` and one to three extra ticks. Generated release stops at
-tick 35. The selected stream creates two sequential recovery incidents through
+tick 35. The selected stream creates sequential recovery incidents through
 ordinary task dispatch and runtime observation; no controller state is reset.
+
+The three-robot cases switch on `relocate_idle_robots`: R3 finishes on D2, the
+station that R1's next task needs, and has nothing else to do. Without the option
+the same runs stop with 4/5 tasks and report R3 on that cell. In v0.1.0 they
+drained without it only because the first incident held R3 back until all three
+robots had arrived, which changed who got the next task.
 
 Run one case with:
 
@@ -125,14 +131,29 @@ The checked-in corpus verified these outcomes:
 
 | Case | Final tick | Tasks | Recoveries | Termination |
 | --- | ---: | ---: | ---: | --- |
-| three-robot K=3 | 71 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
-| three-robot K=4 | 71 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
-| three-robot K=5 | 72 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
-| deterministic delay | 122 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
+| three-robot K=3 | 76 | 5/5 | 3/3 | `COMPLETED_AND_DRAINED` |
+| three-robot K=4 | 77 | 5/5 | 3/3 | `COMPLETED_AND_DRAINED` |
+| three-robot K=5 | 77 | 5/5 | 3/3 | `COMPLETED_AND_DRAINED` |
+| deterministic delay | 108 | 5/5 | 2/2 | `COMPLETED_AND_DRAINED` |
 | four-robot non-participant | 35 | 4/4 | 1/1 | `COMPLETED_AND_DRAINED` |
-| solver max-timestep failure | 19 | 0/3 | 0/0 | `SAFE_RECOVERY_FAILURE` |
+| solver max-timestep failure | 116 | 0/5 | 0/0 | `SAFE_RECOVERY_FAILURE` |
 
 Every row completed with zero aggregate invariant violations. Two independent
 runs of the delayed config produced byte-identical `summary.json` and
 `replay.json`. The failure case uses the production planner's existing bounded
 `max_timestep` input (`1`) and preserves zero installed recovery generations.
+
+### Random workloads on the four-robot topology
+
+`random-k3-four-recoveries-seed1043.json` with workload seeds 1000 to 1099, once
+with each kernel:
+
+| Kernel | Drained | Stopped with a reason | Otherwise | Tasks |
+| --- | ---: | ---: | ---: | ---: |
+| v0.1.0 | 1 | 7 | 92 | 551/1249 |
+| current, default | 21 | 79 | 0 | 1258/1353 |
+| current, `relocate_idle_robots` | 100 | 0 | 0 | 1353/1353 |
+
+The generator holds tasks back while too many are pending, so a kernel that
+finishes less is also asked for less. No run violated an invariant. This is one
+topology with four robots, not a liveness proof.

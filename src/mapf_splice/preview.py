@@ -10,11 +10,18 @@ from mapf_splice.domain import (
     Resource,
     VertexResource,
 )
+from mapf_splice.waiting import awaited_actions, is_waiting
 from mapf_splice.world import WorldState
 
 
 @dataclass(frozen=True, slots=True)
 class ProspectiveDependency:
+    """One robot will need something that depends on another robot.
+
+    ``blocking_action_refs`` own the resource or, for an ordering constraint, have to
+    complete before the resource may be entered.
+    """
+
     waiting_robot_id: str
     waiting_plan_version: int
     preview_action_ref: ActionRef
@@ -71,9 +78,23 @@ def preview_actions(world: WorldState, plan: Plan) -> tuple[Action, ...]:
     return plan.actions[start : start + world.reservations.horizon]
 
 
+def look_ahead(world: WorldState, plan: Plan) -> tuple[Action, ...]:
+    """The actions whose needs count as prospective dependencies.
+
+    A coordinated plan is only asked what holds it up now: its ADG already settles
+    who goes first further ahead. A plan that never got its first window has no
+    preview yet, but it can be part of a deadlock like any other.
+    """
+    if plan.is_coordinated:
+        return awaited_actions(world, plan) if is_waiting(world, plan) else ()
+    if not world.reservations.plan_initialized(plan):
+        return awaited_actions(world, plan)
+    return preview_actions(world, plan)
+
+
 def analyze_preview(world: WorldState) -> PreviewAnalysis:
     preview_by_robot = {
-        robot_id: preview_actions(world, plan)
+        robot_id: look_ahead(world, plan)
         for robot_id, plan in sorted(world.plans.items())
     }
     occupied = world.occupied_cells()
@@ -111,6 +132,17 @@ def analyze_preview(world: WorldState) -> PreviewAnalysis:
                         resource,
                     )
                     evidence[key] = (refs, occupied_id == blocking_id)
+            for predecessor in action.obligations:
+                key = (
+                    waiting_id,
+                    plan.version,
+                    action.ref,
+                    predecessor.robot_id,
+                    predecessor.plan_version,
+                    VertexResource(action.end),
+                )
+                refs, occupied_blocker = evidence.get(key, (set(), False))
+                evidence[key] = (refs | {predecessor}, occupied_blocker)
 
     dependencies = [
         ProspectiveDependency(

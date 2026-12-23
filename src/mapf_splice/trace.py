@@ -53,10 +53,9 @@ class EventKind(StrEnum):
     RECOVERY_INSTALL_FAILED = "recovery-install-failed"
     RECOVERY_ADMISSION_EVALUATED = "recovery-admission-evaluated"
     RECOVERY_PREFIX_GRANTED = "recovery-prefix-granted"
-    RECOVERY_ADMISSION_FAILED = "recovery-admission-failed"
-    RECOVERY_ADMISSION_STALLED = "recovery-admission-stalled"
     RECOVERY_ADMISSION_EXTERNAL_WAIT = "recovery-admission-external-wait"
     RECOVERY_COMPLETED = "recovery-completed"
+    RECOVERY_ESCALATED = "recovery-escalated"
     TICK_ADVANCED = "tick-advanced"
 
 

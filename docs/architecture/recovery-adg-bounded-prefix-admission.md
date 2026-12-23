@@ -18,41 +18,38 @@ contract for every normal plan.
 `NORMAL_K_CRUISE` retains atomic initial K-window admission, diagnostic-only
 partial prefixes, and existing rolling replenishment.
 
-`RECOVERY_ADG_BOUNDED_PREFIX` applies only to the controller-owned installed
-recovery generations. Each robot may hold a contiguous prefix of 0..K actions;
-fewer than K is valid. A phase may grant only a subset of robots, but publishes
-all grants atomically. Sparse prefixes are forbidden. This profile assumes the
-vehicle controller guarantees action-boundary stoppability under the selected
-low-speed recovery profile; arbitrary hardware braking safety is not proven.
+`RECOVERY_ADG_BOUNDED_PREFIX` applies to every plan with an open obligation,
+that is, with an action that still has to wait for another robot's action. Each
+robot may hold a contiguous prefix of 0..K actions; fewer than K is valid. A
+phase may grant only a subset of robots, but publishes all grants atomically.
+Sparse prefixes are forbidden. This profile assumes the vehicle controller
+guarantees action-boundary stoppability under the selected low-speed recovery
+profile; arbitrary hardware braking safety is not proven.
 
 ## 3. Domain and ownership boundary
 
-The controller's active incident reference plus its recorded installed plan
-versions identify recovery plans. The simulator creates an explicit immutable
-recovery admission request from that state. Task names, versions alone, caller
-booleans, and solver metadata never select the profile. Generic `Plan` stays
-free of incident lifecycle metadata.
+The profile follows from the plan alone: `Plan.is_coordinated` is true as long as
+one of its remaining actions has an open obligation. `WorldState` discharges
+obligations when it applies completions. The dependencies themselves stay in the
+plan as evidence. Task names, versions, caller flags, incident state, and solver
+metadata never select the profile.
 
 ## 4. Request and result types
 
-`RecoveryAdmissionRequest` contains incident reference, installed versions,
-sorted participants, K, and tick. `RecoveryRobotAdmissionResult` contains robot
-and version, completed prefix, existing committed prefix, capacity, candidate
-frontier, evaluation order, grants, first blocked action/reason, and resulting
-prefix. `RecoveryAdmissionResult` contains all robot results, staged grants,
-publication status, new/existing authority, stall classification, and an
-optional typed `RecoveryAdmissionFailure`. All collections are tuples or
-defensive immutable mappings.
+`admit_recovery_group(plans, occupied=…, tick=…)` takes the coordinated plans.
+They may come from different splices. `RecoveryRobotAdmissionResult` contains
+robot and version, completed prefix, existing committed prefix, capacity,
+candidate frontier, evaluation order, grants, first blocked action/reason, and
+resulting prefix. `RecoveryAdmissionResult` contains all robot results, staged
+grants, and publication status. All collections are tuples.
 
 `RecoveryBlockedReason` distinguishes unmet cross-robot dependency, occupied
 resource, live committed conflict, staged conflict, no capacity, and complete
-plan. `RecoveryAdmissionFailureReason` distinguishes absent/replaced incident,
-generation or coverage mismatch, stale versions, task/phase change, invalid
-frontier/plan, reservation mismatch, and atomic publication failure.
+plan.
 
 ## 5. Deterministic layered scan
 
-Participants use active scope order, never mapping or solver order. For A/B/C,
+Robots are scanned in id order, never in mapping or solver order. For A/B/C,
 the observable evaluation order is A first extension, B first, C first, A
 second, B second, C second, through K layers. Extension numbering is relative
 to each live execution/commit frontier.
@@ -85,11 +82,10 @@ same-plan overlap semantics remain canonical.
 
 ## 10. Blocking versus hard failure
 
-Ordinary frontier blocking produces a valid zero/short prefix. Hard failures
-include stale incident/generation/task/phase, malformed plans or dependencies,
-noncontiguous live commitments, stale reservations, and coverage mismatch. Hard
-failure publishes no staged grant and transitions through typed controller
-evidence to fail safe.
+Ordinary frontier blocking produces a valid zero/short prefix and is evaluated
+again on the next tick. Duplicate robots, a completed prefix or live commitments
+that are not contiguous, and a prefix longer than K are invariant violations: they
+raise `TrafficError` and publish nothing.
 
 ## 11. Atomic group publication
 
@@ -105,25 +101,19 @@ only in a later phase after completion.
 
 ## 13. Recovery lifecycle
 
-States are `NOT_ATTEMPTED`, `PROPOSAL_READY`, `INSTALLED`, `EXECUTING`,
-`COMPLETED`, plus planning/install/admission failure and
-`ADMISSION_STALLED`. Installation enters `INSTALLED`; it does not imply motion.
-The first actual recovery `ACTION_STARTED` enters `EXECUTING`. A zero-action
-group may complete from `INSTALLED`. Zero grants with unfinished plans and no
-running or committed participant authority enters terminal `ADMISSION_STALLED`
-only when the remaining block is wholly internal. An authoritative occupancy or
-commitment owned by a non-participant is a retryable external wait. Completion
-requires exact installed
-generations, no in-flight authority, all actions completed, and goal positions.
+The incident ends when the splice is published. `InstalledRecovery` then follows
+the splice as evidence: `INSTALLED`, `EXECUTING` after its first real
+`ACTION_STARTED`, `COMPLETED` once none of its plans is left to carry out. A plan
+that has been replaced by a later splice counts as done. Admission, detection, and
+task advancement do not read these states. A zero-grant phase is not terminal: a
+cycle among coordinated plans is detected like any other.
 
 ## 14. Simulator tick order
 
-Ticks complete actions, record completions, release reservations, record
-release, validate/detect/record recovery completion, prevent unfinished recovery
-task advancement, advance other tasks, then split admission. Normal plans use
-normal admission; the exact installed group uses bounded-prefix admission.
-Decisions are recorded, the common executor starts eligible actions and updates
-lifecycle on real start, then preview/confirmation/proposal/atomic installation
+Ticks complete actions, release reservations, discharge obligations, record
+completed splices, and advance tasks. Then ordinary plans are admitted with the
+normal profile and coordinated plans with this one. The common executor starts
+eligible actions, then preview, confirmation, proposal, and atomic installation
 run. First recovery admission normally occurs one tick after installation.
 
 ## 15. Unified executor
@@ -134,15 +124,13 @@ executor and no ownership bypass.
 
 ## 16. Replay and Inspector evidence
 
-Every recovery admission phase records profile, incident, K, participant and
-layer order, installed versions, per-robot completed/live prefixes, capacity,
-frontier, grants, first block and reason, resulting prefix, group grants,
-atomic outcome, lifecycle transition, and stall evidence. Trace events are
-`RECOVERY_ADMISSION_EVALUATED`, `RECOVERY_PREFIX_GRANTED`,
-`RECOVERY_ADMISSION_FAILED`, and `RECOVERY_ADMISSION_STALLED`; ordinary action
-events identify installed recovery generations. Inspector renders proposal,
-installed, authority granted, executing, stalled, and completed states without
-deriving policy.
+Every recovery admission phase records profile, K, participant and layer order,
+installed versions, per-robot completed/live prefixes, capacity, frontier,
+grants, first block and reason, resulting prefix, group grants, and atomic
+outcome. Trace events are `RECOVERY_ADMISSION_EVALUATED`,
+`RECOVERY_PREFIX_GRANTED`, and `RECOVERY_ADMISSION_EXTERNAL_WAIT`; ordinary
+action events identify installed recovery generations. Inspector renders
+proposal, installed, executing, and completed states without deriving policy.
 
 ## 17. Safety and liveness claims
 
@@ -150,32 +138,11 @@ Software targets are collision-free vertices/edges, authority before start,
 completed dependencies before dependent starts, contiguous bounded prefixes,
 unchanged normal admission, atomic recovery grants, and stale-state rejection.
 For the supported hero, grants progress as completions release resources and
-unlock cross-robot successors until goals, incident release, and normal task
-resumption. Physical braking is an external low-speed action-boundary
-stoppability assumption.
+unlock cross-robot successors until the plans are ordinary again. Physical
+braking is an external low-speed action-boundary stoppability assumption.
 
 ## 18. Non-goals
 
 This design excludes conditional future ownership/Option A, global normal
-partial prefixes, a separate executor, idle recruitment, evacuation goals,
-dynamic scope changes, concurrent incidents, terminal-stall retry/fallback,
-distributed transactions, and physical braking implementation.
-
-## 19. Implementation plan
-
-- Keep `CommittedReservationLedger.admit_batch` behavior unchanged and expose it
-  as the normal-policy entry point; share only conflict/staging primitives.
-- Add immutable recovery request/result/failure types and the layered algorithm
-  in `traffic.py` (reservation authority), with controller-owned request
-  creation and lifecycle/evidence in `deadlock.py`.
-- Stage owner/resource copies and publish through one ledger commit after full
-  validation.
-- Split simulator admission so exact installed generations cannot enter normal
-  admission; reuse `_start_actions` and notify the controller on actual starts.
-- Extend trace, replay schema/serialization, and Inspector with admission and
-  lifecycle evidence.
-- Add traffic unit tests for normal parity, layer order, prefixes, dependencies,
-  conflicts, atomicity and stall; controller/simulator tests for lifecycle and
-  stale state; hero/delay/replay tests for K=3/4/5 completion and resumption.
-- After tests pass, reconcile names and paths here and update canonical scope
-  documents and packaged replay/Inspector assets.
+partial prefixes, a separate executor, scope changes of a running incident,
+concurrent incidents, distributed transactions, and physical braking implementation.

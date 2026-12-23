@@ -3,9 +3,9 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from mapf_splice.domain import ActionRef, ActionStatus, Resource
-from mapf_splice.planning import next_required_action
+from mapf_splice.domain import ActionRef, ActionStatus, Resource, VertexResource
 from mapf_splice.preview import resource_label
+from mapf_splice.waiting import awaited_actions
 from mapf_splice.world import WorldState
 
 
@@ -15,6 +15,12 @@ class ConfirmationError(ValueError):
 
 @dataclass(frozen=True, slots=True)
 class ConfirmedWaitForEdge:
+    """A conflict over ``resource``, or an ordering constraint on entering it.
+
+    An edge with neither committed owners nor an occupant is an ordering constraint;
+    the awaited actions are the dependencies of ``waiting_action_ref``.
+    """
+
     waiting_robot_id: str
     waiting_plan_version: int
     waiting_action_ref: ActionRef
@@ -45,15 +51,22 @@ def build_confirmed_wait_for(
     occupied = world.occupied_cells()
     accumulator: dict[tuple[ActionRef, str, int, Resource], dict[str, object]] = {}
 
-    for robot_id, _version in scope:
-        plan = world.plans[robot_id]
-        action = next_required_action(plan)
-        if action is None:
-            continue
-        if action.status is not ActionStatus.PLANNED:
-            raise ConfirmationError(
-                "quiescent plan next required action must be planned"
+    plans = [world.plans[robot_id] for robot_id, _version in scope]
+    if any(
+        action.status is not ActionStatus.PLANNED
+        for plan in plans
+        for action in plan.remaining[:1]
+    ):
+        raise ConfirmationError("quiescent plan next action must be planned")
+    for action in [a for plan in plans for a in awaited_actions(world, plan)]:
+        for predecessor in action.obligations:
+            key = (
+                action.ref,
+                predecessor.robot_id,
+                predecessor.plan_version,
+                VertexResource(action.end),
             )
+            accumulator.setdefault(key, {"committed": set(), "occupied": False})
         for conflict in world.reservations.conflicts_for(action, occupied=occupied):
             for ref in conflict.reserved_by:
                 key = (action.ref, ref.robot_id, ref.plan_version, conflict.resource)

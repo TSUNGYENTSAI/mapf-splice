@@ -21,7 +21,6 @@ class TerminationReason(StrEnum):
     HORIZON_REACHED_SAFE = "horizon-reached-safe"
     NO_PROGRESS_TIMEOUT = "no-progress-timeout"
     SAFE_RECOVERY_FAILURE = "safe-recovery-failure"
-    EXPECTED_UNSUPPORTED_BOUNDARY = "expected-unsupported-boundary"
     INVARIANT_VIOLATION = "invariant-violation"
     UNHANDLED_EXCEPTION = "unhandled-exception"
 
@@ -41,6 +40,7 @@ class LifelongRunConfig:
     recovery_max_timestep: int = 256
     randomize_initial_tasks: bool = False
     expect_drain: bool = True
+    relocate_idle_robots: bool = False
 
     def __post_init__(self) -> None:
         if self.release_until_tick < 0 or self.max_drain_ticks < 1:
@@ -104,6 +104,8 @@ class ProgressWatchdog:
         return interval >= self.threshold and not legitimate_wait
 
 
+# Work that is done or authorized. Detecting, confirming and refuting a deadlock is
+# not in the list: the kernel may do that for ever without moving a robot.
 _PROGRESS_EVENTS = {
     EventKind.TASK_RELEASED,
     EventKind.TASK_ASSIGNED,
@@ -112,22 +114,8 @@ _PROGRESS_EVENTS = {
     EventKind.ACTION_STARTED,
     EventKind.ACTION_COMPLETED,
     EventKind.ADMISSION_ACCEPTED,
-    EventKind.STABLE_SCC_DETECTED,
-    EventKind.CONTAINMENT_STARTED,
-    EventKind.QUIESCENCE_REACHED,
-    EventKind.RECOVERY_PROPOSAL_READY,
     EventKind.RECOVERY_INSTALL_SUCCEEDED,
     EventKind.RECOVERY_PREFIX_GRANTED,
-    EventKind.RECOVERY_COMPLETED,
-    EventKind.CONTAINMENT_CLEARED,
-    EventKind.CONTAINMENT_INVALIDATED,
-}
-
-_SAFE_FAILURE_EVENTS = {
-    EventKind.RECOVERY_PLANNING_FAILED,
-    EventKind.RECOVERY_INSTALL_FAILED,
-    EventKind.RECOVERY_ADMISSION_FAILED,
-    EventKind.RECOVERY_ADMISSION_STALLED,
 }
 
 
@@ -184,10 +172,15 @@ def _failure_snapshot(
 
     world = simulator.world
     containment = simulator.deadlock_controller.containment
-    admission = None if containment is None else containment.recovery_admission
+    # Splices may share the group admission of a tick, so keep the last one only.
+    admissions = [
+        recovery.admission
+        for recovery in simulator.deadlock_controller.installed_recoveries
+        if recovery.admission is not None
+    ]
     blocker_evidence = []
-    if admission is not None:
-        for robot in admission.robots:
+    if admissions:
+        for robot in max(admissions, key=lambda item: item.tick).robots:
             for blocker in robot.blockers:
                 blocker_evidence.append(
                     {
@@ -258,6 +251,17 @@ def _failure_snapshot(
             "recovery_state": containment.recovery_state.value,
         },
         "blocker_evidence": blocker_evidence,
+        "escalations": [
+            {
+                "reason": escalation.reason.value,
+                "scope": list(escalation.scope),
+                "blockers": [
+                    {"robot_id": robot_id, "cell": {"row": cell.row, "col": cell.col}}
+                    for robot_id, cell in escalation.blockers
+                ],
+            }
+            for _, escalation in sorted(simulator.orchestrator.escalations.items())
+        ],
         "exception": None
         if error is None
         else {"type": type(error).__name__, "message": str(error)},
@@ -274,19 +278,27 @@ def _summary(
     invariant_violations: int,
 ) -> dict[str, Any]:
     events = simulator.trace.events
+    # Moving an idle robot out of the way is the kernel's own errand, not workload.
+    workload = {
+        task.id: task
+        for task in simulator.world.tasks.values()
+        if not task.relocates_idle_robot
+    }
 
     def count(kind: EventKind) -> int:
         return sum(event.kind is kind for event in events)
 
     assigned = {
-        event.task_id for event in events if event.kind is EventKind.TASK_ASSIGNED
+        event.task_id
+        for event in events
+        if event.kind is EventKind.TASK_ASSIGNED and event.task_id in workload
     }
     assigned_by_robot = {
         robot_id: len(
             {
                 event.task_id
                 for event in events
-                if event.kind is EventKind.TASK_ASSIGNED and event.robot_id == robot_id
+                if event.robot_id == robot_id and event.task_id in assigned
             }
         )
         for robot_id in sorted(simulator.world.robots)
@@ -294,7 +306,7 @@ def _summary(
     completed_by_robot = {
         robot_id: sum(
             task.status is TaskStatus.COMPLETED and task.assigned_robot_id == robot_id
-            for task in simulator.world.tasks.values()
+            for task in workload.values()
         )
         for robot_id in sorted(simulator.world.robots)
     }
@@ -312,14 +324,12 @@ def _summary(
         "final_tick": simulator.world.tick,
         "termination_reason": reason.value,
         "tasks_released": sum(
-            task.release_tick <= simulator.world.tick
-            for task in simulator.world.tasks.values()
+            task.release_tick <= simulator.world.tick for task in workload.values()
         ),
         "tasks_assigned": len(assigned),
         "tasks_assigned_by_robot": assigned_by_robot,
         "tasks_completed": sum(
-            task.status is TaskStatus.COMPLETED
-            for task in simulator.world.tasks.values()
+            task.status is TaskStatus.COMPLETED for task in workload.values()
         ),
         "tasks_completed_by_robot": completed_by_robot,
         "actions_started": count(EventKind.ACTION_STARTED),
@@ -331,8 +341,8 @@ def _summary(
         "recoveries_completed": count(EventKind.RECOVERY_COMPLETED),
         "recovery_planning_failures": count(EventKind.RECOVERY_PLANNING_FAILED),
         "recovery_installation_failures": count(EventKind.RECOVERY_INSTALL_FAILED),
-        "recovery_admission_failures": count(EventKind.RECOVERY_ADMISSION_FAILED),
-        "recovery_stalls": count(EventKind.RECOVERY_ADMISSION_STALLED),
+        "recovery_escalations": count(EventKind.RECOVERY_ESCALATED),
+        "idle_robot_relocations": len(simulator.world.tasks) - len(workload),
         "external_recovery_waits": count(EventKind.RECOVERY_ADMISSION_EXTERNAL_WAIT),
         "maximum_no_progress_interval": max_no_progress,
         "last_progress_tick": last_progress_tick,
@@ -344,7 +354,9 @@ def run_lifelong_validation(config: LifelongRunConfig) -> LifelongRunResult:
     scenario = load_scenario(config.scenario_path)
     recorder = FrameRecorder(scenario)
     simulator = DeterministicSimulator.from_scenario(
-        scenario, committed_horizon=config.committed_horizon
+        scenario,
+        committed_horizon=config.committed_horizon,
+        relocate_idle_robots=config.relocate_idle_robots,
     )
     simulator.recorder = recorder
     simulator.recovery_max_timestep = config.recovery_max_timestep
@@ -390,14 +402,6 @@ def run_lifelong_validation(config: LifelongRunConfig) -> LifelongRunResult:
         watchdog.observe(
             simulator.world.tick, progressed=progressed, legitimate_wait=True
         )
-        if any(event.kind in _SAFE_FAILURE_EVENTS for event in new_events):
-            reason = TerminationReason.SAFE_RECOVERY_FAILURE
-            break
-        if any(
-            event.kind is EventKind.CONFIRMATION_UNSUPPORTED for event in new_events
-        ):
-            reason = TerminationReason.EXPECTED_UNSUPPORTED_BOUNDARY
-            break
         if simulator.world.tick > config.release_until_tick and _drained(simulator):
             reason = TerminationReason.COMPLETED_AND_DRAINED
             break
@@ -413,7 +417,12 @@ def run_lifelong_validation(config: LifelongRunConfig) -> LifelongRunResult:
             progressed=progressed,
             legitimate_wait=running or future_release,
         ):
-            reason = TerminationReason.NO_PROGRESS_TIMEOUT
+            # Standing still is only acceptable if the kernel has said why.
+            reason = (
+                TerminationReason.SAFE_RECOVERY_FAILURE
+                if simulator.orchestrator.escalations
+                else TerminationReason.NO_PROGRESS_TIMEOUT
+            )
             break
     if reason is None:
         reason = TerminationReason.HORIZON_REACHED_SAFE

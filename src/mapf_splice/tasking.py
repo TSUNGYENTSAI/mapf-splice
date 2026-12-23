@@ -163,6 +163,32 @@ def start_dropoff_leg(
     return plan
 
 
+def resume_leg(
+    world: WorldState,
+    robot_id: str,
+    *,
+    is_traversable: Callable[[Cell], bool],
+    base_duration_ticks: int = 1,
+) -> Plan | NoPath:
+    """Plan the rest of a leg whose robot had stopped elsewhere to make room."""
+    robot = world.robots[robot_id]
+    goal = current_phase_goal(world, robot_id)
+    task = world.tasks[robot.active_task_id or ""]
+    _require_phase_quiescent(world, task, robot, phase_label="making room")
+    plan = _plan_leg(
+        world,
+        task,
+        goal,
+        is_traversable=is_traversable,
+        base_duration_ticks=base_duration_ticks,
+    )
+    if isinstance(plan, NoPath):
+        return plan
+    world.reservations.retire_completed_plan(world.plans[robot_id])
+    world.install_plan(plan)
+    return plan
+
+
 def complete_dropoff(world: WorldState, task_id: str) -> None:
     task = world.tasks[task_id]
     robot = _active_robot(world, task)

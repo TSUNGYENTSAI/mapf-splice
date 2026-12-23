@@ -137,6 +137,13 @@ and reservation ledger.
 A moving robot outside the participant set can therefore delay recovery
 admission without being silently converted into part of the recovery problem.
 
+Recovery is also short. The incident ends when the new plans are published, not
+when the robots arrive: whatever ordering they still need is part of their plans.
+If the same robots run into another deadlock on the way, the next incident handles
+it. A block that recovery cannot resolve, such as a parked robot in a one-lane
+aisle, is reported with its reason. Moving an idle robot aside is available as
+`relocate_idle_robots`, off by default.
+
 ### 3. A MAPF path is compiled, not executed directly
 
 The solver boundary returns synchronized position sequences. Before runtime
@@ -448,7 +455,7 @@ uv run python tools/story_media/capture_story_media.py --verify-only
 The [media freeze manifest](docs/assets/story-media/v0.1/media-freeze.json)
 binds each asset to its source commit, replay SHA-256, first and terminal
 checkpoints, emitted-item sequence, viewport, tool versions, timing, and output
-hashes.
+hashes. The files show the 0.1.0 kernel; check out that commit to regenerate them.
 
 ## Scope and non-goals
 
@@ -461,7 +468,7 @@ not a deployable fleet-management product.
 - deterministic pickup-and-delivery task lifecycles;
 - independent A* routing and rolling vertex/edge reservations;
 - committed and preview motion horizons;
-- one active local recovery incident at a time;
+- one local recovery incident at a time, repeated as often as needed;
 - scoped MAPF recovery from current state;
 - asynchronous action and ADG execution;
 - versioned, atomic multi-robot plan replacement;

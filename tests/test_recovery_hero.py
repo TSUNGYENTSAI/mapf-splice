@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("numpy")
 
-from mapf_splice.deadlock import ContainmentState  # noqa: E402
+from mapf_splice.deadlock import DeadlockController  # noqa: E402
 from mapf_splice.domain import (  # noqa: E402
     ActionStatus,  # noqa: E402
     Cell,
@@ -48,34 +48,49 @@ def _run_to_proposal(horizon: int) -> DeterministicSimulator:
     pytest.fail(f"K={horizon} never produced a recovery proposal")
 
 
+def _run_to_open_proposal(monkeypatch) -> DeterministicSimulator:
+    """Stop with the incident still live: the proposal is ready, nothing installed."""
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            DeterministicSimulator, "_install_recovery_if_ready", lambda self: None
+        )
+        patch.setattr(DeadlockController, "close_confirmed", lambda self: None)
+        sim = _run_to_proposal(3)
+    active = sim.deadlock_controller.containment
+    assert active.recovery_state is RecoveryState.PROPOSAL_READY
+    return sim
+
+
 @pytest.mark.parametrize("horizon", [3, 4, 5])
 def test_hero_confirms_and_proposes_over_full_scope(horizon: int) -> None:
     sim = _run_to_proposal(horizon)
-    containment = sim.deadlock_controller.containment
+    # The incident is over; what is left is the record of its splice.
+    assert sim.deadlock_controller.containment is None
+    (recovery,) = sim.deadlock_controller.installed_recoveries
+    proposal = recovery.proposal
 
     # Confirmation / quiescence timing and scope.
     quiescence = [
         e for e in sim.trace.events if e.kind is EventKind.QUIESCENCE_REACHED
     ]
     assert quiescence[0].tick == 18
-    assert containment.confirmation_tick == 18
-    assert containment.state is ContainmentState.CONFIRMED_DEADLOCK
+    assert recovery.installation_tick == 18
+    assert proposal.incident_ref.confirmation_tick == 18
     # Prospective trigger core and affected scope both span all three robots
     # (the hero forms a prospective 3-cycle); the confirmed cycle is smaller.
-    assert containment.scope_identity == EXPECTED_SCOPE
-    assert containment.trigger_core_identity == EXPECTED_SCOPE
+    assert proposal.incident_ref.scope_identity == EXPECTED_SCOPE
+    assert proposal.incident_ref.trigger_core_identity == EXPECTED_SCOPE
 
     # Confirmed graph over the full scope: 3 edges, cyclic SCC is only R1<->R2,
     # R3 transitively blocked (confirmed cycle smaller than the scope).
-    graph = containment.confirmed_graph
+    graph = recovery.confirmed_graph
     assert {(m[0]) for m in graph.scope} == {"R1", "R2", "R3"}
     assert len(graph.edges) == 3
     assert graph.cyclic_sccs == (("R1", "R2"),)
     assert "R3" not in {r for scc in graph.cyclic_sccs for r in scc}
 
     # Recovery proposal covers all three robots.
-    assert containment.recovery_state is RecoveryState.INSTALLED
-    proposal = containment.recovery_proposal
+    assert recovery.recovery_state is RecoveryState.INSTALLED
     assert isinstance(proposal, RecoveryProposal)
     assert proposal.scope_identity == EXPECTED_SCOPE
     assert set(proposal.plans) == {"R1", "R2", "R3"}
@@ -112,28 +127,29 @@ def _rebuild_problem(sim: DeterministicSimulator):
         robot_ids=("R1", "R2", "R3"),
         starts=EXPECTED_STARTS,
         goals=EXPECTED_GOALS,
-        warehouse_map=sim.warehouse_map,
+        warehouse_map=sim.orchestrator.warehouse_map,
         max_timestep=DEFAULT_RECOVERY_MAX_TIMESTEP,
         seed=0,
     )
 
 
 def test_hero_recovery_is_reproducible() -> None:
-    first = _run_to_proposal(3).deadlock_controller.containment.recovery_proposal
-    second = _run_to_proposal(3).deadlock_controller.containment.recovery_proposal
+    first = _run_to_proposal(3).deadlock_controller.installed_recoveries[-1].proposal
+    second = _run_to_proposal(3).deadlock_controller.installed_recoveries[-1].proposal
     assert first == second
 
 
 def test_adg_recovery_uses_explicit_bounded_prefix_admission() -> None:
     sim = _run_to_proposal(3)
-    proposal = sim.deadlock_controller.containment.recovery_proposal
-    sim.tick()  # first ordinary admission attempt for the installed group
+    (recovery,) = sim.deadlock_controller.installed_recoveries
+    proposal = recovery.proposal
+    sim.tick()  # first admission attempt for the installed group
 
-    result = sim.deadlock_controller.containment.recovery_admission
+    result = recovery.admission
     grants = {robot.robot_id: len(robot.granted_actions) for robot in result.robots}
     assert grants == {"R1": 0, "R2": 0, "R3": 2}
     assert sim.world.reservations.plan_initialized(sim.world.plans["R3"])
-    assert sim.deadlock_controller.containment.recovery_state is RecoveryState.EXECUTING
+    assert recovery.recovery_state is RecoveryState.EXECUTING
     assert any(
         event.kind is EventKind.ACTION_STARTED and event.robot_id == "R3"
         for event in sim.trace.events
@@ -154,7 +170,7 @@ def test_completed_state_replay_serialization_preserves_full_evidence() -> None:
     scenario = load_scenario(SCENARIO)
     sim = _run_to_proposal(3)
     sim.recorder = FrameRecorder(scenario)
-    proposal = sim.deadlock_controller.containment.recovery_proposal
+    proposal = sim.deadlock_controller.installed_recoveries[-1].proposal
     for robot_id, plan in sim.world.plans.items():
         for action in plan.actions:
             action.transition_to(ActionStatus.RUNNING)
@@ -190,24 +206,24 @@ def test_completed_state_replay_serialization_preserves_full_evidence() -> None:
     assert recovery["incident"]["scope"]
     assert recovery["installed_plan_versions"]
     assert recovery["paths"]
-    assert frame["confirmed_wait_for"] is not None
-    assert sim.deadlock_controller.containment is None
+    # The confirmed graph belongs to the incident, which ended at the splice.
+    assert frame["confirmed_wait_for"] is None
+    assert sim.deadlock_controller.installed_recoveries == ()
 
 
 def test_proposal_nested_specs_are_immutable() -> None:
-    proposal = _run_to_proposal(3).deadlock_controller.containment.recovery_proposal
+    proposal = _run_to_proposal(3).deadlock_controller.installed_recoveries[-1].proposal
     with pytest.raises(FrozenInstanceError):
         proposal.plans["R1"].actions[0].end = Cell(0, 0)
     with pytest.raises(TypeError):
         proposal.plans["R4"] = proposal.plans["R1"]
 
 
-def test_only_controller_recorded_proposal_can_be_installed() -> None:
-    sim = _run_to_proposal(3)
+def test_only_controller_recorded_proposal_can_be_installed(monkeypatch) -> None:
+    sim = _run_to_open_proposal(monkeypatch)
     active = sim.deadlock_controller.containment
     recorded = active.recovery_proposal
     other = replace(recorded, metadata=replace(recorded.metadata, seed=99))
-    active.recovery_state = RecoveryState.PROPOSAL_READY
     before = (
         sim.world.robots.copy(),
         sim.world.plans.copy(),
@@ -259,11 +275,9 @@ def test_last_group_participant_validation_failure_is_atomic() -> None:
     assert sim.world.reservations.reservation_snapshot() == before[3]
 
 
-def test_install_failure_is_typed_and_replayed_with_detail() -> None:
+def test_install_failure_is_typed_and_replayed_with_detail(monkeypatch) -> None:
     scenario = load_scenario(SCENARIO)
-    sim = _run_to_proposal(3)
-    active = sim.deadlock_controller.containment
-    active.recovery_state = RecoveryState.PROPOSAL_READY
+    sim = _run_to_open_proposal(monkeypatch)
     failure = RecoveryInstallFailure(
         RecoveryInstallFailureReason.STALE_POSITION, "R2 moved"
     )
@@ -282,8 +296,8 @@ def test_install_failure_is_typed_and_replayed_with_detail() -> None:
     assert recovery["failure_tick"] == 19
 
 
-def test_malformed_spec_materialization_returns_typed_failure() -> None:
-    sim = _run_to_proposal(3)
+def test_malformed_spec_materialization_returns_typed_failure(monkeypatch) -> None:
+    sim = _run_to_open_proposal(monkeypatch)
     active = sim.deadlock_controller.containment
     proposal = active.recovery_proposal
     plans = dict(proposal.plans)
@@ -294,7 +308,6 @@ def test_malformed_spec_materialization_returns_typed_failure() -> None:
         actions=(replace(spec.actions[0], duration_ticks=0), *spec.actions[1:]),
     )
     object.__setattr__(proposal, "plans", MappingProxyType(plans))
-    active.recovery_state = RecoveryState.PROPOSAL_READY
     before_versions = {
         robot_id: robot.plan_version for robot_id, robot in sim.world.robots.items()
     }
@@ -314,48 +327,68 @@ def test_malformed_spec_materialization_returns_typed_failure() -> None:
 
 
 @pytest.mark.parametrize(
-    "invalid",
+    ("changed", "reason"),
     [
-        "robot-version",
-        "plan-version",
-        "task",
-        "remaining-ticks",
-        "running",
-        "planned",
-        "reservation",
+        ("position", RecoveryInstallFailureReason.STALE_POSITION),
+        ("version", RecoveryInstallFailureReason.STALE_PLAN_VERSION),
+        ("task-phase", RecoveryInstallFailureReason.TASK_OR_PHASE_CHANGED),
     ],
 )
-def test_completion_requires_exact_installed_generation(invalid: str) -> None:
-    sim = _run_to_proposal(3)
-    active = sim.deadlock_controller.containment
+def test_a_failed_install_ends_the_incident_and_leaves_the_world_alone(
+    monkeypatch, changed: str, reason: RecoveryInstallFailureReason
+) -> None:
+    sim = _run_to_open_proposal(monkeypatch)
     robot = sim.world.robots["R1"]
-    plan = sim.world.plans["R1"]
-    for current in sim.world.plans.values():
-        for action in current.actions:
+    if changed == "position":
+        robot.position = Cell(10, 6)
+    elif changed == "version":
+        robot.plan_version += 1
+    else:
+        sim.world.tasks[robot.active_task_id].dropoff = Cell(12, 15)
+    plans = dict(sim.world.plans)
+    versions = {r: robot.plan_version for r, robot in sim.world.robots.items()}
+    failure = commit_recovery_splice(
+        sim.world,
+        sim.deadlock_controller,
+        sim.deadlock_controller.containment.recovery_proposal,
+        tick=sim.world.tick,
+    )
+    assert isinstance(failure, RecoveryInstallFailure)
+    assert failure.reason is reason
+    assert sim.world.plans == plans
+    assert versions == {r: robot.plan_version for r, robot in sim.world.robots.items()}
+    sim.deadlock_controller.record_install_failure(failure, tick=sim.world.tick)
+    sim.deadlock_controller.close_confirmed()
+    assert sim.deadlock_controller.containment is None
+    assert sim.deadlock_controller.installed_recoveries == ()
+
+
+def test_publishing_the_splice_ends_the_incident(monkeypatch) -> None:
+    sim = _run_to_open_proposal(monkeypatch)
+    controller = sim.deadlock_controller
+    outcome = commit_recovery_splice(
+        sim.world,
+        controller,
+        controller.containment.recovery_proposal,
+        tick=sim.world.tick,
+    )
+    assert dict(outcome.installed_versions) == {"R1": 3, "R2": 3, "R3": 3}
+    assert controller.containment is None
+    assert not any(controller.is_contained(plan) for plan in sim.world.plans.values())
+
+
+def test_a_splice_is_completed_once_its_plans_are_done_or_replaced() -> None:
+    sim = _run_to_proposal(3)
+    controller, world = sim.deadlock_controller, sim.world
+    assert not controller.complete_recovery_if_done(world, tick=20)
+    for robot_id in ("R1", "R2"):
+        for action in world.plans[robot_id].actions:
             action.transition_to(ActionStatus.RUNNING)
             action.transition_to(ActionStatus.COMPLETED)
-    if invalid == "robot-version":
-        robot.plan_version += 1
-    elif invalid == "plan-version":
-        object.__setattr__(plan, "version", plan.version + 1)
-    elif invalid == "task":
-        object.__setattr__(plan, "task_id", "different-task")
-    elif invalid == "remaining-ticks":
-        robot.remaining_ticks = 1
-    elif invalid == "running":
-        plan.actions[0].status = ActionStatus.RUNNING
-    elif invalid == "planned":
-        plan.actions[0].status = ActionStatus.PLANNED
-    else:
-        sim.world.reservations._commit((plan.actions[0],))
-
-    assert not sim.deadlock_controller.complete_recovery_if_done(
-        sim.world, tick=sim.world.tick
-    )
-    assert active.recovery_state is RecoveryState.INSTALLED
-    assert not any(
-        event.kind is EventKind.RECOVERY_COMPLETED for event in sim.trace.events
-    )
+    assert not controller.complete_recovery_if_done(world, tick=20)
+    del world.plans["R3"]  # e.g. replaced by the next splice
+    assert controller.complete_recovery_if_done(world, tick=21)
+    assert controller.installed_recoveries[0].completion_tick == 21
 
 
 @pytest.mark.parametrize("horizon", [3, 4, 5])
@@ -377,6 +410,6 @@ def test_recorded_proposal_specs_are_detached_from_installed_plans(
         )
 
     before = snapshot()
-    proposal = sim.deadlock_controller.containment.recovery_proposal
+    proposal = sim.deadlock_controller.installed_recoveries[-1].proposal
     assert proposal.plans["R1"].materialize() is not world.plans["R1"]
     assert snapshot() == before

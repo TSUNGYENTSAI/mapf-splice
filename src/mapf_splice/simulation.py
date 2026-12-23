@@ -11,7 +11,8 @@ from mapf_splice.deadlock import (
 )
 from mapf_splice.delay import DeterministicDelaySchedule
 from mapf_splice.dispatch import dispatch_pending_tasks
-from mapf_splice.domain import Action, ActionStatus, Cell, TaskStatus
+from mapf_splice.domain import Action, ActionStatus, Cell, Plan, TaskStatus
+from mapf_splice.orchestration import RecoveryOrchestrator
 from mapf_splice.planning import next_required_action
 from mapf_splice.preview import PreviewAnalysis, analyze_preview, resource_label
 from mapf_splice.recovery import (
@@ -21,26 +22,19 @@ from mapf_splice.recovery import (
     RecoveryInstallFailure,
     RecoveryProposal,
     RecoveryState,
-    build_recovery_proposal,
     commit_recovery_splice,
 )
 from mapf_splice.replay import FrameRecorder
 from mapf_splice.routing import NoPath
-from mapf_splice.scenario import ScenarioBundle, WarehouseMap, build_initial_world
+from mapf_splice.scenario import ScenarioBundle, build_initial_world
 from mapf_splice.tasking import (
     complete_dropoff,
     complete_pickup,
+    resume_leg,
     start_dropoff_leg,
     start_pickup_leg,
 )
 from mapf_splice.trace import EventKind, EventTrace, TickPhase
-from mapf_splice.traffic import (
-    RecoveryAdmissionError,
-    RecoveryAdmissionFailure,
-    RecoveryAdmissionFailureReason,
-    RecoveryAdmissionRequest,
-    TrafficError,
-)
 from mapf_splice.workload import SeededTaskStream
 from mapf_splice.world import WorldState, WorldStateError
 
@@ -53,8 +47,8 @@ class DeterministicSimulator:
     base_action_duration_ticks: int = 1
     trace: EventTrace = field(default_factory=EventTrace)
     deadlock_controller: DeadlockController = field(default_factory=DeadlockController)
+    orchestrator: RecoveryOrchestrator = field(default_factory=RecoveryOrchestrator)
     recorder: FrameRecorder | None = None
-    warehouse_map: WarehouseMap | None = None
     task_stream: SeededTaskStream | None = None
     recovery_max_timestep: int = DEFAULT_RECOVERY_MAX_TIMESTEP
 
@@ -68,9 +62,13 @@ class DeterministicSimulator:
         scenario: ScenarioBundle,
         *,
         committed_horizon: int | None = None,
+        relocate_idle_robots: bool = False,
     ) -> DeterministicSimulator:
         execution = scenario.data["execution"]
         delay = execution["delay_schedule"]
+        stable_ticks = scenario.data["deadlock_analysis"][
+            "stable_scc_observation_threshold"
+        ]
         return cls(
             world=build_initial_world(
                 scenario,
@@ -84,10 +82,13 @@ class DeterministicSimulator:
                 maximum_extra_ticks=delay["extra_wait_ticks"]["maximum"],
             ),
             base_action_duration_ticks=execution["base_move_duration_ticks"],
-            deadlock_controller=DeadlockController(
-                scenario.data["deadlock_analysis"]["stable_scc_observation_threshold"]
+            deadlock_controller=DeadlockController(stable_ticks),
+            orchestrator=RecoveryOrchestrator(
+                warehouse_map=scenario.warehouse_map,
+                station_cells=frozenset(scenario.stations.values()),
+                relocate_idle_robots=relocate_idle_robots,
+                patience=stable_ticks,
             ),
-            warehouse_map=scenario.warehouse_map,
         )
 
     def _running_actions(self) -> tuple[tuple[str, Action], ...]:
@@ -149,6 +150,7 @@ class DeterministicSimulator:
                 task_id=plan.task_id,
                 action_ref=action.ref,
             )
+        self.world.discharge_met_obligations()
 
     @staticmethod
     def _plan_complete(world: WorldState, robot_id: str) -> bool:
@@ -181,6 +183,38 @@ class DeterministicSimulator:
         )
 
     def _advance_tasks(self) -> None:
+        before = self.orchestrator.task_phases(self.world)
+        self._advance_task_phases()
+        self.orchestrator.note_progress(self.world, before)
+        self._resume_staged_robots()
+
+    def _resume_staged_robots(self) -> None:
+        for robot_id in self.orchestrator.staged_robots:
+            if (
+                self.deadlock_controller.is_contained(self.world.plans[robot_id])
+                or not self._plan_complete(self.world, robot_id)
+                or not self.orchestrator.may_resume(self.world, robot_id)
+            ):
+                continue
+            plan = resume_leg(
+                self.world,
+                robot_id,
+                is_traversable=self.is_traversable,
+                base_duration_ticks=self.base_action_duration_ticks,
+            )
+            if isinstance(plan, NoPath):
+                raise WorldStateError(f"{robot_id} made room and cannot get back")
+            self.orchestrator.record_resumed(robot_id)
+            self.trace.append(
+                tick=self.world.tick,
+                phase=TickPhase.ADVANCE_TASKS,
+                kind=EventKind.PLAN_INSTALLED,
+                robot_id=robot_id,
+                task_id=plan.task_id,
+                details=(("plan_version", plan.version), ("resumed", True)),
+            )
+
+    def _advance_task_phases(self) -> None:
         assignments = dispatch_pending_tasks(
             self.world,
             is_traversable=self.is_traversable,
@@ -231,9 +265,6 @@ class DeterministicSimulator:
                     task.status is TaskStatus.TO_PICKUP
                     and robot.position == task.pickup
                     and self._plan_complete(self.world, robot_id)
-                    and not self.deadlock_controller.is_executing_recovery_plan(
-                        self.world.plans[robot_id]
-                    )
                 ):
                     plan = self.world.plans[robot_id]
                     self.world.reservations.retire_completed_plan(plan)
@@ -274,9 +305,6 @@ class DeterministicSimulator:
                     task.status is TaskStatus.TO_DROPOFF
                     and robot.position == task.dropoff
                     and self._plan_complete(self.world, robot_id)
-                    and not self.deadlock_controller.is_executing_recovery_plan(
-                        self.world.plans[robot_id]
-                    )
                 ):
                     plan = self.world.plans[robot_id]
                     self.world.reservations.retire_completed_plan(plan)
@@ -292,18 +320,17 @@ class DeterministicSimulator:
                     progress = True
 
     def _admit(self) -> None:
-        plans_list = []
-        for _, plan in sorted(self.world.plans.items()):
-            if all(action.status is ActionStatus.COMPLETED for action in plan.actions):
-                continue
-            if self.deadlock_controller.is_contained(plan):
-                if not self.world.reservations.plan_initialized(plan):
-                    raise WorldStateError("contained plan was not initially admitted")
-                continue
-            if self.deadlock_controller.is_executing_recovery_plan(plan):
-                continue
-            plans_list.append(plan)
-        plans = tuple(plans_list)
+        open_plans = [
+            plan
+            for _, plan in sorted(self.world.plans.items())
+            if plan.remaining and not self.deadlock_controller.is_contained(plan)
+        ]
+        # Ordinary traffic first. A plan is coordinated as long as it still has to
+        # wait for another robot's action, and ordinary from then on.
+        self._admit_ordinary([p for p in open_plans if not p.is_coordinated])
+        self._admit_coordinated([p for p in open_plans if p.is_coordinated])
+
+    def _admit_ordinary(self, plans: list[Plan]) -> None:
         modes = {
             plan.robot_id: (
                 "replenish"
@@ -335,100 +362,13 @@ class DeterministicSimulator:
                     ("safe_prefix_length", decision.safe_prefix_length),
                 ),
             )
-        self._admit_recovery()
 
-    def _admit_recovery(self) -> None:
-        containment = self.deadlock_controller.containment
-        if (
-            containment is None
-            or containment.recovery_state
-            not in {RecoveryState.INSTALLED, RecoveryState.EXECUTING}
-            or containment.installed_plan_versions is None
-        ):
+    def _admit_coordinated(self, plans: list[Plan]) -> None:
+        if not plans:
             return
-        participants = tuple(robot_id for robot_id, _ in containment.scope_identity)
-        request = RecoveryAdmissionRequest(
-            containment.recovery_proposal.incident_ref,
-            tuple(sorted(containment.installed_plan_versions.items())),
-            participants,
-            self.world.reservations.horizon,
-            self.world.tick,
+        result = self.world.reservations.admit_recovery_group(
+            plans, occupied=self.world.occupied_cells(), tick=self.world.tick
         )
-        proposal = containment.recovery_proposal
-        failure = None
-        try:
-            plans = tuple(self.world.plans[robot_id] for robot_id in participants)
-        except KeyError as error:
-            plans = ()
-            failure = RecoveryAdmissionFailure(
-                RecoveryAdmissionFailureReason.PARTICIPANT_COVERAGE_MISMATCH,
-                f"missing recovery participant {error.args[0]}",
-                self.world.tick,
-            )
-        if failure is None:
-            for plan in plans:
-                robot = self.world.robots.get(plan.robot_id)
-                version = containment.installed_plan_versions[plan.robot_id]
-                spec = proposal.plans[plan.robot_id]
-                if (
-                    robot is None
-                    or robot.plan_version != version
-                    or plan.version != version
-                ):
-                    failure = RecoveryAdmissionFailure(
-                        RecoveryAdmissionFailureReason.STALE_PLAN_VERSION,
-                        f"stale recovery generation for {plan.robot_id}",
-                        self.world.tick,
-                    )
-                    break
-                if plan.task_id != spec.task_id or plan.phase_goal != spec.phase_goal:
-                    failure = RecoveryAdmissionFailure(
-                        RecoveryAdmissionFailureReason.TASK_OR_PHASE_CHANGED,
-                        f"recovery task or phase changed for {plan.robot_id}",
-                        self.world.tick,
-                    )
-                    break
-        if failure is not None:
-            self.deadlock_controller.fail_recovery_admission(failure)
-            self.trace.append(
-                tick=self.world.tick,
-                phase=TickPhase.APPLY_ADMISSION,
-                kind=EventKind.RECOVERY_ADMISSION_FAILED,
-                details=(("reason", failure.reason.value), ("detail", failure.detail)),
-            )
-            return
-        try:
-            result = self.world.reservations.admit_recovery_group(
-                request, plans, occupied=self.world.occupied_cells()
-            )
-        except RecoveryAdmissionError as error:
-            failure = RecoveryAdmissionFailure(
-                error.reason,
-                error.detail,
-                self.world.tick,
-            )
-            self.deadlock_controller.fail_recovery_admission(failure)
-            self.trace.append(
-                tick=self.world.tick,
-                phase=TickPhase.APPLY_ADMISSION,
-                kind=EventKind.RECOVERY_ADMISSION_FAILED,
-                details=(("reason", failure.reason.value), ("detail", failure.detail)),
-            )
-            return
-        except TrafficError as error:
-            failure = RecoveryAdmissionFailure(
-                RecoveryAdmissionFailureReason.RESERVATION_STATE_MISMATCH,
-                str(error),
-                self.world.tick,
-            )
-            self.deadlock_controller.fail_recovery_admission(failure)
-            self.trace.append(
-                tick=self.world.tick,
-                phase=TickPhase.APPLY_ADMISSION,
-                kind=EventKind.RECOVERY_ADMISSION_FAILED,
-                details=(("reason", failure.reason.value), ("detail", failure.detail)),
-            )
-            return
         self.deadlock_controller.record_recovery_admission(result)
         self.trace.append(
             tick=self.world.tick,
@@ -475,33 +415,6 @@ class DeterministicSimulator:
                 kind=EventKind.RECOVERY_ADMISSION_EXTERNAL_WAIT,
                 details=(("blocking_robots", ",".join(blockers)),),
             )
-        running = any(
-            self.world.robots[robot_id].active_action_ref is not None
-            for robot_id in participants
-        )
-        committed = any(
-            self.world.reservations.committed_actions(
-                robot_id, containment.installed_plan_versions[robot_id]
-            )
-            for robot_id in participants
-        )
-        unfinished = any(
-            any(action.status is not ActionStatus.COMPLETED for action in plan.actions)
-            for plan in plans
-        )
-        if (
-            unfinished
-            and not result.any_new_authority
-            and not running
-            and not committed
-            and not result.has_external_block
-        ):
-            self.deadlock_controller.stall_recovery_admission()
-            self.trace.append(
-                tick=self.world.tick,
-                phase=TickPhase.APPLY_ADMISSION,
-                kind=EventKind.RECOVERY_ADMISSION_STALLED,
-            )
 
     def _start_actions(self) -> None:
         eligible: list[tuple[str, Action]] = []
@@ -518,10 +431,7 @@ class DeterministicSimulator:
             )
             if action.ref not in committed:
                 continue
-            if any(
-                self.world.action(dependency).status is not ActionStatus.COMPLETED
-                for dependency in action.dependencies
-            ):
+            if self.world.has_unmet_dependency(action):
                 continue
             if action.start != robot.position:
                 raise WorldStateError(
@@ -549,7 +459,7 @@ class DeterministicSimulator:
                 action_ref=action.ref,
                 details=(("extra_delay_ticks", extra_ticks),),
             )
-            self.deadlock_controller.record_recovery_action_started(action.ref)
+            self.deadlock_controller.record_action_started(action.ref)
         self.world.validate()
 
     def _preview(self) -> tuple[PreviewAnalysis, DeadlockUpdate]:
@@ -582,7 +492,16 @@ class DeterministicSimulator:
             robot_id: robot.plan_version
             for robot_id, robot in self.world.robots.items()
         }
-        update = self.deadlock_controller.observe(analysis, versions)
+        update = self.deadlock_controller.observe(
+            analysis,
+            versions,
+            obligations={
+                (robot_id, awaited.robot_id)
+                for robot_id, awaited in self.world.obligations()
+            },
+            hard_cycles=self.orchestrator.hard_cycles(self.world),
+            is_refused=lambda scope: self.orchestrator.is_refused(self.world, scope),
+        )
         for observation in update.observations:
             self.trace.append(
                 tick=self.world.tick,
@@ -633,7 +552,36 @@ class DeterministicSimulator:
                 kind=EventKind.QUIESCENCE_REACHED,
                 details=(("members", self._identity_label(identity)),),
             )
+        for task in self.orchestrator.idle_robots_to_relocate(self.world):
+            self.trace.append(
+                tick=self.world.tick,
+                phase=TickPhase.PREVIEW,
+                kind=EventKind.TASK_ASSIGNED,
+                robot_id=task.assigned_robot_id,
+                task_id=task.id,
+                details=(("relocates_idle_robot", True),),
+            )
+        self._emit_escalations(TickPhase.PREVIEW)
         return analysis, update
+
+    def _emit_escalations(self, phase: TickPhase) -> None:
+        for escalation in self.orchestrator.take_new_escalations():
+            self.trace.append(
+                tick=self.world.tick,
+                phase=phase,
+                kind=EventKind.RECOVERY_ESCALATED,
+                details=(
+                    ("reason", escalation.reason.value),
+                    ("scope", ",".join(escalation.scope)),
+                    (
+                        "blockers",
+                        ",".join(
+                            f"{robot_id}@{cell.row}:{cell.col}"
+                            for robot_id, cell in escalation.blockers
+                        ),
+                    ),
+                ),
+            )
 
     @staticmethod
     def _identity_label(identity: CandidateIdentity) -> str:
@@ -659,7 +607,7 @@ class DeterministicSimulator:
         self._record("after-completions")
         self._release_completed(due)
         self._record("after-release")
-        self._complete_recovery_if_ready()
+        self._note_completed_recoveries()
         self._advance_tasks()
         self._emit_invalidation(self.deadlock_controller.refresh(self.world))
         self._record("after-task-advance")
@@ -677,6 +625,7 @@ class DeterministicSimulator:
         self._record("after-confirmation")
         self._install_recovery_if_ready()
         self._record("after-recovery-install")
+        self.deadlock_controller.close_confirmed()
         self.trace.append(
             tick=self.world.tick,
             phase=TickPhase.ADVANCE_TICK,
@@ -726,19 +675,7 @@ class DeterministicSimulator:
             self._attempt_recovery(result)
 
     def _attempt_recovery(self, result) -> None:
-        """Produce a scoped recovery proposal once, as diagnostic state only.
-
-        The full affected containment scope is the MAPF participant set.
-        Proposal-only: this never installs plans, changes versions, or mutates
-        reservations. A missing map or an already-attempted incident is skipped.
-        """
-        containment = self.deadlock_controller.containment
-        if (
-            self.warehouse_map is None
-            or containment is None
-            or containment.recovery_state is not RecoveryState.NOT_ATTEMPTED
-        ):
-            return
+        """Produce a scoped recovery proposal; installing it is a separate step."""
         incident = ConfirmedRecoveryIncident(
             RecoveryIncidentRef(
                 result.trigger_core_identity,
@@ -747,11 +684,8 @@ class DeterministicSimulator:
             ),
             result.graph,
         )
-        outcome = build_recovery_proposal(
-            self.world,
-            incident,
-            self.warehouse_map,
-            max_timestep=self.recovery_max_timestep,
+        outcome = self.orchestrator.plan(
+            self.world, incident, max_timestep=self.recovery_max_timestep
         )
         self.deadlock_controller.record_recovery(outcome)
         members = self._identity_label(result.scope_identity)
@@ -765,6 +699,7 @@ class DeterministicSimulator:
                     ("participants", len(outcome.plans)),
                     ("makespan", outcome.solution.makespan),
                     ("solver", outcome.metadata.solver),
+                    ("staged", ",".join(outcome.waits_for)),
                 ),
             )
         else:
@@ -774,6 +709,7 @@ class DeterministicSimulator:
                 kind=EventKind.RECOVERY_PLANNING_FAILED,
                 details=(("members", members), ("reason", outcome.reason.value)),
             )
+            self._emit_escalations(TickPhase.CONFIRM_DEADLOCK)
 
     def _install_recovery_if_ready(self) -> None:
         containment = self.deadlock_controller.containment
@@ -782,12 +718,10 @@ class DeterministicSimulator:
             or containment.recovery_state is not RecoveryState.PROPOSAL_READY
         ):
             return
-        assert containment.recovery_proposal is not None
+        proposal = containment.recovery_proposal
+        assert proposal is not None
         outcome = commit_recovery_splice(
-            self.world,
-            self.deadlock_controller,
-            containment.recovery_proposal,
-            tick=self.world.tick,
+            self.world, self.deadlock_controller, proposal, tick=self.world.tick
         )
         if isinstance(outcome, RecoveryInstallFailure):
             self.deadlock_controller.record_install_failure(
@@ -800,6 +734,7 @@ class DeterministicSimulator:
                 details=(("reason", outcome.reason.value), ("detail", outcome.detail)),
             )
         else:
+            self.orchestrator.record_installed(self.world, proposal)
             self.trace.append(
                 tick=self.world.tick,
                 phase=TickPhase.INSTALL_RECOVERY,
@@ -814,8 +749,9 @@ class DeterministicSimulator:
                 ),
             )
 
-    def _complete_recovery_if_ready(self) -> None:
-        if self.deadlock_controller.complete_recovery_if_done(
+    def _note_completed_recoveries(self) -> None:
+        """Report splices whose plans are done. Evidence only: nobody waits for it."""
+        while self.deadlock_controller.complete_recovery_if_done(
             self.world, tick=self.world.tick
         ):
             self.trace.append(
@@ -824,7 +760,7 @@ class DeterministicSimulator:
                 kind=EventKind.RECOVERY_COMPLETED,
             )
             self._record("after-recovery-completion")
-            self.deadlock_controller.release_completed_recovery()
+            self.deadlock_controller.forget_completed_recovery()
 
     def _record(
         self,

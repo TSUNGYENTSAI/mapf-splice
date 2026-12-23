@@ -11,15 +11,22 @@ from typing import Any
 import jsonschema
 
 from mapf_splice.deadlock import (
+    Containment,
     DeadlockController,
     DeadlockUpdate,
+    InstalledRecovery,
     cyclic_sccs,
 )
 from mapf_splice.domain import ActionRef, EdgeResource, Resource, VertexResource
 from mapf_splice.preview import PreviewAnalysis, preview_actions
-from mapf_splice.recovery import RecoveryState
+from mapf_splice.recovery import (
+    RecoveryInstallFailure,
+    RecoveryPlanningFailure,
+    RecoveryState,
+)
 from mapf_splice.scenario import ScenarioBundle
 from mapf_splice.trace import EventTrace, TraceEvent
+from mapf_splice.traffic import RecoveryAdmissionResult
 from mapf_splice.world import WorldState
 
 CHECKPOINTS = (
@@ -110,157 +117,130 @@ def _confirmed_graph(containment) -> dict[str, Any]:
     }
 
 
-def _recovery(containment, active_robot_ids: tuple[str, ...]) -> dict[str, Any] | None:
-    if containment is None or containment.recovery_state is RecoveryState.NOT_ATTEMPTED:
-        return None
-    proposal = containment.recovery_proposal
-    admission_failure = containment.recovery_admission_failure
-    admission = containment.recovery_admission
-    admission_data = None
-    if admission is not None:
-        admission_data = {
-            "profile": admission.profile.value,
-            "incident": {
-                "trigger_core": _identity(
-                    admission.request.incident_ref.trigger_core_identity
-                ),
-                "scope": _identity(admission.request.incident_ref.scope_identity),
-                "confirmation_tick": admission.request.incident_ref.confirmation_tick,
-            },
-            "tick": admission.request.tick,
-            "horizon": admission.request.horizon,
-            "participants": list(admission.request.participants),
-            "evaluation_order": [_ref(ref) for ref in admission.evaluation_order],
-            "staged_grants": [_ref(ref) for ref in admission.staged_grants],
-            "published": admission.published,
-            "robots": [
-                {
-                    "robot_id": robot.robot_id,
-                    "plan_version": robot.plan_version,
-                    "completed_prefix_length": robot.completed_prefix_length,
-                    "existing_committed_prefix": [
-                        _ref(ref) for ref in robot.existing_committed_prefix
-                    ],
-                    "remaining_capacity": robot.remaining_capacity,
-                    "candidate_frontier_index": robot.candidate_frontier_index,
-                    "evaluated_actions": [
-                        _ref(ref) for ref in robot.evaluated_actions
-                    ],
-                    "granted_actions": [_ref(ref) for ref in robot.granted_actions],
-                    "first_blocked_action": _ref(robot.first_blocked_action),
-                    "blocked_reason": (
-                        robot.blocked_reason.value if robot.blocked_reason else None
-                    ),
-                    "blocking_resource": _resource(robot.blocking_resource),
-                    "blockers": [
-                        {
-                            "resource": _resource(blocker.resource),
-                            "robot_id": blocker.robot_id,
-                            "action_ref": _ref(blocker.action_ref),
-                            "internal": blocker.internal,
-                        }
-                        for blocker in robot.blockers
-                    ],
-                    "resulting_committed_prefix_length": (
-                        robot.resulting_committed_prefix_length
-                    ),
-                }
-                for robot in admission.robots
-            ],
-        }
-    if proposal is not None:
-        participants = sorted(proposal.plans)
-        return {
-            "state": containment.recovery_state.value,
-            "failure_reason": (
-                admission_failure.reason.value
-                if admission_failure
-                else (
-                    containment.recovery_install_failure.reason.value
-                    if containment.recovery_install_failure
-                    else None
-                )
-            ),
-            "failure_detail": (
-                admission_failure.detail
-                if admission_failure
-                else (
-                    containment.recovery_install_failure.detail
-                    if containment.recovery_install_failure
-                    else None
-                )
-            ),
-            "failure_tick": (
-                admission_failure.tick
-                if admission_failure
-                else containment.install_failure_tick
-            ),
-            "incident": {
-                "trigger_core": _identity(proposal.incident_ref.trigger_core_identity),
-                "scope": _identity(proposal.incident_ref.scope_identity),
-                "confirmation_tick": proposal.incident_ref.confirmation_tick,
-            },
-            "expected_plan_versions": _identity(proposal.scope_identity),
-            "installed_plan_versions": _identity(
-                tuple(sorted((containment.installed_plan_versions or {}).items()))
-            ),
-            "proposal_created_tick": proposal.incident_ref.confirmation_tick,
-            "installation_tick": containment.installation_tick,
-            "completion_tick": containment.completion_tick,
-            "participants": participants,
-            "active_nonparticipants": sorted(
-                set(active_robot_ids) - set(participants)
-            ),
-            "starts": [
-                {"robot_id": r, "cell": _cell(proposal.starts[r])}
-                for r in participants
-            ],
-            "goals": [
-                {"robot_id": r, "cell": _cell(proposal.goals[r])}
-                for r in participants
-            ],
-            "solver": {
-                "solver": proposal.metadata.solver,
-                "seed": proposal.metadata.seed,
-                "max_timestep": proposal.metadata.max_timestep,
-                "makespan": proposal.metadata.makespan,
-                "source_commit": proposal.metadata.source_commit,
-            },
-            "adg_compiled": True,
-            "paths": [
-                {
-                    "robot_id": r,
-                    "cells": [_cell(cell) for cell in proposal.solution.paths[r]],
-                }
-                for r in participants
-            ],
-            "admission": admission_data,
-        }
-    failure = containment.recovery_failure
+def _admission(admission: RecoveryAdmissionResult) -> dict[str, Any]:
     return {
-        "state": containment.recovery_state.value,
+        "profile": admission.profile.value,
+        "tick": admission.tick,
+        "horizon": admission.horizon,
+        "participants": list(admission.participants),
+        "evaluation_order": [_ref(ref) for ref in admission.evaluation_order],
+        "staged_grants": [_ref(ref) for ref in admission.staged_grants],
+        "published": admission.published,
+        "robots": [
+            {
+                "robot_id": robot.robot_id,
+                "plan_version": robot.plan_version,
+                "completed_prefix_length": robot.completed_prefix_length,
+                "existing_committed_prefix": [
+                    _ref(ref) for ref in robot.existing_committed_prefix
+                ],
+                "remaining_capacity": robot.remaining_capacity,
+                "candidate_frontier_index": robot.candidate_frontier_index,
+                "evaluated_actions": [_ref(ref) for ref in robot.evaluated_actions],
+                "granted_actions": [_ref(ref) for ref in robot.granted_actions],
+                "first_blocked_action": _ref(robot.first_blocked_action),
+                "blocked_reason": (
+                    robot.blocked_reason.value if robot.blocked_reason else None
+                ),
+                "blocking_resource": _resource(robot.blocking_resource),
+                "blockers": [
+                    {
+                        "resource": _resource(blocker.resource),
+                        "robot_id": blocker.robot_id,
+                        "action_ref": _ref(blocker.action_ref),
+                        "internal": blocker.internal,
+                    }
+                    for blocker in robot.blockers
+                ],
+                "resulting_committed_prefix_length": (
+                    robot.resulting_committed_prefix_length
+                ),
+            }
+            for robot in admission.robots
+        ],
+    }
+
+
+def _recovery(
+    containment: Containment | None,
+    installed: InstalledRecovery | None,
+    active_robot_ids: tuple[str, ...],
+) -> dict[str, Any] | None:
+    """The attempt of the live incident, else the last splice still carried out."""
+    versions: dict[str, int] = {}
+    installation_tick = completion_tick = admission = None
+    failure: RecoveryPlanningFailure | RecoveryInstallFailure | None = None
+    failure_tick = None
+    if (
+        containment is not None
+        and containment.recovery_state is not RecoveryState.NOT_ATTEMPTED
+    ):
+        state = containment.recovery_state
+        proposal = containment.recovery_proposal
+        participants = [robot_id for robot_id, _ in containment.scope_identity]
+        failure = containment.recovery_install_failure or containment.recovery_failure
+        failure_tick = containment.install_failure_tick
+    elif installed is not None:
+        state = installed.recovery_state
+        proposal = installed.proposal
+        participants = sorted(proposal.plans)
+        versions = installed.installed_plan_versions
+        installation_tick = installed.installation_tick
+        completion_tick = installed.completion_tick
+        admission = installed.admission
+    else:
+        return None
+    data = {
+        "state": state.value,
         "failure_reason": failure.reason.value if failure else None,
         "failure_detail": failure.detail if failure else None,
-        "failure_tick": containment.install_failure_tick,
+        "failure_tick": failure_tick,
         "incident": None,
         "expected_plan_versions": [],
-        "installed_plan_versions": _identity(
-            tuple(sorted((containment.installed_plan_versions or {}).items()))
-        ),
+        "installed_plan_versions": _identity(tuple(sorted(versions.items()))),
         "proposal_created_tick": None,
-        "installation_tick": containment.installation_tick,
-        "completion_tick": containment.completion_tick,
-        "participants": [robot_id for robot_id, _ in containment.scope_identity],
-        "active_nonparticipants": sorted(
-            set(active_robot_ids)
-            - {robot_id for robot_id, _ in containment.scope_identity}
-        ),
+        "installation_tick": installation_tick,
+        "completion_tick": completion_tick,
+        "participants": participants,
+        "active_nonparticipants": sorted(set(active_robot_ids) - set(participants)),
         "starts": [],
         "goals": [],
         "solver": None,
         "adg_compiled": False,
         "paths": [],
-        "admission": admission_data,
+        "admission": None if admission is None else _admission(admission),
+    }
+    if proposal is None:
+        return data
+    return data | {
+        "incident": {
+            "trigger_core": _identity(proposal.incident_ref.trigger_core_identity),
+            "scope": _identity(proposal.incident_ref.scope_identity),
+            "confirmation_tick": proposal.incident_ref.confirmation_tick,
+        },
+        "expected_plan_versions": _identity(proposal.scope_identity),
+        "proposal_created_tick": proposal.incident_ref.confirmation_tick,
+        "starts": [
+            {"robot_id": r, "cell": _cell(proposal.starts[r])} for r in participants
+        ],
+        "goals": [
+            {"robot_id": r, "cell": _cell(proposal.goals[r])} for r in participants
+        ],
+        "solver": {
+            "solver": proposal.metadata.solver,
+            "seed": proposal.metadata.seed,
+            "max_timestep": proposal.metadata.max_timestep,
+            "makespan": proposal.metadata.makespan,
+            "source_commit": proposal.metadata.source_commit,
+        },
+        "adg_compiled": True,
+        "paths": [
+            {
+                "robot_id": r,
+                "cells": [_cell(cell) for cell in proposal.solution.paths[r]],
+            }
+            for r in participants
+        ],
     }
 
 
@@ -458,6 +438,7 @@ class FrameRecorder:
                 ),
                 "recovery": _recovery(
                     containment,
+                    controller_state.recovery,
                     tuple(
                         sorted(
                             robot_id

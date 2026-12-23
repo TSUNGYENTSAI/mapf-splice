@@ -124,7 +124,7 @@ def _local_scope_candidates(
             "exactly_three_installed_plans": len(recovery["installed_plan_versions"])
             == 3,
             "nonparticipant_version_unchanged": unchanged,
-            "nonparticipant_moves_during_incident": bool(nonparticipant_completions),
+            "nonparticipant_moves_during_recovery": bool(nonparticipant_completions),
             "recovery_completed": completion_tick is not None,
             "post_recovery_task_progress": bool(post_recovery_progress),
             "no_unrelated_stable_cycle": not unrelated_stable,

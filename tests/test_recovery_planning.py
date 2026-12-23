@@ -139,14 +139,30 @@ def test_scope_member_with_remaining_progress_is_not_quiescent() -> None:
     assert "not quiescent" in result.detail
 
 
-def test_shared_phase_goal_is_duplicate_goal() -> None:
+def test_shared_phase_goal_lets_one_arrive_while_the_other_makes_room() -> None:
     world = _dropoff_world(
         {"R1": (Cell(0, 0), Cell(0, 4)), "R2": (Cell(2, 0), Cell(0, 4))}
     )
     identity = (("R1", 2), ("R2", 2))
     result = build_recovery_proposal(world, _incident(identity), OPEN)
+    assert isinstance(result, RecoveryProposal)
+    assert result.metadata.solver == "make-way"
+    assert result.phase_goals == {"R1": Cell(0, 4), "R2": Cell(0, 4)}
+    assert result.goals["R1"] == Cell(0, 4)
+    assert result.goals["R2"] != Cell(0, 4)
+    assert result.waits_for == {"R2": "R1"}
+
+
+def test_shared_goal_without_any_room_is_proven_impossible() -> None:
+    world = _dropoff_world(
+        {"R1": (Cell(0, 0), Cell(0, 1)), "R2": (Cell(0, 1), Cell(0, 0))}
+    )
+    corridor = WarehouseMap(("..",))
+    result = build_recovery_proposal(
+        world, _incident((("R1", 2), ("R2", 2))), corridor
+    )
     assert isinstance(result, RecoveryPlanningFailure)
-    assert result.reason is RecoveryFailureReason.DUPLICATE_GOAL
+    assert result.proven_impossible is True
 
 
 def test_stale_plan_version_in_scope_is_unsupported() -> None:
