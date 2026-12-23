@@ -100,6 +100,7 @@ Node.js, Playwright, and Chromium are available.
 - [Vision, scope, and acceptance criteria](docs/V0_1.md)
 - [Validation runs and results](docs/architecture/deterministic-lifelong-validation.md)
 - [Demo and technical narrative](docs/DEMO_AND_BLOG.md)
+- [Research behind 0.2.0](research/README.md): model checking and simulation studies
 - Story media: [storyboard](docs/storyboards/V0_1_CAPTURE_STORYBOARD.md),
   [playback specification](docs/storyboards/V0_1_STORY_PLAYBACK_SPEC.md),
   [how to record it](tools/story_media/README.md)

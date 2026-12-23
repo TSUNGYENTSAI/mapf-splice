@@ -1,0 +1,36 @@
+--- a/src/mapf_splice/deadlock.py
++++ b/src/mapf_splice/deadlock.py
+@@ -286,12 +286,12 @@
+         active = self._active
+         if active is None:
+             return None
++        # The splice moves ownership to the installed generation.  It stays there in
++        # every later state, ADMISSION_STALLED included, until the incident ends.
+         expected = (
+-            active.installed_plan_versions
+-            if active.recovery_state
+-            in {RecoveryState.INSTALLED, RecoveryState.EXECUTING}
+-            and active.installed_plan_versions is not None
+-            else dict(active.scope_identity)
++            dict(active.scope_identity)
++            if active.installed_plan_versions is None
++            else active.installed_plan_versions
+         )
+         if any(
+             robot_id not in world.robots
+@@ -314,11 +314,13 @@
+         )
+ 
+     def is_executing_recovery_plan(self, plan: Plan) -> bool:
++        """Whether the active incident, stalled or not, owns this installed plan.
++
++        Owned plans never fall back to normal admission or task advancement.
++        """
+         active = self._active
+         return (
+             active is not None
+-            and active.recovery_state
+-            in {RecoveryState.INSTALLED, RecoveryState.EXECUTING}
+             and active.installed_plan_versions is not None
+             and active.installed_plan_versions.get(plan.robot_id) == plan.version
+         )

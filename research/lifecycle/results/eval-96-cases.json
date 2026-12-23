@@ -1,0 +1,838 @@
+{
+ "group": "96-cases",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "four K3 A": {
+   "runs": 96,
+   "ended": {
+    "frozen": 80,
+    "drained": 16
+   },
+   "tasks": [
+    292,
+    480
+   ],
+   "by_100_200_300": [
+    292,
+    292,
+    292
+   ],
+   "flow_mean": 25.3,
+   "flow_p95": 34,
+   "flow_max": 36,
+   "oldest_open": 39,
+   "backlog": [],
+   "installs": 96,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 96
+   },
+   "scope": {
+    "3": 96
+   },
+   "contained": 96,
+   "blocked": 1834,
+   "finished_held": 528,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    0.69,
+    0.98
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 96,
+   "solver_ms": 14.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "chain to idle robot": 44,
+    "cycle with incident robots": 36
+   }
+  },
+  "four K3 F": {
+   "runs": 96,
+   "ended": {
+    "drained": 30,
+    "frozen": 66
+   },
+   "tasks": [
+    414,
+    480
+   ],
+   "by_100_200_300": [
+    414,
+    414,
+    414
+   ],
+   "flow_mean": 26.3,
+   "flow_p95": 34,
+   "flow_max": 49,
+   "oldest_open": 53,
+   "backlog": [],
+   "installs": 150,
+   "runs_with_second": 54,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 150
+   },
+   "scope": {
+    "2": 54,
+    "3": 96
+   },
+   "contained": 186,
+   "blocked": 1506,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.87
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 150,
+   "solver_ms": 1.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "chain to idle robot": 66
+   }
+  },
+  "four K3 A++": {
+   "runs": 96,
+   "ended": {
+    "frozen": 36,
+    "drained": 60
+   },
+   "tasks": [
+    336,
+    480
+   ],
+   "by_100_200_300": [
+    336,
+    336,
+    336
+   ],
+   "flow_mean": 27.3,
+   "flow_p95": 43,
+   "flow_max": 59,
+   "oldest_open": 37,
+   "backlog": [],
+   "installs": 119,
+   "runs_with_second": 20,
+   "refuted": 0,
+   "yields": 59,
+   "staged": 10,
+   "solved_by": {
+    "pibt": 109,
+    "keeper": 10
+   },
+   "scope": {
+    "2": 23,
+    "3": 96
+   },
+   "contained": 96,
+   "blocked": 2057,
+   "finished_held": 552,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    0.69,
+    0.96
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 119,
+   "solver_ms": 1.3,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 36
+   }
+  },
+  "four K3 D++": {
+   "runs": 96,
+   "ended": {
+    "drained": 96
+   },
+   "tasks": [
+    480,
+    480
+   ],
+   "by_100_200_300": [
+    480,
+    480,
+    480
+   ],
+   "flow_mean": 28.4,
+   "flow_p95": 52,
+   "flow_max": 62,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 157,
+   "runs_with_second": 45,
+   "refuted": 0,
+   "yields": 109,
+   "staged": 24,
+   "solved_by": {
+    "pibt": 133,
+    "keeper": 24
+   },
+   "scope": {
+    "2": 61,
+    "3": 96
+   },
+   "contained": 96,
+   "blocked": 1985,
+   "finished_held": 0,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    1.0,
+    0.94
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 157,
+   "solver_ms": 1.6,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 F++ -yield": {
+   "runs": 96,
+   "ended": {
+    "drained": 30,
+    "escalated": 66
+   },
+   "tasks": [
+    414,
+    480
+   ],
+   "by_100_200_300": [
+    414,
+    414,
+    414
+   ],
+   "flow_mean": 26.3,
+   "flow_p95": 34,
+   "flow_max": 49,
+   "oldest_open": 54,
+   "backlog": [],
+   "installs": 150,
+   "runs_with_second": 54,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 150
+   },
+   "scope": {
+    "2": 54,
+    "3": 96
+   },
+   "contained": 186,
+   "blocked": 1566,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.87
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 150,
+   "solver_ms": 1.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "blocked-by-occupancy": 66
+   }
+  },
+  "four K3 F++": {
+   "runs": 96,
+   "ended": {
+    "drained": 96
+   },
+   "tasks": [
+    480,
+    480
+   ],
+   "by_100_200_300": [
+    480,
+    480,
+    480
+   ],
+   "flow_mean": 28.4,
+   "flow_p95": 47,
+   "flow_max": 62,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 201,
+   "runs_with_second": 67,
+   "refuted": 0,
+   "yields": 77,
+   "staged": 32,
+   "solved_by": {
+    "pibt": 169,
+    "keeper": 32
+   },
+   "scope": {
+    "2": 105,
+    "3": 96
+   },
+   "contained": 186,
+   "blocked": 1847,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.85
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 201,
+   "solver_ms": 1.7,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  }
+ },
+ "not_drained": [
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ],
+  [
+   "four K3 F",
+   "compact-four-robot",
+   0,
+   "frozen",
+   "chain to idle robot",
+   []
+  ]
+ ]
+}

@@ -83,6 +83,8 @@ include = [
   "THIRD_PARTY_NOTICES.md",
   "pyproject.toml",
 ]
+# The patterns above match at any depth.
+exclude = ["/research"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

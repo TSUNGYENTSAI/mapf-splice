@@ -1,0 +1,298 @@
+{
+ "group": "events",
+ "sources": {
+  "kernel.py": "b3e6e6c6e06bb2fb",
+  "solvers.py": "59f5b3785d479063",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "03996a4cb41e1dcf"
+ },
+ "table": {
+  "four K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    368,
+    368
+   ],
+   "by_100_200_300": [
+    55,
+    101,
+    154
+   ],
+   "flow_mean": 299.5,
+   "flow_p95": 567,
+   "flow_max": 728,
+   "oldest_open": 0,
+   "backlog": [
+    7.2,
+    10.7,
+    14.0
+   ],
+   "installs": 160,
+   "runs_with_second": 20,
+   "refuted": 85,
+   "yields": 18,
+   "staged": 47,
+   "solved_by": {
+    "pibt": 137,
+    "keeper": 23
+   },
+   "scope": {
+    "2": 129,
+    "3": 24,
+    "4": 7
+   },
+   "contained": 3253,
+   "blocked": 3884,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.97,
+    0.91
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 0,
+   "solver_calls": 235,
+   "solver_ms": 6.5,
+   "late": 75,
+   "stale_reports": 3186,
+   "why": {}
+  },
+  "ring-six K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "horizon": 2,
+    "drained": 17,
+    "escalated": 1
+   },
+   "tasks": [
+    637,
+    655
+   ],
+   "by_100_200_300": [
+    80,
+    140,
+    200
+   ],
+   "flow_mean": 452.1,
+   "flow_p95": 920,
+   "flow_max": 1232,
+   "oldest_open": 1225,
+   "backlog": [
+    12.8,
+    19.6,
+    27.1
+   ],
+   "installs": 468,
+   "runs_with_second": 20,
+   "refuted": 119,
+   "yields": 41,
+   "staged": 506,
+   "solved_by": {
+    "keeper": 177,
+    "pibt": 291
+   },
+   "scope": {
+    "2": 212,
+    "3": 120,
+    "4": 76,
+    "5": 42,
+    "6": 18
+   },
+   "contained": 13262,
+   "blocked": 15467,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.9,
+    0.81
+   ],
+   "worst_repeat": 35,
+   "planner_failures": 0,
+   "solver_calls": 637,
+   "solver_ms": 34.4,
+   "late": 169,
+   "stale_reports": 5925,
+   "why": {
+    "null": 2,
+    "no-net-progress": 1
+   }
+  },
+  "blocks-eight K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    700,
+    700
+   ],
+   "by_100_200_300": [
+    104,
+    174,
+    249
+   ],
+   "flow_mean": 376.1,
+   "flow_p95": 711,
+   "flow_max": 882,
+   "oldest_open": 0,
+   "backlog": [
+    14.3,
+    20.6,
+    27.6
+   ],
+   "installs": 471,
+   "runs_with_second": 20,
+   "refuted": 103,
+   "yields": 60,
+   "staged": 490,
+   "solved_by": {
+    "pibt": 334,
+    "keeper": 137
+   },
+   "scope": {
+    "2": 235,
+    "3": 95,
+    "4": 56,
+    "5": 42,
+    "6": 27,
+    "7": 14,
+    "8": 2
+   },
+   "contained": 14214,
+   "blocked": 18086,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.88,
+    0.78
+   ],
+   "worst_repeat": 15,
+   "planner_failures": 0,
+   "solver_calls": 661,
+   "solver_ms": 90.1,
+   "late": 190,
+   "stale_reports": 6220,
+   "why": {}
+  },
+  "single-access K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 16,
+    "horizon": 4
+   },
+   "tasks": [
+    582,
+    596
+   ],
+   "by_100_200_300": [
+    67,
+    112,
+    159
+   ],
+   "flow_mean": 513.3,
+   "flow_p95": 1011,
+   "flow_max": 1222,
+   "oldest_open": 1257,
+   "backlog": [
+    9.8,
+    17.2,
+    25.3
+   ],
+   "installs": 323,
+   "runs_with_second": 20,
+   "refuted": 120,
+   "yields": 27,
+   "staged": 231,
+   "solved_by": {
+    "keeper": 152,
+    "pibt": 171
+   },
+   "scope": {
+    "2": 207,
+    "3": 116
+   },
+   "contained": 6308,
+   "blocked": 7470,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.99,
+    0.86
+   ],
+   "worst_repeat": 7,
+   "planner_failures": 0,
+   "solver_calls": 450,
+   "solver_ms": 1.7,
+   "late": 127,
+   "stale_reports": 3943,
+   "why": {
+    "null": 4
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "ring-six K3 events F++",
+   20000,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "ring-six K3 events F++",
+   20014,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R1",
+      "R3",
+      "R4",
+      "R6"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "ring-six K3 events F++",
+   20017,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   20001,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   20008,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   20010,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   20014,
+   "horizon",
+   null,
+   []
+  ]
+ ]
+}

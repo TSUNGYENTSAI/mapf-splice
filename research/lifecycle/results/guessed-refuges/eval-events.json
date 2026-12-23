@@ -1,0 +1,494 @@
+{
+ "group": "events",
+ "sources": {
+  "kernel.py": "8bea663f92a840d9",
+  "solvers.py": "13174587ca355106",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "4bd04329f127c3f3"
+ },
+ "table": {
+  "four K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    372,
+    372
+   ],
+   "by_100_200_300": [
+    59,
+    109,
+    161
+   ],
+   "flow_mean": 298.3,
+   "flow_p95": 595,
+   "flow_max": 688,
+   "oldest_open": 0,
+   "backlog": [
+    7.3,
+    10.4,
+    14.1
+   ],
+   "installs": 175,
+   "runs_with_second": 20,
+   "refuted": 76,
+   "yields": 25,
+   "staged": 30,
+   "scope": {
+    "2": 147,
+    "3": 25,
+    "4": 3
+   },
+   "contained": 3136,
+   "blocked": 4406,
+   "finished_held": 0,
+   "install_wait_p95": 16,
+   "bystander_moving": [
+    0.96,
+    0.9
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 0,
+   "solver_calls": 263,
+   "solver_ms": 6.0,
+   "late": 88,
+   "stale_reports": 3234,
+   "why": {}
+  },
+  "ring-six K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 17,
+    "horizon": 3
+   },
+   "tasks": [
+    646,
+    655
+   ],
+   "by_100_200_300": [
+    84,
+    149,
+    200
+   ],
+   "flow_mean": 481.6,
+   "flow_p95": 1005,
+   "flow_max": 1220,
+   "oldest_open": 1335,
+   "backlog": [
+    12.7,
+    19.6,
+    27.4
+   ],
+   "installs": 411,
+   "runs_with_second": 20,
+   "refuted": 121,
+   "yields": 49,
+   "staged": 241,
+   "scope": {
+    "2": 218,
+    "3": 98,
+    "4": 49,
+    "5": 27,
+    "6": 19
+   },
+   "contained": 12575,
+   "blocked": 20441,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.88,
+    0.77
+   ],
+   "worst_repeat": 9,
+   "planner_failures": 112,
+   "solver_calls": 729,
+   "solver_ms": 7.1,
+   "late": 205,
+   "stale_reports": 6367,
+   "why": {
+    "null": 3
+   }
+  },
+  "blocks-eight K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    697,
+    697
+   ],
+   "by_100_200_300": [
+    107,
+    188,
+    268
+   ],
+   "flow_mean": 345.9,
+   "flow_p95": 681,
+   "flow_max": 954,
+   "oldest_open": 0,
+   "backlog": [
+    14.2,
+    20.1,
+    27.3
+   ],
+   "installs": 452,
+   "runs_with_second": 20,
+   "refuted": 131,
+   "yields": 75,
+   "staged": 172,
+   "scope": {
+    "2": 254,
+    "3": 106,
+    "4": 50,
+    "5": 25,
+    "6": 13,
+    "7": 4
+   },
+   "contained": 12092,
+   "blocked": 18339,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.87,
+    0.78
+   ],
+   "worst_repeat": 9,
+   "planner_failures": 0,
+   "solver_calls": 663,
+   "solver_ms": 2.6,
+   "late": 211,
+   "stale_reports": 6323,
+   "why": {}
+  },
+  "single-access K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "escalated": 12,
+    "drained": 6,
+    "horizon": 2
+   },
+   "tasks": [
+    347,
+    594
+   ],
+   "by_100_200_300": [
+    65,
+    96,
+    131
+   ],
+   "flow_mean": 406.3,
+   "flow_p95": 939,
+   "flow_max": 1084,
+   "oldest_open": 1241,
+   "backlog": [
+    9.9,
+    17.2,
+    25.4
+   ],
+   "installs": 185,
+   "runs_with_second": 16,
+   "refuted": 64,
+   "yields": 8,
+   "staged": 117,
+   "scope": {
+    "2": 122,
+    "3": 63
+   },
+   "contained": 4443,
+   "blocked": 7701,
+   "finished_held": 0,
+   "install_wait_p95": 16,
+   "bystander_moving": [
+    1.0,
+    0.78
+   ],
+   "worst_repeat": 8,
+   "planner_failures": 89,
+   "solver_calls": 364,
+   "solver_ms": 5.6,
+   "late": 90,
+   "stale_reports": 2355,
+   "why": {
+    "no-joint-plan": 12,
+    "null": 2
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "ring-six K3 events F++",
+   10004,
+   "horizon",
+   null,
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "ring-six K3 events F++",
+   10013,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "ring-six K3 events F++",
+   10019,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   10000,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10001,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10002,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10004,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10005,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   10006,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10007,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10008,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10010,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10012,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10013,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 events F++",
+   10019,
+   "horizon",
+   null,
+   []
+  ]
+ ]
+}

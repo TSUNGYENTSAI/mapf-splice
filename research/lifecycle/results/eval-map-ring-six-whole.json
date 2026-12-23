@@ -1,0 +1,70 @@
+{
+ "group": "map-ring-six-whole",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "ring-six K3 G++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1209,
+    1209
+   ],
+   "by_100_200_300": [
+    193,
+    361,
+    516
+   ],
+   "flow_mean": 242.4,
+   "flow_p95": 552,
+   "flow_max": 985,
+   "oldest_open": 0,
+   "backlog": [
+    9.1,
+    14.0,
+    19.3,
+    24.2,
+    29.5,
+    34.6
+   ],
+   "installs": 1080,
+   "runs_with_second": 20,
+   "refuted": 11,
+   "yields": 53,
+   "staged": 4639,
+   "solved_by": {
+    "pibt": 141,
+    "keeper": 939
+   },
+   "scope": {
+    "2": 15,
+    "3": 5,
+    "4": 16,
+    "5": 27,
+    "6": 1017
+   },
+   "contained": 12425,
+   "blocked": 12026,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.54,
+    0.7
+   ],
+   "worst_repeat": 54,
+   "planner_failures": 0,
+   "solver_calls": 1080,
+   "solver_ms": 213.9,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  }
+ },
+ "not_drained": []
+}

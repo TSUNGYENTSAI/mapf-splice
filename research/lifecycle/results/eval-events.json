@@ -1,0 +1,292 @@
+{
+ "group": "events",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "four K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    376,
+    376
+   ],
+   "by_100_200_300": [
+    67,
+    109,
+    159
+   ],
+   "flow_mean": 300.3,
+   "flow_p95": 562,
+   "flow_max": 709,
+   "oldest_open": 0,
+   "backlog": [
+    7.5,
+    10.3,
+    14.3
+   ],
+   "installs": 168,
+   "runs_with_second": 20,
+   "refuted": 85,
+   "yields": 21,
+   "staged": 48,
+   "solved_by": {
+    "pibt": 142,
+    "keeper": 26
+   },
+   "scope": {
+    "2": 129,
+    "3": 36,
+    "4": 3
+   },
+   "contained": 3199,
+   "blocked": 3999,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.97,
+    0.9
+   ],
+   "worst_repeat": 3,
+   "planner_failures": 0,
+   "solver_calls": 236,
+   "solver_ms": 6.3,
+   "late": 68,
+   "stale_reports": 3147,
+   "why": {}
+  },
+  "ring-six K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 19,
+    "horizon": 1
+   },
+   "tasks": [
+    660,
+    662
+   ],
+   "by_100_200_300": [
+    87,
+    142,
+    204
+   ],
+   "flow_mean": 457.9,
+   "flow_p95": 941,
+   "flow_max": 1217,
+   "oldest_open": 1213,
+   "backlog": [
+    12.5,
+    19.4,
+    27.4
+   ],
+   "installs": 443,
+   "runs_with_second": 20,
+   "refuted": 106,
+   "yields": 49,
+   "staged": 396,
+   "solved_by": {
+    "pibt": 296,
+    "keeper": 147
+   },
+   "scope": {
+    "2": 216,
+    "3": 110,
+    "4": 74,
+    "5": 34,
+    "6": 9
+   },
+   "contained": 11489,
+   "blocked": 15275,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.9,
+    0.82
+   ],
+   "worst_repeat": 9,
+   "planner_failures": 0,
+   "solver_calls": 592,
+   "solver_ms": 6.0,
+   "late": 149,
+   "stale_reports": 6082,
+   "why": {
+    "null": 1
+   }
+  },
+  "blocks-eight K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    700,
+    700
+   ],
+   "by_100_200_300": [
+    98,
+    179,
+    255
+   ],
+   "flow_mean": 373.3,
+   "flow_p95": 737,
+   "flow_max": 1099,
+   "oldest_open": 0,
+   "backlog": [
+    14.6,
+    20.9,
+    27.7
+   ],
+   "installs": 504,
+   "runs_with_second": 20,
+   "refuted": 122,
+   "yields": 63,
+   "staged": 388,
+   "solved_by": {
+    "pibt": 385,
+    "keeper": 119
+   },
+   "scope": {
+    "2": 264,
+    "3": 119,
+    "4": 61,
+    "5": 34,
+    "6": 15,
+    "7": 4,
+    "8": 7
+   },
+   "contained": 13696,
+   "blocked": 17895,
+   "finished_held": 0,
+   "install_wait_p95": 17,
+   "bystander_moving": [
+    0.86,
+    0.79
+   ],
+   "worst_repeat": 12,
+   "planner_failures": 0,
+   "solver_calls": 698,
+   "solver_ms": 6.0,
+   "late": 194,
+   "stale_reports": 6246,
+   "why": {}
+  },
+  "single-access K3 events F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 14,
+    "horizon": 6
+   },
+   "tasks": [
+    592,
+    607
+   ],
+   "by_100_200_300": [
+    61,
+    106,
+    155
+   ],
+   "flow_mean": 534.7,
+   "flow_p95": 1064,
+   "flow_max": 1199,
+   "oldest_open": 1221,
+   "backlog": [
+    10.2,
+    17.8,
+    25.8
+   ],
+   "installs": 339,
+   "runs_with_second": 20,
+   "refuted": 122,
+   "yields": 22,
+   "staged": 225,
+   "solved_by": {
+    "keeper": 152,
+    "pibt": 187
+   },
+   "scope": {
+    "2": 215,
+    "3": 124
+   },
+   "contained": 6557,
+   "blocked": 7486,
+   "finished_held": 0,
+   "install_wait_p95": 16,
+   "bystander_moving": [
+    0.98,
+    0.86
+   ],
+   "worst_repeat": 8,
+   "planner_failures": 0,
+   "solver_calls": 470,
+   "solver_ms": 1.7,
+   "late": 130,
+   "stale_reports": 4052,
+   "why": {
+    "null": 6
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "ring-six K3 events F++",
+   "ring-six",
+   30018,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   "single-access",
+   30002,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   "single-access",
+   30004,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   "single-access",
+   30007,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   "single-access",
+   30011,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   "single-access",
+   30013,
+   "horizon",
+   null,
+   []
+  ],
+  [
+   "single-access K3 events F++",
+   "single-access",
+   30018,
+   "horizon",
+   null,
+   []
+  ]
+ ]
+}

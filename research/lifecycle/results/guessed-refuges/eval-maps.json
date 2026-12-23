@@ -1,0 +1,3256 @@
+{
+ "group": "maps",
+ "sources": {
+  "kernel.py": "8bea663f92a840d9",
+  "solvers.py": "13174587ca355106",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "4bd04329f127c3f3"
+ },
+ "table": {
+  "ring-six K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    95,
+    1197
+   ],
+   "by_100_200_300": [
+    89,
+    94,
+    95
+   ],
+   "flow_mean": 24.9,
+   "flow_p95": 99,
+   "flow_max": 151,
+   "oldest_open": 302,
+   "backlog": [
+    10.7,
+    19.3,
+    28.1,
+    36.8,
+    45.9,
+    55.0
+   ],
+   "installs": 15,
+   "runs_with_second": 2,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "scope": {
+    "2": 14,
+    "3": 1
+   },
+   "contained": 5998,
+   "blocked": 26203,
+   "finished_held": 1145,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.08,
+    0.18
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 21,
+   "solver_ms": 53.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 10,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 6,
+    "cycle outside": 3
+   }
+  },
+  "ring-six K3 A++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    113,
+    1197
+   ],
+   "by_100_200_300": [
+    109,
+    113,
+    113
+   ],
+   "flow_mean": 25.0,
+   "flow_p95": 70,
+   "flow_max": 99,
+   "oldest_open": 302,
+   "backlog": [
+    10.3,
+    18.3,
+    27.1,
+    35.8,
+    45.0,
+    54.1
+   ],
+   "installs": 34,
+   "runs_with_second": 7,
+   "refuted": 1,
+   "yields": 2,
+   "staged": 13,
+   "scope": {
+    "2": 22,
+    "3": 9,
+    "4": 3
+   },
+   "contained": 33,
+   "blocked": 27153,
+   "finished_held": 5395,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.1,
+    0.86
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 34,
+   "solver_ms": 16.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 18,
+    "cycle outside": 2
+   }
+  },
+  "ring-six K3 D++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 8,
+    "drained": 11,
+    "escalated": 1
+   },
+   "tasks": [
+    855,
+    1197
+   ],
+   "by_100_200_300": [
+    242,
+    443,
+    596
+   ],
+   "flow_mean": 101.5,
+   "flow_p95": 239,
+   "flow_max": 314,
+   "oldest_open": 306,
+   "backlog": [
+    8.2,
+    11.8,
+    15.4,
+    19.3,
+    24.2,
+    30.1
+   ],
+   "installs": 542,
+   "runs_with_second": 20,
+   "refuted": 10,
+   "yields": 30,
+   "staged": 318,
+   "scope": {
+    "2": 255,
+    "3": 165,
+    "4": 81,
+    "5": 32,
+    "6": 9
+   },
+   "contained": 2216,
+   "blocked": 15282,
+   "finished_held": 1630,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.63,
+    0.81
+   ],
+   "worst_repeat": 8,
+   "planner_failures": 36,
+   "solver_calls": 578,
+   "solver_ms": 5.9,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 6,
+    "incident held: not-attempted/draining": 1,
+    "chain to finished incident robot": 1
+   }
+  },
+  "ring-six K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1197,
+    1197
+   ],
+   "by_100_200_300": [
+    261,
+    509,
+    767
+   ],
+   "flow_mean": 102.6,
+   "flow_p95": 216,
+   "flow_max": 351,
+   "oldest_open": 0,
+   "backlog": [
+    7.8,
+    10.8,
+    14.1,
+    16.0,
+    18.7,
+    21.4
+   ],
+   "installs": 837,
+   "runs_with_second": 20,
+   "refuted": 29,
+   "yields": 45,
+   "staged": 523,
+   "scope": {
+    "2": 423,
+    "3": 207,
+    "4": 109,
+    "5": 67,
+    "6": 31
+   },
+   "contained": 2002,
+   "blocked": 9913,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.9,
+    0.78
+   ],
+   "worst_repeat": 11,
+   "planner_failures": 3,
+   "solver_calls": 840,
+   "solver_ms": 3.3,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "ring-six K3 G++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1197,
+    1197
+   ],
+   "by_100_200_300": [
+    233,
+    450,
+    648
+   ],
+   "flow_mean": 142.4,
+   "flow_p95": 280,
+   "flow_max": 372,
+   "oldest_open": 0,
+   "backlog": [
+    8.4,
+    12.2,
+    16.1,
+    19.1,
+    23.4,
+    27.5
+   ],
+   "installs": 626,
+   "runs_with_second": 20,
+   "refuted": 5,
+   "yields": 50,
+   "staged": 1508,
+   "scope": {
+    "2": 12,
+    "3": 6,
+    "4": 13,
+    "5": 27,
+    "6": 568
+   },
+   "contained": 6604,
+   "blocked": 11232,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.75,
+    0.74
+   ],
+   "worst_repeat": 10,
+   "planner_failures": 0,
+   "solver_calls": 626,
+   "solver_ms": 7.4,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "blocks-eight K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    110,
+    1238
+   ],
+   "by_100_200_300": [
+    102,
+    109,
+    110
+   ],
+   "flow_mean": 22.1,
+   "flow_p95": 59,
+   "flow_max": 117,
+   "oldest_open": 302,
+   "backlog": [
+    12.2,
+    20.4,
+    29.3,
+    38.0,
+    47.1,
+    56.1
+   ],
+   "installs": 19,
+   "runs_with_second": 2,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "scope": {
+    "2": 11,
+    "3": 8
+   },
+   "contained": 5244,
+   "blocked": 35421,
+   "finished_held": 3451,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.07,
+    0.14
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 23,
+   "solver_ms": 1.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 9,
+    "cycle outside": 6,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 4
+   }
+  },
+  "blocks-eight K3 A++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    137,
+    1238
+   ],
+   "by_100_200_300": [
+    129,
+    136,
+    137
+   ],
+   "flow_mean": 23.8,
+   "flow_p95": 53,
+   "flow_max": 96,
+   "oldest_open": 302,
+   "backlog": [
+    11.4,
+    19.0,
+    28.0,
+    36.6,
+    45.8,
+    54.8
+   ],
+   "installs": 44,
+   "runs_with_second": 10,
+   "refuted": 0,
+   "yields": 13,
+   "staged": 11,
+   "scope": {
+    "2": 23,
+    "3": 13,
+    "4": 5,
+    "5": 3
+   },
+   "contained": 50,
+   "blocked": 35389,
+   "finished_held": 7502,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.09,
+    0.88
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 44,
+   "solver_ms": 2.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 18,
+    "cycle outside": 2
+   }
+  },
+  "blocks-eight K3 D++": {
+   "runs": 20,
+   "ended": {
+    "drained": 14,
+    "frozen": 6
+   },
+   "tasks": [
+    1045,
+    1238
+   ],
+   "by_100_200_300": [
+    321,
+    597,
+    858
+   ],
+   "flow_mean": 55.4,
+   "flow_p95": 108,
+   "flow_max": 148,
+   "oldest_open": 302,
+   "backlog": [
+    7.8,
+    9.4,
+    12.2,
+    13.7,
+    16.2,
+    18.9
+   ],
+   "installs": 672,
+   "runs_with_second": 20,
+   "refuted": 9,
+   "yields": 74,
+   "staged": 306,
+   "scope": {
+    "2": 369,
+    "3": 167,
+    "4": 73,
+    "5": 43,
+    "6": 16,
+    "7": 2,
+    "8": 2
+   },
+   "contained": 1902,
+   "blocked": 16025,
+   "finished_held": 1049,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.67,
+    0.82
+   ],
+   "worst_repeat": 7,
+   "planner_failures": 0,
+   "solver_calls": 672,
+   "solver_ms": 2.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 5,
+    "incident held: not-attempted/draining": 1
+   }
+  },
+  "blocks-eight K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1238,
+    1238
+   ],
+   "by_100_200_300": [
+    360,
+    691,
+    1037
+   ],
+   "flow_mean": 45.9,
+   "flow_p95": 87,
+   "flow_max": 127,
+   "oldest_open": 0,
+   "backlog": [
+    6.9,
+    7.5,
+    8.8,
+    9.1,
+    9.3,
+    10.0
+   ],
+   "installs": 804,
+   "runs_with_second": 20,
+   "refuted": 37,
+   "yields": 125,
+   "staged": 294,
+   "scope": {
+    "2": 478,
+    "3": 177,
+    "4": 83,
+    "5": 37,
+    "6": 24,
+    "7": 5
+   },
+   "contained": 1673,
+   "blocked": 9075,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.9,
+    0.78
+   ],
+   "worst_repeat": 6,
+   "planner_failures": 0,
+   "solver_calls": 804,
+   "solver_ms": 2.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "blocks-eight K3 G++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1238,
+    1238
+   ],
+   "by_100_200_300": [
+    304,
+    558,
+    823
+   ],
+   "flow_mean": 91.5,
+   "flow_p95": 181,
+   "flow_max": 281,
+   "oldest_open": 0,
+   "backlog": [
+    8.2,
+    10.4,
+    13.2,
+    15.7,
+    18.6,
+    20.7
+   ],
+   "installs": 548,
+   "runs_with_second": 20,
+   "refuted": 6,
+   "yields": 80,
+   "staged": 1874,
+   "scope": {
+    "2": 13,
+    "3": 7,
+    "4": 13,
+    "5": 8,
+    "6": 29,
+    "7": 47,
+    "8": 431
+   },
+   "contained": 7934,
+   "blocked": 11034,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.71,
+    0.74
+   ],
+   "worst_repeat": 12,
+   "planner_failures": 0,
+   "solver_calls": 548,
+   "solver_ms": 10.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "passing-bay K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    210,
+    1118
+   ],
+   "by_100_200_300": [
+    139,
+    200,
+    210
+   ],
+   "flow_mean": 45.8,
+   "flow_p95": 107,
+   "flow_max": 130,
+   "oldest_open": 302,
+   "backlog": [
+    6.1,
+    12.8,
+    19.6,
+    27.6,
+    36.1,
+    45.3
+   ],
+   "installs": 69,
+   "runs_with_second": 14,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "scope": {
+    "2": 69
+   },
+   "contained": 4864,
+   "blocked": 3149,
+   "finished_held": 318,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.0,
+    0.35
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 82,
+   "solver_ms": 0.9,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "incident held: unsupported-or-failed/confirmed-deadlock": 13,
+    "cycle outside": 7
+   }
+  },
+  "passing-bay K3 A++": {
+   "runs": 20,
+   "ended": {
+    "drained": 18,
+    "escalated": 2
+   },
+   "tasks": [
+    1089,
+    1118
+   ],
+   "by_100_200_300": [
+    175,
+    366,
+    539
+   ],
+   "flow_mean": 163.6,
+   "flow_p95": 332,
+   "flow_max": 405,
+   "oldest_open": 288,
+   "backlog": [
+    5.8,
+    11.1,
+    15.2,
+    19.4,
+    24.6,
+    28.9
+   ],
+   "installs": 419,
+   "runs_with_second": 20,
+   "refuted": 2,
+   "yields": 13,
+   "staged": 66,
+   "scope": {
+    "2": 419
+   },
+   "contained": 237,
+   "blocked": 2597,
+   "finished_held": 1794,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.0,
+    0.93
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 2,
+   "solver_calls": 421,
+   "solver_ms": 1.6,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 2
+   }
+  },
+  "passing-bay K3 D++": {
+   "runs": 20,
+   "ended": {
+    "drained": 18,
+    "escalated": 2
+   },
+   "tasks": [
+    1062,
+    1118
+   ],
+   "by_100_200_300": [
+    182,
+    362,
+    532
+   ],
+   "flow_mean": 164.4,
+   "flow_p95": 326,
+   "flow_max": 406,
+   "oldest_open": 215,
+   "backlog": [
+    6.2,
+    10.7,
+    14.9,
+    19.6,
+    24.9,
+    29.4
+   ],
+   "installs": 397,
+   "runs_with_second": 20,
+   "refuted": 4,
+   "yields": 15,
+   "staged": 61,
+   "scope": {
+    "2": 397
+   },
+   "contained": 258,
+   "blocked": 3423,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.0,
+    0.91
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 2,
+   "solver_calls": 399,
+   "solver_ms": 1.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 2
+   }
+  },
+  "passing-bay K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 18,
+    "escalated": 2
+   },
+   "tasks": [
+    1062,
+    1118
+   ],
+   "by_100_200_300": [
+    182,
+    362,
+    532
+   ],
+   "flow_mean": 164.4,
+   "flow_p95": 326,
+   "flow_max": 406,
+   "oldest_open": 215,
+   "backlog": [
+    6.2,
+    10.7,
+    14.9,
+    19.6,
+    24.9,
+    29.4
+   ],
+   "installs": 397,
+   "runs_with_second": 20,
+   "refuted": 4,
+   "yields": 15,
+   "staged": 61,
+   "scope": {
+    "2": 397
+   },
+   "contained": 258,
+   "blocked": 3423,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.0,
+    0.83
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 2,
+   "solver_calls": 399,
+   "solver_ms": 1.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 2
+   }
+  },
+  "passing-bay K3 G++": {
+   "runs": 20,
+   "ended": {
+    "drained": 18,
+    "escalated": 2
+   },
+   "tasks": [
+    1062,
+    1118
+   ],
+   "by_100_200_300": [
+    182,
+    362,
+    532
+   ],
+   "flow_mean": 164.4,
+   "flow_p95": 326,
+   "flow_max": 406,
+   "oldest_open": 215,
+   "backlog": [
+    6.2,
+    10.7,
+    14.9,
+    19.6,
+    24.9,
+    29.4
+   ],
+   "installs": 397,
+   "runs_with_second": 20,
+   "refuted": 4,
+   "yields": 15,
+   "staged": 61,
+   "scope": {
+    "2": 397
+   },
+   "contained": 258,
+   "blocked": 3423,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.0,
+    0.83
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 2,
+   "solver_calls": 399,
+   "solver_ms": 1.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 2
+   }
+  },
+  "single-access K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    61,
+    1135
+   ],
+   "by_100_200_300": [
+    61,
+    61,
+    61
+   ],
+   "flow_mean": 12.4,
+   "flow_p95": 26,
+   "flow_max": 37,
+   "oldest_open": 302,
+   "backlog": [
+    8.7,
+    17.4,
+    26.6,
+    35.2,
+    44.5,
+    53.5
+   ],
+   "installs": 7,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "scope": {
+    "2": 7
+   },
+   "contained": 3451,
+   "blocked": 13180,
+   "finished_held": 313,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.08,
+    0.06
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 13,
+   "solver_ms": 1.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 11,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 6,
+    "cycle with incident robots": 3
+   }
+  },
+  "single-access K3 A++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 19,
+    "escalated": 1
+   },
+   "tasks": [
+    137,
+    1135
+   ],
+   "by_100_200_300": [
+    119,
+    137,
+    137
+   ],
+   "flow_mean": 29.0,
+   "flow_p95": 86,
+   "flow_max": 95,
+   "oldest_open": 302,
+   "backlog": [
+    7.5,
+    14.6,
+    23.0,
+    31.4,
+    40.6,
+    49.8
+   ],
+   "installs": 65,
+   "runs_with_second": 16,
+   "refuted": 2,
+   "yields": 4,
+   "staged": 32,
+   "scope": {
+    "2": 52,
+    "3": 13
+   },
+   "contained": 101,
+   "blocked": 13583,
+   "finished_held": 1404,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.1,
+    0.5
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 19,
+   "solver_calls": 84,
+   "solver_ms": 4.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 19,
+    "no-joint-plan": 1
+   }
+  },
+  "single-access K3 D++": {
+   "runs": 20,
+   "ended": {
+    "escalated": 19,
+    "drained": 1
+   },
+   "tasks": [
+    399,
+    1135
+   ],
+   "by_100_200_300": [
+    177,
+    285,
+    360
+   ],
+   "flow_mean": 74.3,
+   "flow_p95": 181,
+   "flow_max": 271,
+   "oldest_open": 302,
+   "backlog": [
+    6.5,
+    11.7,
+    17.9,
+    24.1,
+    30.8,
+    38.6
+   ],
+   "installs": 219,
+   "runs_with_second": 19,
+   "refuted": 7,
+   "yields": 5,
+   "staged": 134,
+   "scope": {
+    "2": 145,
+    "3": 74
+   },
+   "contained": 348,
+   "blocked": 9092,
+   "finished_held": 294,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.98,
+    0.36
+   ],
+   "worst_repeat": 7,
+   "planner_failures": 206,
+   "solver_calls": 425,
+   "solver_ms": 6.9,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 18,
+    "blocked-by-occupancy; no-joint-plan": 1
+   }
+  },
+  "single-access K3 F++": {
+   "runs": 20,
+   "ended": {
+    "escalated": 14,
+    "drained": 6
+   },
+   "tasks": [
+    584,
+    1135
+   ],
+   "by_100_200_300": [
+    172,
+    294,
+    392
+   ],
+   "flow_mean": 112.9,
+   "flow_p95": 279,
+   "flow_max": 411,
+   "oldest_open": 302,
+   "backlog": [
+    6.5,
+    11.9,
+    17.6,
+    23.6,
+    30.3,
+    37.1
+   ],
+   "installs": 300,
+   "runs_with_second": 19,
+   "refuted": 12,
+   "yields": 12,
+   "staged": 160,
+   "scope": {
+    "2": 206,
+    "3": 94
+   },
+   "contained": 515,
+   "blocked": 8944,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.57
+   ],
+   "worst_repeat": 6,
+   "planner_failures": 176,
+   "solver_calls": 476,
+   "solver_ms": 5.7,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 14
+   }
+  },
+  "single-access K3 G++": {
+   "runs": 20,
+   "ended": {
+    "escalated": 20
+   },
+   "tasks": [
+    380,
+    1135
+   ],
+   "by_100_200_300": [
+    175,
+    292,
+    342
+   ],
+   "flow_mean": 77.5,
+   "flow_p95": 198,
+   "flow_max": 306,
+   "oldest_open": 323,
+   "backlog": [
+    6.8,
+    11.8,
+    17.6,
+    23.8,
+    31.4,
+    39.5
+   ],
+   "installs": 245,
+   "runs_with_second": 20,
+   "refuted": 3,
+   "yields": 4,
+   "staged": 313,
+   "scope": {
+    "2": 7,
+    "3": 238
+   },
+   "contained": 1282,
+   "blocked": 8654,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.45
+   ],
+   "worst_repeat": 11,
+   "planner_failures": 38,
+   "solver_calls": 283,
+   "solver_ms": 6.9,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 20
+   }
+  },
+  "two-lanes K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    39,
+    1158
+   ],
+   "by_100_200_300": [
+    38,
+    39,
+    39
+   ],
+   "flow_mean": 13.1,
+   "flow_p95": 64,
+   "flow_max": 75,
+   "oldest_open": 302,
+   "backlog": [
+    10.9,
+    19.6,
+    28.6,
+    37.8,
+    46.5,
+    55.7
+   ],
+   "installs": 1,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "scope": {
+    "2": 1
+   },
+   "contained": 9092,
+   "blocked": 14015,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.07,
+    0.05
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 9,
+   "solver_ms": 0.6,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "incident held: unsupported-or-failed/confirmed-deadlock": 8,
+    "cycle outside": 7,
+    "incident held: not-attempted/unsupported": 4
+   }
+  },
+  "two-lanes K3 A++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    48,
+    1158
+   ],
+   "by_100_200_300": [
+    48,
+    48,
+    48
+   ],
+   "flow_mean": 19.6,
+   "flow_p95": 62,
+   "flow_max": 72,
+   "oldest_open": 302,
+   "backlog": [
+    10.7,
+    19.1,
+    28.2,
+    37.3,
+    46.1,
+    55.2
+   ],
+   "installs": 30,
+   "runs_with_second": 4,
+   "refuted": 0,
+   "yields": 5,
+   "staged": 16,
+   "scope": {
+    "2": 15,
+    "3": 15
+   },
+   "contained": 55,
+   "blocked": 17007,
+   "finished_held": 5147,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.07,
+    0.85
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 30,
+   "solver_ms": 2.4,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 20
+   }
+  },
+  "two-lanes K3 D++": {
+   "runs": 20,
+   "ended": {
+    "drained": 6,
+    "frozen": 8,
+    "escalated": 6
+   },
+   "tasks": [
+    718,
+    1158
+   ],
+   "by_100_200_300": [
+    138,
+    238,
+    340
+   ],
+   "flow_mean": 253.0,
+   "flow_p95": 608,
+   "flow_max": 897,
+   "oldest_open": 729,
+   "backlog": [
+    8.9,
+    14.8,
+    20.9,
+    27.9,
+    33.6,
+    40.6
+   ],
+   "installs": 704,
+   "runs_with_second": 20,
+   "refuted": 7,
+   "yields": 24,
+   "staged": 565,
+   "scope": {
+    "2": 304,
+    "3": 238,
+    "4": 162
+   },
+   "contained": 1332,
+   "blocked": 12577,
+   "finished_held": 2463,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.73,
+    0.72
+   ],
+   "worst_repeat": 11,
+   "planner_failures": 78,
+   "solver_calls": 782,
+   "solver_ms": 5.1,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 8,
+    "no-joint-plan": 5,
+    "blocked-by-occupancy; no-joint-plan": 1
+   }
+  },
+  "two-lanes K3 F++": {
+   "runs": 20,
+   "ended": {
+    "escalated": 15,
+    "drained": 5
+   },
+   "tasks": [
+    717,
+    1158
+   ],
+   "by_100_200_300": [
+    146,
+    259,
+    364
+   ],
+   "flow_mean": 226.1,
+   "flow_p95": 552,
+   "flow_max": 712,
+   "oldest_open": 426,
+   "backlog": [
+    8.8,
+    14.2,
+    20.8,
+    26.8,
+    33.0,
+    39.5
+   ],
+   "installs": 665,
+   "runs_with_second": 20,
+   "refuted": 10,
+   "yields": 25,
+   "staged": 475,
+   "scope": {
+    "2": 288,
+    "3": 258,
+    "4": 119
+   },
+   "contained": 1279,
+   "blocked": 10228,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.95,
+    0.72
+   ],
+   "worst_repeat": 16,
+   "planner_failures": 65,
+   "solver_calls": 730,
+   "solver_ms": 4.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 14,
+    "blocked-by-occupancy": 1
+   }
+  },
+  "two-lanes K3 G++": {
+   "runs": 20,
+   "ended": {
+    "escalated": 10,
+    "drained": 10
+   },
+   "tasks": [
+    851,
+    1158
+   ],
+   "by_100_200_300": [
+    141,
+    257,
+    362
+   ],
+   "flow_mean": 293.8,
+   "flow_p95": 682,
+   "flow_max": 875,
+   "oldest_open": 884,
+   "backlog": [
+    8.8,
+    14.4,
+    20.6,
+    26.9,
+    32.9,
+    39.6
+   ],
+   "installs": 640,
+   "runs_with_second": 20,
+   "refuted": 4,
+   "yields": 37,
+   "staged": 1080,
+   "scope": {
+    "2": 21,
+    "3": 28,
+    "4": 591
+   },
+   "contained": 3935,
+   "blocked": 10503,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.75
+   ],
+   "worst_repeat": 16,
+   "planner_failures": 14,
+   "solver_calls": 654,
+   "solver_ms": 6.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-joint-plan": 10
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "ring-six K3 D++",
+   10000,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10001,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10002,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10006,
+   "frozen",
+   "chain to finished incident robot",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10007,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10009,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "ring-six K3 D++",
+   10010,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10012,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 D++",
+   10016,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   10005,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   10006,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   10007,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   10008,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   10016,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   10018,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "passing-bay K3 D++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "passing-bay K3 D++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "passing-bay K3 F++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "passing-bay K3 F++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "passing-bay K3 G++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "passing-bay K3 G++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10000,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10001,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10002,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10003,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10004,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10005,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R2",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10006,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10007,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10008,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10010,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10011,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10012,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10013,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10014,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10015,
+   "escalated",
+   "blocked-by-occupancy; no-joint-plan",
+   [
+    [
+     "blocked-by-occupancy",
+     [
+      "R1",
+      "R3"
+     ],
+     [
+      [
+       "R2",
+       [
+        0,
+        8
+       ]
+      ]
+     ]
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10017,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 D++",
+   10019,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10000,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10001,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10002,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10003,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10004,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10007,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10008,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10010,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10012,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10014,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R2",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10015,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10017,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 F++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10000,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10001,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10002,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10003,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10004,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10005,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10006,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10007,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10008,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10009,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10010,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10011,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10012,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10013,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10014,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10015,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10017,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "single-access K3 G++",
+   10019,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 D++",
+   10001,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10002,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 D++",
+   10006,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10008,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10010,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10011,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 D++",
+   10012,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10013,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 D++",
+   10014,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 D++",
+   10015,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10016,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10017,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "two-lanes K3 D++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 D++",
+   10019,
+   "escalated",
+   "blocked-by-occupancy; no-joint-plan",
+   [
+    [
+     "blocked-by-occupancy",
+     [
+      "R1",
+      "R2",
+      "R4"
+     ],
+     [
+      [
+       "R3",
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10000,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10001,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10002,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10003,
+   "escalated",
+   "blocked-by-occupancy",
+   [
+    [
+     "blocked-by-occupancy",
+     [
+      "R1",
+      "R3"
+     ],
+     [
+      [
+       "R2",
+       [
+        6,
+        10
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10004,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10005,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10006,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R3",
+      "R4"
+     ],
+     []
+    ],
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10007,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10009,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10011,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10012,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10013,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10015,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 F++",
+   10017,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10000,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10001,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10008,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10009,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10010,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10013,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10015,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10016,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10018,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "two-lanes K3 G++",
+   10019,
+   "escalated",
+   "no-joint-plan",
+   [
+    [
+     "no-joint-plan",
+     [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ]
+ ]
+}

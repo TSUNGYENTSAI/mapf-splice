@@ -1,0 +1,213 @@
+{
+ "skipped_existing_files": [
+  "test_web_",
+  "test_story_media",
+  "test_render",
+  "test_documentation",
+  "test_vendor",
+  "test_inspect"
+ ],
+ "rows": [
+  {
+   "mutant": "unmodified copy",
+   "tlc_experiment": "-",
+   "existing_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "239 passed in 55.96s"
+   },
+   "study_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "18 passed in 5.28s"
+   }
+  },
+  {
+   "mutant": "no proposal identity check",
+   "tlc_experiment": "A-late-no-identity-no-ref",
+   "existing_tests": {
+    "caught": true,
+    "failures": 1,
+    "examples": [
+     "test_recovery_hero.py::test_only_controller_recorded_proposal_can_be_installed"
+    ],
+    "summary": "1 failed, 238 passed in 57.19s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 1,
+    "examples": [
+     "test_splice_boundary.py::test_proposal_of_an_earlier_incident_is_rejected_in_a_real_run"
+    ],
+    "summary": "1 failed, 17 passed in 5.39s"
+   }
+  },
+  {
+   "mutant": "no version check in commit",
+   "tlc_experiment": "A-late-no-version",
+   "existing_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "239 passed in 54.32s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 1,
+    "examples": [
+     "test_splice_boundary.py::test_stale_facts_and_the_second_layer[replan-stale-plan-version-True]"
+    ],
+    "summary": "1 failed, 17 passed in 5.86s"
+   }
+  },
+  {
+   "mutant": "no position check in commit",
+   "tlc_experiment": "A-late-no-position",
+   "existing_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "239 passed in 50.48s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 1,
+    "examples": [
+     "test_splice_boundary.py::test_stale_facts_and_the_second_layer[nudge-stale-position-True]"
+    ],
+    "summary": "1 failed, 17 passed in 6.66s"
+   }
+  },
+  {
+   "mutant": "no task-phase check in commit",
+   "tlc_experiment": "A-late-no-phase",
+   "existing_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "239 passed in 50.12s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 1,
+    "examples": [
+     "test_splice_boundary.py::test_stale_facts_and_the_second_layer[change_phase-task-or-phase-changed-False]"
+    ],
+    "summary": "1 failed, 17 passed in 6.06s"
+   }
+  },
+  {
+   "mutant": "recovery ignores non-participants",
+   "tlc_experiment": "B-mut-bypass-ledger",
+   "existing_tests": {
+    "caught": true,
+    "failures": 6,
+    "examples": [
+     "test_communication_proofs.py::test_seed_1043_has_external_wait_then_resume_evidence",
+     "test_lifelong_validation.py::test_random_review_cases_give_every_robot_three_tasks_and_drain[random-k3-three-recoveries-seed213.json-3-123]",
+     "test_lifelong_validation.py::test_random_review_cases_give_every_robot_three_tasks_and_drain[random-k3-four-recoveries-seed1043.json-4-128]"
+    ],
+    "summary": "6 failed, 233 passed in 46.37s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 11,
+    "examples": [
+     "test_traffic_counterexamples.py::test_mutual_wait_counterexample_is_a_real_run",
+     "test_traffic_counterexamples.py::test_tlc_found_the_run_that_workload_seed_1_produces",
+     "test_traffic_counterexamples.py::test_repository_runner_reports_the_same_freeze_only_as_a_timeout"
+    ],
+    "summary": "11 failed, 7 passed in 1.74s"
+   }
+  },
+  {
+   "mutant": "granted predecessor is enough at admission",
+   "tlc_experiment": "B-mut-granted-dep",
+   "existing_tests": {
+    "caught": true,
+    "failures": 3,
+    "examples": [
+     "test_recovery_admission.py::test_cross_robot_dependency_requires_completion[planned-False-False]",
+     "test_recovery_admission.py::test_cross_robot_dependency_requires_completion[planned-True-False]",
+     "test_recovery_admission.py::test_cross_robot_dependency_requires_completion[running-True-False]"
+    ],
+    "summary": "3 failed, 236 passed in 52.22s"
+   },
+   "study_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "18 passed in 5.89s"
+   }
+  },
+  {
+   "mutant": "no cross-robot dependency checks",
+   "tlc_experiment": "B-mut-no-deps-progress",
+   "existing_tests": {
+    "caught": true,
+    "failures": 13,
+    "examples": [
+     "test_communication_proofs.py::test_delayed_fixture_already_has_clean_cross_robot_unlocks",
+     "test_communication_proofs.py::test_seed_615_proves_two_recovery_lifelong_continuation",
+     "test_lifelong_validation.py::test_random_review_cases_give_every_robot_three_tasks_and_drain[random-k3-two-recoveries-seed615.json-2-148]"
+    ],
+    "summary": "13 failed, 226 passed in 35.79s"
+   },
+   "study_tests": {
+    "caught": false,
+    "failures": 0,
+    "examples": [],
+    "summary": "18 passed in 5.97s"
+   }
+  },
+  {
+   "mutant": "external wait is a terminal stall",
+   "tlc_experiment": "B-mut-external-stalls",
+   "existing_tests": {
+    "caught": true,
+    "failures": 3,
+    "examples": [
+     "test_communication_proofs.py::test_seed_1043_has_external_wait_then_resume_evidence",
+     "test_lifelong_validation.py::test_random_review_cases_give_every_robot_three_tasks_and_drain[random-k3-four-recoveries-seed1043.json-4-128]",
+     "test_recovery_admission.py::test_external_nonparticipant_releases_frontier_then_recovery_retries"
+    ],
+    "summary": "3 failed, 236 passed in 49.25s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 11,
+    "examples": [
+     "test_traffic_counterexamples.py::test_mutual_wait_counterexample_is_a_real_run",
+     "test_traffic_counterexamples.py::test_tlc_found_the_run_that_workload_seed_1_produces",
+     "test_traffic_counterexamples.py::test_repository_runner_reports_the_same_freeze_only_as_a_timeout"
+    ],
+    "summary": "11 failed, 7 passed in 1.55s"
+   }
+  },
+  {
+   "mutant": "stall ignores running and committed work",
+   "tlc_experiment": "B-mut-stall-ignores-running",
+   "existing_tests": {
+    "caught": true,
+    "failures": 20,
+    "examples": [
+     "test_communication_proofs.py::test_four_robot_fixture_has_local_scope_proof_with_one_lifecycle_gap",
+     "test_communication_proofs.py::test_delayed_fixture_already_has_clean_cross_robot_unlocks",
+     "test_communication_proofs.py::test_seed_615_proves_two_recovery_lifelong_continuation"
+    ],
+    "summary": "20 failed, 219 passed in 24.12s"
+   },
+   "study_tests": {
+    "caught": true,
+    "failures": 1,
+    "examples": [
+     "test_traffic_counterexamples.py::test_control_run_completes_when_r4_gets_no_further_task"
+    ],
+    "summary": "1 failed, 17 passed in 5.33s"
+   }
+  }
+ ],
+ "wall_seconds": 95.2
+}

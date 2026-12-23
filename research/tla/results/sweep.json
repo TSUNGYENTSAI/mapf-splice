@@ -1,0 +1,45 @@
+{
+ "frozen_means": "no action start/completion for 60 ticks while the recovery is INSTALLED or EXECUTING",
+ "default_start": {
+  "definition": "seeds 0-299, K=3, checked-in initial tasks, seeded generator releasing until tick 40",
+  "runs": 300,
+  "first_recovery": {
+   "frozen": 227,
+   "completed": 73
+  },
+  "first_scopes": {
+   "['R1', 'R2', 'R3']": 300
+  },
+  "first_recovery_after_external_wait": {
+   "frozen": 227
+  },
+  "first_frozen_seeds": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   9,
+   10,
+   11,
+   14
+  ]
+ },
+ "wide": {
+  "definition": "seeds 0-99, K in 3..5, fixed and random initial tasks, generator releasing until tick 150",
+  "runs": 600,
+  "frozen_during_recovery": 296,
+  "shapes": {
+   "participant/outsider cycle": 284,
+   "outsider-only cycle that blocks participants": 8,
+   "participant/outsider cycle through the atomic K-window": 4
+  },
+  "first_recovery_after_external_wait": {
+   "frozen": 258,
+   "completed": 28
+  }
+ },
+ "runs_with_admission_stalled": 0,
+ "wall_seconds": 8.5
+}

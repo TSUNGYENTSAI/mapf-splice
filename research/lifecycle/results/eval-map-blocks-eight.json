@@ -1,0 +1,417 @@
+{
+ "group": "map-blocks-eight",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "blocks-eight K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    130,
+    1240
+   ],
+   "by_100_200_300": [
+    112,
+    129,
+    130
+   ],
+   "flow_mean": 30.2,
+   "flow_p95": 94,
+   "flow_max": 117,
+   "oldest_open": 302,
+   "backlog": [
+    12.1,
+    20.2,
+    28.5,
+    37.6,
+    46.4,
+    55.4
+   ],
+   "installs": 28,
+   "runs_with_second": 6,
+   "refuted": 1,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 28
+   },
+   "scope": {
+    "2": 23,
+    "3": 3,
+    "4": 1,
+    "5": 1
+   },
+   "contained": 3297,
+   "blocked": 37111,
+   "finished_held": 3277,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.09,
+    0.13
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 31,
+   "solver_ms": 31.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 10,
+    "cycle outside": 7,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 3
+   }
+  },
+  "blocks-eight K3 A++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    142,
+    1240
+   ],
+   "by_100_200_300": [
+    135,
+    142,
+    142
+   ],
+   "flow_mean": 25.7,
+   "flow_p95": 65,
+   "flow_max": 117,
+   "oldest_open": 302,
+   "backlog": [
+    10.9,
+    19.0,
+    27.6,
+    37.0,
+    45.8,
+    54.8
+   ],
+   "installs": 48,
+   "runs_with_second": 11,
+   "refuted": 0,
+   "yields": 5,
+   "staged": 50,
+   "solved_by": {
+    "pibt": 34,
+    "keeper": 14
+   },
+   "scope": {
+    "2": 19,
+    "3": 13,
+    "4": 8,
+    "5": 4,
+    "6": 2,
+    "7": 2
+   },
+   "contained": 144,
+   "blocked": 36402,
+   "finished_held": 6575,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.1,
+    0.81
+   ],
+   "worst_repeat": 5,
+   "planner_failures": 0,
+   "solver_calls": 48,
+   "solver_ms": 18.7,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 16,
+    "cycle outside": 4
+   }
+  },
+  "blocks-eight K3 D++": {
+   "runs": 20,
+   "ended": {
+    "drained": 15,
+    "frozen": 5
+   },
+   "tasks": [
+    1120,
+    1240
+   ],
+   "by_100_200_300": [
+    343,
+    658,
+    939
+   ],
+   "flow_mean": 53.0,
+   "flow_p95": 110,
+   "flow_max": 175,
+   "oldest_open": 302,
+   "backlog": [
+    7.5,
+    8.6,
+    10.2,
+    11.4,
+    13.5,
+    15.0
+   ],
+   "installs": 721,
+   "runs_with_second": 20,
+   "refuted": 14,
+   "yields": 81,
+   "staged": 537,
+   "solved_by": {
+    "pibt": 549,
+    "keeper": 172
+   },
+   "scope": {
+    "2": 395,
+    "3": 171,
+    "4": 82,
+    "5": 44,
+    "6": 17,
+    "7": 8,
+    "8": 4
+   },
+   "contained": 1387,
+   "blocked": 13940,
+   "finished_held": 1016,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.7,
+    0.82
+   ],
+   "worst_repeat": 11,
+   "planner_failures": 0,
+   "solver_calls": 721,
+   "solver_ms": 4.4,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 4,
+    "incident held: not-attempted/draining": 1
+   }
+  },
+  "blocks-eight K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1240,
+    1240
+   ],
+   "by_100_200_300": [
+    356,
+    681,
+    1007
+   ],
+   "flow_mean": 54.1,
+   "flow_p95": 120,
+   "flow_max": 202,
+   "oldest_open": 0,
+   "backlog": [
+    7.2,
+    8.2,
+    9.2,
+    10.2,
+    11.3,
+    11.8
+   ],
+   "installs": 879,
+   "runs_with_second": 20,
+   "refuted": 22,
+   "yields": 118,
+   "staged": 754,
+   "solved_by": {
+    "pibt": 652,
+    "keeper": 227
+   },
+   "scope": {
+    "2": 461,
+    "3": 215,
+    "4": 99,
+    "5": 50,
+    "6": 31,
+    "7": 15,
+    "8": 8
+   },
+   "contained": 2032,
+   "blocked": 9505,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.89,
+    0.78
+   ],
+   "worst_repeat": 14,
+   "planner_failures": 0,
+   "solver_calls": 879,
+   "solver_ms": 10.6,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "blocks-eight K3 G++": {
+   "runs": 20,
+   "ended": {
+    "drained": 17,
+    "escalated": 3
+   },
+   "tasks": [
+    1230,
+    1240
+   ],
+   "by_100_200_300": [
+    201,
+    343,
+    487
+   ],
+   "flow_mean": 263.5,
+   "flow_p95": 573,
+   "flow_max": 949,
+   "oldest_open": 789,
+   "backlog": [
+    10.8,
+    15.8,
+    21.1,
+    27.1,
+    32.5,
+    37.6
+   ],
+   "installs": 1297,
+   "runs_with_second": 20,
+   "refuted": 5,
+   "yields": 64,
+   "staged": 8264,
+   "solved_by": {
+    "keeper": 1214,
+    "pibt": 83
+   },
+   "scope": {
+    "2": 10,
+    "3": 12,
+    "4": 22,
+    "5": 25,
+    "6": 38,
+    "7": 38,
+    "8": 1152
+   },
+   "contained": 21116,
+   "blocked": 16737,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.76,
+    0.59
+   ],
+   "worst_repeat": 76,
+   "planner_failures": 0,
+   "solver_calls": 1297,
+   "solver_ms": 85.1,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-net-progress": 3
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "blocks-eight K3 D++",
+   "blocks-eight",
+   30002,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   "blocks-eight",
+   30007,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   "blocks-eight",
+   30008,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   "blocks-eight",
+   30012,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "blocks-eight K3 D++",
+   "blocks-eight",
+   30016,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "blocks-eight K3 G++",
+   "blocks-eight",
+   30004,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R1",
+      "R4",
+      "R8"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "blocks-eight K3 G++",
+   "blocks-eight",
+   30012,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R1",
+      "R5",
+      "R6",
+      "R8"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "blocks-eight K3 G++",
+   "blocks-eight",
+   30015,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R2",
+      "R3",
+      "R8"
+     ],
+     []
+    ]
+   ]
+  ]
+ ]
+}

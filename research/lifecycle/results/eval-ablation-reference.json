@@ -1,0 +1,120 @@
+{
+ "group": "ablation-reference",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "four K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    376,
+    376
+   ],
+   "by_100_200_300": [
+    193,
+    368,
+    376
+   ],
+   "flow_mean": 34.7,
+   "flow_p95": 65,
+   "flow_max": 103,
+   "oldest_open": 0,
+   "backlog": [
+    3.2,
+    4.2,
+    4.1
+   ],
+   "installs": 170,
+   "runs_with_second": 20,
+   "refuted": 4,
+   "yields": 43,
+   "staged": 46,
+   "solved_by": {
+    "pibt": 143,
+    "keeper": 27
+   },
+   "scope": {
+    "2": 146,
+    "3": 18,
+    "4": 6
+   },
+   "contained": 196,
+   "blocked": 1151,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.98,
+    0.89
+   ],
+   "worst_repeat": 4,
+   "planner_failures": 0,
+   "solver_calls": 170,
+   "solver_ms": 9.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "ring-six K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    662,
+    662
+   ],
+   "by_100_200_300": [
+    285,
+    531,
+    657
+   ],
+   "flow_mean": 60.4,
+   "flow_p95": 123,
+   "flow_max": 259,
+   "oldest_open": 0,
+   "backlog": [
+    7.2,
+    9.8,
+    12.7
+   ],
+   "installs": 448,
+   "runs_with_second": 20,
+   "refuted": 7,
+   "yields": 51,
+   "staged": 344,
+   "solved_by": {
+    "pibt": 308,
+    "keeper": 140
+   },
+   "scope": {
+    "2": 231,
+    "3": 128,
+    "4": 59,
+    "5": 24,
+    "6": 6
+   },
+   "contained": 917,
+   "blocked": 4178,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.92,
+    0.81
+   ],
+   "worst_repeat": 11,
+   "planner_failures": 0,
+   "solver_calls": 448,
+   "solver_ms": 3.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  }
+ },
+ "not_drained": []
+}

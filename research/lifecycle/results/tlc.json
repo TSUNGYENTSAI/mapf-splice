@@ -1,0 +1,860 @@
+[
+ {
+  "id": "tick/any-scope-341",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 255,
+  "depth": 20,
+  "oracle": 3,
+  "rounds": 2,
+  "seconds": 11.0
+ },
+ {
+  "id": "tick/finishes-341",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 20,
+  "depth": 20,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.6
+ },
+ {
+  "id": "tick/v0.1-freezes-341",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 8,
+  "depth": 8,
+  "oracle": 1,
+  "rounds": 3,
+  "seconds": 4.2
+ },
+ {
+  "id": "tick/any-scope-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 281,
+  "depth": 35,
+  "oracle": 3,
+  "rounds": 2,
+  "seconds": 5.1
+ },
+ {
+  "id": "tick/finishes-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 18,
+  "depth": 18,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.6
+ },
+ {
+  "id": "tick/v0.1-freezes-524",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 7,
+  "depth": 7,
+  "oracle": 1,
+  "rounds": 3,
+  "seconds": 4.2
+ },
+ {
+  "id": "tick/any-scope-611",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 433,
+  "depth": 38,
+  "oracle": 7,
+  "rounds": 4,
+  "seconds": 30.1
+ },
+ {
+  "id": "tick/finishes-611",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 18,
+  "depth": 18,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.5
+ },
+ {
+  "id": "tick/v0.1-freezes-611",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 6,
+  "depth": 6,
+  "oracle": 1,
+  "rounds": 3,
+  "seconds": 4.1
+ },
+ {
+  "id": "tick/any-scope-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 1204,
+  "depth": 24,
+  "oracle": 15,
+  "rounds": 4,
+  "seconds": 128.7
+ },
+ {
+  "id": "tick/finishes-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 23,
+  "depth": 23,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 6.9
+ },
+ {
+  "id": "tick/v0.1-freezes-900",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 7,
+  "depth": 7,
+  "oracle": 1,
+  "rounds": 3,
+  "seconds": 3.7
+ },
+ {
+  "id": "tick/any-scope-915",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 690,
+  "depth": 33,
+  "oracle": 7,
+  "rounds": 3,
+  "seconds": 30.2
+ },
+ {
+  "id": "tick/finishes-915",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 25,
+  "depth": 25,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 7.4
+ },
+ {
+  "id": "tick/v0.1-freezes-915",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 6,
+  "depth": 6,
+  "oracle": 1,
+  "rounds": 3,
+  "seconds": 3.6
+ },
+ {
+  "id": "tick/any-duration-safe-341",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 326,
+  "depth": 27,
+  "oracle": 3,
+  "rounds": 3,
+  "seconds": 15.3
+ },
+ {
+  "id": "tick/any-duration-finishes-341",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 326,
+  "depth": 27,
+  "oracle": 3,
+  "rounds": 4,
+  "seconds": 22.1
+ },
+ {
+  "id": "tick/any-duration-safe-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 473,
+  "depth": 35,
+  "oracle": 3,
+  "rounds": 3,
+  "seconds": 9.3
+ },
+ {
+  "id": "tick/any-duration-finishes-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 473,
+  "depth": 35,
+  "oracle": 3,
+  "rounds": 4,
+  "seconds": 12.4
+ },
+ {
+  "id": "tick/any-duration-safe-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 507,
+  "depth": 24,
+  "oracle": 5,
+  "rounds": 4,
+  "seconds": 30.3
+ },
+ {
+  "id": "tick/any-duration-finishes-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 507,
+  "depth": 24,
+  "oracle": 5,
+  "rounds": 5,
+  "seconds": 47.1
+ },
+ {
+  "id": "tick/endless-R1-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 21,
+  "depth": 21,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.1
+ },
+ {
+  "id": "tick/endless-R2-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 39,
+  "depth": 39,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 8.6
+ },
+ {
+  "id": "tick/endless-R3-524",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 18,
+  "depth": 18,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.0
+ },
+ {
+  "id": "tick/endless-R1-611",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 25,
+  "depth": 25,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.1
+ },
+ {
+  "id": "tick/endless-R2-611",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 42,
+  "depth": 42,
+  "oracle": 4,
+  "rounds": 6,
+  "seconds": 9.4
+ },
+ {
+  "id": "tick/endless-R3-611",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 19,
+  "depth": 19,
+  "oracle": 2,
+  "rounds": 4,
+  "seconds": 5.8
+ },
+ {
+  "id": "tick/endless-R1-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 30,
+  "depth": 30,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 6.5
+ },
+ {
+  "id": "tick/endless-R2-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 34,
+  "depth": 34,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 9.5
+ },
+ {
+  "id": "tick/endless-R3-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 28,
+  "depth": 28,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 6.8
+ },
+ {
+  "id": "tick/endless-R1-915",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 34,
+  "depth": 34,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 8.1
+ },
+ {
+  "id": "tick/endless-R2-915",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 35,
+  "depth": 35,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 7.6
+ },
+ {
+  "id": "tick/endless-R3-915",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 37,
+  "depth": 37,
+  "oracle": 4,
+  "rounds": 6,
+  "seconds": 9.8
+ },
+ {
+  "id": "tick/no-yield-starves-611",
+  "expect": "OthersEventuallyDone",
+  "ok": true,
+  "got": "OthersEventuallyDone",
+  "states": 34,
+  "depth": 34,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 7.9
+ },
+ {
+  "id": "tick/deps-freezes-900",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 7,
+  "depth": 7,
+  "oracle": 1,
+  "rounds": 3,
+  "seconds": 4.1
+ },
+ {
+  "id": "tick/deps-any-scope-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 209,
+  "depth": 21,
+  "oracle": 7,
+  "rounds": 3,
+  "seconds": 9.2
+ },
+ {
+  "id": "tick/mutant-open-scope-341",
+  "expect": "NoOrphan",
+  "ok": true,
+  "got": "NoOrphan",
+  "states": 85,
+  "depth": 8,
+  "oracle": 4,
+  "rounds": 3,
+  "seconds": 16.1
+ },
+ {
+  "id": "tick/mutant-open-scope-900",
+  "expect": "NoOrphan",
+  "ok": true,
+  "got": "NoOrphan",
+  "states": 41,
+  "depth": 7,
+  "oracle": 15,
+  "rounds": 3,
+  "seconds": 41.7
+ },
+ {
+  "id": "tick/mutant-no-quiescence-900",
+  "expect": "RunningAuthorized",
+  "ok": true,
+  "got": "RunningAuthorized",
+  "states": 5,
+  "depth": 3,
+  "oracle": 14,
+  "rounds": 2,
+  "seconds": 3.4
+ },
+ {
+  "id": "tick/mutant-ignore-deps-900",
+  "expect": "EventuallyDone",
+  "ok": true,
+  "got": "EventuallyDone",
+  "states": 19,
+  "depth": 19,
+  "oracle": 3,
+  "rounds": 5,
+  "seconds": 6.7
+ },
+ {
+  "id": "tick/probe-second-splice-900",
+  "expect": "ProbeSecondSplice",
+  "ok": true,
+  "got": "ProbeSecondSplice",
+  "states": 6,
+  "depth": 6,
+  "oracle": 1,
+  "rounds": 2,
+  "seconds": 2.3
+ },
+ {
+  "id": "tick/probe-staged-900",
+  "expect": "ProbeStaged",
+  "ok": true,
+  "got": "ProbeStaged",
+  "states": 37,
+  "depth": 7,
+  "oracle": 3,
+  "rounds": 2,
+  "seconds": 3.6
+ },
+ {
+  "id": "handoff/safe-new-tasks",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 93997,
+  "seconds": 1.7
+ },
+ {
+  "id": "handoff/safe-two-steps",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 1757769,
+  "seconds": 15.1
+ },
+ {
+  "id": "handoff/safe-disjoint",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 3172799,
+  "seconds": 29.0
+ },
+ {
+  "id": "handoff/finishes-new-tasks",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 93997,
+  "seconds": 5.6
+ },
+ {
+  "id": "handoff/finishes-two-steps",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 127753,
+  "seconds": 7.1
+ },
+ {
+  "id": "handoff/silent-solver",
+  "expect": "IncidentEnds",
+  "ok": true,
+  "got": "IncidentEnds",
+  "states": 17596,
+  "seconds": 1.6
+ },
+ {
+  "id": "handoff/silent-solver-deadline",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 17596,
+  "seconds": 2.1
+ },
+ {
+  "id": "handoff/mutant-any-report",
+  "expect": "WorkIsReal",
+  "ok": true,
+  "got": "WorkIsReal",
+  "states": 1236,
+  "seconds": 1.0
+ },
+ {
+  "id": "handoff/mutant-keep-satisfied",
+  "expect": "NoOrphan",
+  "ok": true,
+  "got": "NoOrphan",
+  "states": 13179,
+  "seconds": 1.1
+ },
+ {
+  "id": "handoff/mutant-open-scope",
+  "expect": "NoOrphan",
+  "ok": true,
+  "got": "NoOrphan",
+  "states": 1078,
+  "seconds": 0.9
+ },
+ {
+  "id": "handoff/mutant-no-quiescence",
+  "expect": "AuthorityIsCurrent",
+  "ok": true,
+  "got": "AuthorityIsCurrent",
+  "states": 151,
+  "seconds": 0.8
+ },
+ {
+  "id": "handoff/mutant-trust-solver",
+  "expect": "SpliceIsExact",
+  "ok": true,
+  "got": "SpliceIsExact",
+  "states": 206,
+  "seconds": 0.7
+ },
+ {
+  "id": "handoff/mutant-partial",
+  "expect": "SpliceIsExact",
+  "ok": true,
+  "got": "SpliceIsExact",
+  "states": 152,
+  "seconds": 0.8
+ },
+ {
+  "id": "handoff/mutant-trust-solver-place",
+  "expect": "PlanFitsPlace",
+  "ok": true,
+  "got": "PlanFitsPlace",
+  "states": 5864,
+  "seconds": 1.0
+ },
+ {
+  "id": "handoff/probe-ProbeChained",
+  "expect": "ProbeChained",
+  "ok": true,
+  "got": "ProbeChained",
+  "states": 1376,
+  "seconds": 0.9
+ },
+ {
+  "id": "handoff/probe-ProbeStaleReport",
+  "expect": "ProbeStaleReport",
+  "ok": true,
+  "got": "ProbeStaleReport",
+  "states": 2430,
+  "seconds": 0.8
+ },
+ {
+  "id": "handoff/probe-ProbeLateAnswer",
+  "expect": "ProbeLateAnswer",
+  "ok": true,
+  "got": "ProbeLateAnswer",
+  "states": 232,
+  "seconds": 0.8
+ },
+ {
+  "id": "handoff/probe-ProbeDisjoint",
+  "expect": "ProbeDisjoint",
+  "ok": true,
+  "got": "ProbeDisjoint",
+  "states": 531,
+  "seconds": 0.7
+ },
+ {
+  "id": "replay/F-1836",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 40,
+  "splices": 3,
+  "seconds": 2.3
+ },
+ {
+  "id": "replay/F-1036",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 20,
+  "splices": 3,
+  "seconds": 1.8
+ },
+ {
+  "id": "replay/F-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 23,
+  "splices": 3,
+  "seconds": 2.1
+ },
+ {
+  "id": "replay/F-121",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 33,
+  "splices": 3,
+  "seconds": 2.1
+ },
+ {
+  "id": "replay/F-2975",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 120,
+  "splices": 2,
+  "seconds": 2.4
+ },
+ {
+  "id": "replay/F-2904",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 21,
+  "splices": 2,
+  "seconds": 1.8
+ },
+ {
+  "id": "replay/F-2864",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 19,
+  "splices": 2,
+  "seconds": 2.0
+ },
+ {
+  "id": "replay/F-2844",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 25,
+  "splices": 3,
+  "seconds": 2.0
+ },
+ {
+  "id": "replay/F-2830",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 24,
+  "splices": 2,
+  "seconds": 1.7
+ },
+ {
+  "id": "replay/F-2820",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 28,
+  "splices": 2,
+  "seconds": 1.7
+ },
+ {
+  "id": "replay/F-2813",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 21,
+  "splices": 2,
+  "seconds": 1.6
+ },
+ {
+  "id": "replay/F-2782",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 15,
+  "splices": 2,
+  "seconds": 1.8
+ },
+ {
+  "id": "replay/F-2769",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 18,
+  "splices": 2,
+  "seconds": 2.1
+ },
+ {
+  "id": "replay/F-2736",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 27,
+  "splices": 2,
+  "seconds": 1.7
+ },
+ {
+  "id": "replay/F-2728",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 34,
+  "splices": 2,
+  "seconds": 1.8
+ },
+ {
+  "id": "replay/F-2705",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 25,
+  "splices": 2,
+  "seconds": 1.7
+ },
+ {
+  "id": "replay/F-2674",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 34,
+  "splices": 2,
+  "seconds": 1.8
+ },
+ {
+  "id": "replay/F-2641",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 17,
+  "splices": 2,
+  "seconds": 1.6
+ },
+ {
+  "id": "replay/F-2615",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 19,
+  "splices": 2,
+  "seconds": 1.6
+ },
+ {
+  "id": "replay/F-2581",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 120,
+  "splices": 4,
+  "seconds": 2.5
+ },
+ {
+  "id": "replay/F-2542",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 19,
+  "splices": 2,
+  "seconds": 2.3
+ },
+ {
+  "id": "replay/F-2485",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 17,
+  "splices": 2,
+  "seconds": 1.6
+ },
+ {
+  "id": "replay/F-2476",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 16,
+  "splices": 2,
+  "seconds": 1.7
+ },
+ {
+  "id": "replay/F-2417",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 35,
+  "splices": 2,
+  "seconds": 1.9
+ },
+ {
+  "id": "replay/v0.1-341",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 120,
+  "splices": 1,
+  "seconds": 2.1
+ },
+ {
+  "id": "replay/v0.1-900",
+  "expect": "",
+  "ok": true,
+  "got": "",
+  "states": 120,
+  "splices": 1,
+  "seconds": 2.0
+ },
+ {
+  "id": "replay/tampered-900",
+  "expect": "refused",
+  "ok": true,
+  "got": "refused",
+  "states": 23,
+  "splices": 3,
+  "seconds": 1.6
+ },
+ {
+  "id": "replay/mutant-ignore-deps-900",
+  "expect": "refused",
+  "ok": true,
+  "got": "refused",
+  "states": 120,
+  "splices": 3,
+  "seconds": 3.0
+ }
+]

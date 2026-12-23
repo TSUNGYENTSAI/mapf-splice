@@ -1,0 +1,371 @@
+{
+ "group": "latency",
+ "sources": {
+  "kernel.py": "b3e6e6c6e06bb2fb",
+  "solvers.py": "59f5b3785d479063",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "03996a4cb41e1dcf"
+ },
+ "table": {
+  "four K3 latency5 D++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    667,
+    667
+   ],
+   "by_100_200_300": [
+    172,
+    365,
+    534
+   ],
+   "flow_mean": 53.3,
+   "flow_p95": 97,
+   "flow_max": 192,
+   "oldest_open": 0,
+   "backlog": [
+    3.8,
+    4.8,
+    4.7,
+    5.1,
+    6.0,
+    6.7
+   ],
+   "installs": 313,
+   "runs_with_second": 20,
+   "refuted": 7,
+   "yields": 41,
+   "staged": 110,
+   "solved_by": {
+    "pibt": 254,
+    "keeper": 59
+   },
+   "scope": {
+    "2": 239,
+    "3": 63,
+    "4": 11
+   },
+   "contained": 3874,
+   "blocked": 2570,
+   "finished_held": 148,
+   "install_wait_p95": 8,
+   "bystander_moving": [
+    0.94,
+    0.94
+   ],
+   "worst_repeat": 6,
+   "planner_failures": 0,
+   "solver_calls": 313,
+   "solver_ms": 5.9,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 latency5 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 19,
+    "escalated": 1
+   },
+   "tasks": [
+    643,
+    667
+   ],
+   "by_100_200_300": [
+    170,
+    359,
+    516
+   ],
+   "flow_mean": 51.5,
+   "flow_p95": 102,
+   "flow_max": 188,
+   "oldest_open": 252,
+   "backlog": [
+    3.8,
+    4.9,
+    4.9,
+    5.5,
+    6.3,
+    7.6
+   ],
+   "installs": 322,
+   "runs_with_second": 20,
+   "refuted": 12,
+   "yields": 43,
+   "staged": 164,
+   "solved_by": {
+    "pibt": 238,
+    "keeper": 84
+   },
+   "scope": {
+    "2": 220,
+    "3": 92,
+    "4": 10
+   },
+   "contained": 4193,
+   "blocked": 2440,
+   "finished_held": 0,
+   "install_wait_p95": 8,
+   "bystander_moving": [
+    0.96,
+    0.87
+   ],
+   "worst_repeat": 26,
+   "planner_failures": 0,
+   "solver_calls": 322,
+   "solver_ms": 3.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-net-progress": 1
+   }
+  },
+  "ring-six K3 latency5 D++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 12,
+    "drained": 8
+   },
+   "tasks": [
+    723,
+    1201
+   ],
+   "by_100_200_300": [
+    186,
+    325,
+    449
+   ],
+   "flow_mean": 145.5,
+   "flow_p95": 349,
+   "flow_max": 544,
+   "oldest_open": 380,
+   "backlog": [
+    8.8,
+    14.3,
+    20.2,
+    25.6,
+    31.4,
+    37.5
+   ],
+   "installs": 473,
+   "runs_with_second": 18,
+   "refuted": 9,
+   "yields": 28,
+   "staged": 469,
+   "solved_by": {
+    "pibt": 309,
+    "keeper": 164
+   },
+   "scope": {
+    "2": 199,
+    "3": 142,
+    "4": 72,
+    "5": 42,
+    "6": 18
+   },
+   "contained": 8080,
+   "blocked": 18602,
+   "finished_held": 1768,
+   "install_wait_p95": 8,
+   "bystander_moving": [
+    0.54,
+    0.77
+   ],
+   "worst_repeat": 9,
+   "planner_failures": 0,
+   "solver_calls": 474,
+   "solver_ms": 6.6,
+   "late": 1,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 11,
+    "chain to finished incident robot": 1
+   }
+  },
+  "ring-six K3 latency5 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 19,
+    "escalated": 1
+   },
+   "tasks": [
+    1180,
+    1201
+   ],
+   "by_100_200_300": [
+    201,
+    390,
+    573
+   ],
+   "flow_mean": 173.3,
+   "flow_p95": 356,
+   "flow_max": 511,
+   "oldest_open": 617,
+   "backlog": [
+    8.4,
+    13.6,
+    18.0,
+    22.3,
+    26.9,
+    31.5
+   ],
+   "installs": 915,
+   "runs_with_second": 20,
+   "refuted": 21,
+   "yields": 45,
+   "staged": 1001,
+   "solved_by": {
+    "pibt": 567,
+    "keeper": 348
+   },
+   "scope": {
+    "2": 399,
+    "3": 243,
+    "4": 146,
+    "5": 86,
+    "6": 41
+   },
+   "contained": 15786,
+   "blocked": 11299,
+   "finished_held": 0,
+   "install_wait_p95": 8,
+   "bystander_moving": [
+    0.84,
+    0.73
+   ],
+   "worst_repeat": 27,
+   "planner_failures": 0,
+   "solver_calls": 915,
+   "solver_ms": 25.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-net-progress": 1
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "four K3 latency5 F++",
+   20002,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R1",
+      "R2",
+      "R4"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20000,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20001,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20003,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20005,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20006,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20008,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20009,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20010,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20015,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20016,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20017,
+   "frozen",
+   "chain to finished incident robot",
+   []
+  ],
+  [
+   "ring-six K3 latency5 D++",
+   20019,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "ring-six K3 latency5 F++",
+   20006,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     []
+    ]
+   ]
+  ]
+ ]
+}

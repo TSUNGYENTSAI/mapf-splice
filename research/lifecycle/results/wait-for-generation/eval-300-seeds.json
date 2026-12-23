@@ -1,0 +1,211 @@
+{
+ "group": "300-seeds",
+ "sources": {
+  "kernel.py": "b3e6e6c6e06bb2fb",
+  "solvers.py": "59f5b3785d479063",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "03996a4cb41e1dcf"
+ },
+ "table": {
+  "four K3 A": {
+   "runs": 300,
+   "ended": {
+    "frozen": 284,
+    "drained": 16
+   },
+   "tasks": [
+    614,
+    1877
+   ],
+   "by_100_200_300": [
+    614,
+    614,
+    614
+   ],
+   "flow_mean": 24.1,
+   "flow_p95": 34,
+   "flow_max": 52,
+   "oldest_open": 56,
+   "backlog": [],
+   "installs": 316,
+   "runs_with_second": 16,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 316
+   },
+   "scope": {
+    "2": 16,
+    "3": 300
+   },
+   "contained": 318,
+   "blocked": 10167,
+   "finished_held": 4615,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    0.55,
+    0.98
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 317,
+   "solver_ms": 4.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 227,
+    "chain to idle robot": 55,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 1
+   }
+  },
+  "four K3 A++": {
+   "runs": 300,
+   "ended": {
+    "frozen": 228,
+    "drained": 72
+   },
+   "tasks": [
+    687,
+    1877
+   ],
+   "by_100_200_300": [
+    687,
+    687,
+    687
+   ],
+   "flow_mean": 25.6,
+   "flow_p95": 41,
+   "flow_max": 65,
+   "oldest_open": 42,
+   "backlog": [],
+   "installs": 359,
+   "runs_with_second": 50,
+   "refuted": 0,
+   "yields": 71,
+   "staged": 19,
+   "solved_by": {
+    "pibt": 341,
+    "keeper": 18
+   },
+   "scope": {
+    "2": 58,
+    "3": 301
+   },
+   "contained": 314,
+   "blocked": 10234,
+   "finished_held": 4697,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    0.55,
+    0.99
+   ],
+   "worst_repeat": 2,
+   "planner_failures": 0,
+   "solver_calls": 359,
+   "solver_ms": 1.1,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 228
+   }
+  },
+  "four K3 D++": {
+   "runs": 300,
+   "ended": {
+    "drained": 300
+   },
+   "tasks": [
+    1877,
+    1877
+   ],
+   "by_100_200_300": [
+    1876,
+    1877,
+    1877
+   ],
+   "flow_mean": 29.9,
+   "flow_p95": 50,
+   "flow_max": 89,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 860,
+   "runs_with_second": 275,
+   "refuted": 10,
+   "yields": 334,
+   "staged": 126,
+   "solved_by": {
+    "pibt": 753,
+    "keeper": 107
+   },
+   "scope": {
+    "2": 539,
+    "3": 321
+   },
+   "contained": 541,
+   "blocked": 7349,
+   "finished_held": 46,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.99,
+    0.96
+   ],
+   "worst_repeat": 3,
+   "planner_failures": 0,
+   "solver_calls": 860,
+   "solver_ms": 1.6,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 F++": {
+   "runs": 300,
+   "ended": {
+    "drained": 300
+   },
+   "tasks": [
+    1877,
+    1877
+   ],
+   "by_100_200_300": [
+    1872,
+    1877,
+    1877
+   ],
+   "flow_mean": 30.3,
+   "flow_p95": 50,
+   "flow_max": 89,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 877,
+   "runs_with_second": 275,
+   "refuted": 14,
+   "yields": 336,
+   "staged": 129,
+   "solved_by": {
+    "pibt": 767,
+    "keeper": 110
+   },
+   "scope": {
+    "2": 557,
+    "3": 320
+   },
+   "contained": 854,
+   "blocked": 7505,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.86
+   ],
+   "worst_repeat": 3,
+   "planner_failures": 0,
+   "solver_calls": 877,
+   "solver_ms": 1.5,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  }
+ },
+ "not_drained": []
+}

@@ -1,0 +1,770 @@
+{
+ "group": "conflict-based",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "four K3 C": {
+   "runs": 40,
+   "ended": {
+    "frozen": 40
+   },
+   "tasks": [
+    274,
+    1342
+   ],
+   "by_100_200_300": [
+    222,
+    272,
+    274
+   ],
+   "flow_mean": 28.3,
+   "flow_p95": 71,
+   "flow_max": 107,
+   "oldest_open": 302,
+   "backlog": [
+    4.6,
+    8.1,
+    12.1,
+    16.8,
+    21.8,
+    26.6
+   ],
+   "installs": 43,
+   "runs_with_second": 10,
+   "refuted": 1,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 43
+   },
+   "scope": {
+    "2": 43
+   },
+   "contained": 5818,
+   "blocked": 32641,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.13,
+    0.21
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 49,
+   "solver_ms": 25.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 31,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 6,
+    "incident held: not-attempted/draining": 2
+   }
+  },
+  "four K3 C++": {
+   "runs": 40,
+   "ended": {
+    "frozen": 40
+   },
+   "tasks": [
+    348,
+    1342
+   ],
+   "by_100_200_300": [
+    278,
+    339,
+    348
+   ],
+   "flow_mean": 30.9,
+   "flow_p95": 77,
+   "flow_max": 177,
+   "oldest_open": 318,
+   "backlog": [
+    3.8,
+    6.7,
+    10.6,
+    15.2,
+    20.0,
+    24.8
+   ],
+   "installs": 135,
+   "runs_with_second": 34,
+   "refuted": 4,
+   "yields": 34,
+   "staged": 44,
+   "solved_by": {
+    "pibt": 108,
+    "keeper": 27
+   },
+   "scope": {
+    "2": 115,
+    "3": 16,
+    "4": 4
+   },
+   "contained": 20042,
+   "blocked": 14435,
+   "finished_held": 515,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.23,
+    0.81
+   ],
+   "worst_repeat": 3,
+   "planner_failures": 0,
+   "solver_calls": 135,
+   "solver_ms": 3.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "incident held: not-attempted/draining": 38,
+    "other": 1,
+    "cycle with incident robots": 1
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30000,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30001,
+   "frozen",
+   "incident held: unsupported-or-failed/confirmed-deadlock",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30002,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30003,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30004,
+   "frozen",
+   "incident held: unsupported-or-failed/confirmed-deadlock",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30005,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30006,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30007,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30008,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30009,
+   "frozen",
+   "incident held: unsupported-or-failed/confirmed-deadlock",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30010,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30011,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30012,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30013,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30014,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30015,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30016,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30017,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30018,
+   "frozen",
+   "incident held: not-attempted/unsupported",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30019,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30020,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30021,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30022,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30023,
+   "frozen",
+   "incident held: unsupported-or-failed/confirmed-deadlock",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30024,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30025,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30026,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30027,
+   "frozen",
+   "incident held: unsupported-or-failed/confirmed-deadlock",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30028,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30029,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30030,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30031,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30032,
+   "frozen",
+   "incident held: unsupported-or-failed/confirmed-deadlock",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30033,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30034,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30035,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30036,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30037,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30038,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C",
+   "compact-four-robot",
+   30039,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30000,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30001,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30002,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30003,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30004,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30005,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30006,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30007,
+   "frozen",
+   "other",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30008,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30009,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30010,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30011,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30012,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30013,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30014,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30015,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30016,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30017,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30018,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30019,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30020,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30021,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30022,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30023,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30024,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30025,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30026,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30027,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30028,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30029,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30030,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30031,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30032,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30033,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30034,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30035,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30036,
+   "frozen",
+   "cycle with incident robots",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30037,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30038,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "four K3 C++",
+   "compact-four-robot",
+   30039,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ]
+ ]
+}

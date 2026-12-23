@@ -1,0 +1,244 @@
+{
+ "group": "waiting",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "four K3 A": {
+   "runs": 16,
+   "ended": {
+    "drained": 16
+   },
+   "tasks": [
+    80,
+    80
+   ],
+   "by_100_200_300": [
+    80,
+    80,
+    80
+   ],
+   "flow_mean": 25.4,
+   "flow_p95": 34,
+   "flow_max": 36,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 16,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 16
+   },
+   "scope": {
+    "3": 16
+   },
+   "contained": 16,
+   "blocked": 196,
+   "finished_held": 56,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    1.0,
+    1.0
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 16,
+   "solver_ms": 13.6,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 D++": {
+   "runs": 16,
+   "ended": {
+    "drained": 16
+   },
+   "tasks": [
+    80,
+    80
+   ],
+   "by_100_200_300": [
+    80,
+    80,
+    80
+   ],
+   "flow_mean": 24.9,
+   "flow_p95": 32,
+   "flow_max": 32,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 16,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 2,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 16
+   },
+   "scope": {
+    "3": 16
+   },
+   "contained": 16,
+   "blocked": 208,
+   "finished_held": 0,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    1.0,
+    0.99
+   ],
+   "worst_repeat": 1,
+   "planner_failures": 0,
+   "solver_calls": 16,
+   "solver_ms": 1.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 E++": {
+   "runs": 16,
+   "ended": {
+    "drained": 16
+   },
+   "tasks": [
+    80,
+    80
+   ],
+   "by_100_200_300": [
+    80,
+    80,
+    80
+   ],
+   "flow_mean": 26.5,
+   "flow_p95": 34,
+   "flow_max": 34,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 17,
+   "runs_with_second": 1,
+   "refuted": 34,
+   "yields": 5,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 17
+   },
+   "scope": {
+    "2": 1,
+    "3": 16
+   },
+   "contained": 65,
+   "blocked": 272,
+   "finished_held": 0,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    1.0,
+    0.86
+   ],
+   "worst_repeat": 1,
+   "planner_failures": 0,
+   "solver_calls": 17,
+   "solver_ms": 1.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 F++": {
+   "runs": 16,
+   "ended": {
+    "drained": 16
+   },
+   "tasks": [
+    80,
+    80
+   ],
+   "by_100_200_300": [
+    80,
+    80,
+    80
+   ],
+   "flow_mean": 24.7,
+   "flow_p95": 32,
+   "flow_max": 32,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 16,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 16
+   },
+   "scope": {
+    "3": 16
+   },
+   "contained": 16,
+   "blocked": 196,
+   "finished_held": 0,
+   "install_wait_p95": 2,
+   "bystander_moving": [
+    1.0,
+    0.89
+   ],
+   "worst_repeat": 1,
+   "planner_failures": 0,
+   "solver_calls": 16,
+   "solver_ms": 1.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "four K3 G++": {
+   "runs": 16,
+   "ended": {
+    "drained": 16
+   },
+   "tasks": [
+    80,
+    80
+   ],
+   "by_100_200_300": [
+    80,
+    80,
+    80
+   ],
+   "flow_mean": 25.5,
+   "flow_p95": 31,
+   "flow_max": 33,
+   "oldest_open": 0,
+   "backlog": [],
+   "installs": 17,
+   "runs_with_second": 1,
+   "refuted": 0,
+   "yields": 3,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 17
+   },
+   "scope": {
+    "2": 1,
+    "4": 16
+   },
+   "contained": 64,
+   "blocked": 233,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.0,
+    0.87
+   ],
+   "worst_repeat": 1,
+   "planner_failures": 0,
+   "solver_calls": 17,
+   "solver_ms": 1.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  }
+ },
+ "not_drained": []
+}

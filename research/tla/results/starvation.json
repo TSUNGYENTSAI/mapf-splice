@@ -1,0 +1,66 @@
+{
+ "definition": "synthetic backlog, not producible by the seeded generator; completed_tick null = not completed by tick 400",
+ "runs": [
+  {
+   "round_trips": 0,
+   "r4_leaves_at_the_end": true,
+   "recovery_completed_tick": 34,
+   "external_wait_ticks": 0
+  },
+  {
+   "round_trips": 5,
+   "r4_leaves_at_the_end": true,
+   "recovery_completed_tick": 38,
+   "external_wait_ticks": 6
+  },
+  {
+   "round_trips": 10,
+   "r4_leaves_at_the_end": true,
+   "recovery_completed_tick": 53,
+   "external_wait_ticks": 21
+  },
+  {
+   "round_trips": 20,
+   "r4_leaves_at_the_end": true,
+   "recovery_completed_tick": 83,
+   "external_wait_ticks": 51
+  },
+  {
+   "round_trips": 40,
+   "r4_leaves_at_the_end": true,
+   "recovery_completed_tick": 143,
+   "external_wait_ticks": 111
+  },
+  {
+   "round_trips": 0,
+   "r4_leaves_at_the_end": false,
+   "recovery_completed_tick": 34,
+   "external_wait_ticks": 0
+  },
+  {
+   "round_trips": 5,
+   "r4_leaves_at_the_end": false,
+   "recovery_completed_tick": null,
+   "external_wait_ticks": 369
+  },
+  {
+   "round_trips": 10,
+   "r4_leaves_at_the_end": false,
+   "recovery_completed_tick": null,
+   "external_wait_ticks": 369
+  },
+  {
+   "round_trips": 20,
+   "r4_leaves_at_the_end": false,
+   "recovery_completed_tick": null,
+   "external_wait_ticks": 369
+  },
+  {
+   "round_trips": 40,
+   "r4_leaves_at_the_end": false,
+   "recovery_completed_tick": null,
+   "external_wait_ticks": 369
+  }
+ ],
+ "wall_seconds": 0.4
+}

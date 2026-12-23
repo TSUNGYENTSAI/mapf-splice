@@ -1,0 +1,177 @@
+{
+ "group": "impossible",
+ "sources": {
+  "kernel.py": "b3e6e6c6e06bb2fb",
+  "solvers.py": "59f5b3785d479063",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "03996a4cb41e1dcf"
+ },
+ "table": {
+  "no-passing K3 A": {
+   "runs": 1,
+   "ended": {
+    "frozen": 1
+   },
+   "tasks": [
+    0,
+    2
+   ],
+   "by_100_200_300": [
+    0,
+    0,
+    0
+   ],
+   "flow_mean": null,
+   "flow_p95": null,
+   "flow_max": null,
+   "oldest_open": 5,
+   "backlog": [],
+   "installs": 0,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {},
+   "scope": {},
+   "contained": 0,
+   "blocked": 7,
+   "finished_held": 0,
+   "install_wait_p95": null,
+   "bystander_moving": [
+    0.0,
+    0.3
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 0,
+   "solver_ms": 0.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 1
+   }
+  },
+  "no-passing K3 D++": {
+   "runs": 1,
+   "ended": {
+    "escalated": 1
+   },
+   "tasks": [
+    0,
+    2
+   ],
+   "by_100_200_300": [
+    0,
+    0,
+    0
+   ],
+   "flow_mean": null,
+   "flow_p95": null,
+   "flow_max": null,
+   "oldest_open": 5,
+   "backlog": [],
+   "installs": 0,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {},
+   "scope": {},
+   "contained": 2,
+   "blocked": 5,
+   "finished_held": 0,
+   "install_wait_p95": null,
+   "bystander_moving": [
+    0.0,
+    0.17
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 1,
+   "solver_calls": 1,
+   "solver_ms": 162.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "impossible": 1
+   }
+  },
+  "no-passing K3 F++": {
+   "runs": 1,
+   "ended": {
+    "escalated": 1
+   },
+   "tasks": [
+    0,
+    2
+   ],
+   "by_100_200_300": [
+    0,
+    0,
+    0
+   ],
+   "flow_mean": null,
+   "flow_p95": null,
+   "flow_max": null,
+   "oldest_open": 5,
+   "backlog": [],
+   "installs": 0,
+   "runs_with_second": 0,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {},
+   "scope": {},
+   "contained": 2,
+   "blocked": 5,
+   "finished_held": 0,
+   "install_wait_p95": null,
+   "bystander_moving": [
+    0.0,
+    0.17
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 1,
+   "solver_calls": 1,
+   "solver_ms": 4.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "impossible": 1
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "no-passing K3 D++",
+   20000,
+   "escalated",
+   "impossible",
+   [
+    [
+     "impossible",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "no-passing K3 F++",
+   20000,
+   "escalated",
+   "impossible",
+   [
+    [
+     "impossible",
+     [
+      "R1",
+      "R2"
+     ],
+     []
+    ]
+   ]
+  ]
+ ]
+}

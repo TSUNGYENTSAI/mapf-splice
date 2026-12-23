@@ -1,0 +1,368 @@
+{
+ "group": "map-comb",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "comb K3 A": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    67,
+    1163
+   ],
+   "by_100_200_300": [
+    66,
+    67,
+    67
+   ],
+   "flow_mean": 14.0,
+   "flow_p95": 39,
+   "flow_max": 53,
+   "oldest_open": 302,
+   "backlog": [
+    9.6,
+    18.5,
+    27.4,
+    36.8,
+    45.6,
+    54.7
+   ],
+   "installs": 8,
+   "runs_with_second": 1,
+   "refuted": 1,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 8
+   },
+   "scope": {
+    "2": 6,
+    "3": 2
+   },
+   "contained": 3735,
+   "blocked": 16914,
+   "finished_held": 2279,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.02,
+    0.08
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 12,
+   "solver_ms": 56.1,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 9,
+    "cycle with incident robots": 6,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 4
+   }
+  },
+  "comb K3 A++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 20
+   },
+   "tasks": [
+    164,
+    1163
+   ],
+   "by_100_200_300": [
+    153,
+    164,
+    164
+   ],
+   "flow_mean": 25.4,
+   "flow_p95": 49,
+   "flow_max": 72,
+   "oldest_open": 302,
+   "backlog": [
+    7.5,
+    14.2,
+    22.6,
+    31.9,
+    40.8,
+    49.9
+   ],
+   "installs": 64,
+   "runs_with_second": 13,
+   "refuted": 5,
+   "yields": 3,
+   "staged": 43,
+   "solved_by": {
+    "keeper": 19,
+    "pibt": 45
+   },
+   "scope": {
+    "2": 33,
+    "3": 14,
+    "4": 17
+   },
+   "contained": 132,
+   "blocked": 15564,
+   "finished_held": 5357,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.08,
+    0.71
+   ],
+   "worst_repeat": 3,
+   "planner_failures": 0,
+   "solver_calls": 64,
+   "solver_ms": 9.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 18,
+    "cycle outside": 1,
+    "chain to finished incident robot": 1
+   }
+  },
+  "comb K3 D++": {
+   "runs": 20,
+   "ended": {
+    "frozen": 8,
+    "drained": 12
+   },
+   "tasks": [
+    940,
+    1163
+   ],
+   "by_100_200_300": [
+    253,
+    488,
+    683
+   ],
+   "flow_mean": 83.3,
+   "flow_p95": 175,
+   "flow_max": 241,
+   "oldest_open": 241,
+   "backlog": [
+    5.8,
+    9.2,
+    12.3,
+    15.8,
+    19.6,
+    24.1
+   ],
+   "installs": 515,
+   "runs_with_second": 20,
+   "refuted": 20,
+   "yields": 19,
+   "staged": 491,
+   "solved_by": {
+    "keeper": 216,
+    "pibt": 299
+   },
+   "scope": {
+    "2": 189,
+    "3": 156,
+    "4": 170
+   },
+   "contained": 2003,
+   "blocked": 9240,
+   "finished_held": 1339,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.68,
+    0.69
+   ],
+   "worst_repeat": 7,
+   "planner_failures": 0,
+   "solver_calls": 515,
+   "solver_ms": 2.3,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 4,
+    "incident held: not-attempted/draining": 2,
+    "chain to finished incident robot": 2
+   }
+  },
+  "comb K3 F++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1163,
+    1163
+   ],
+   "by_100_200_300": [
+    259,
+    516,
+    758
+   ],
+   "flow_mean": 92.0,
+   "flow_p95": 190,
+   "flow_max": 284,
+   "oldest_open": 0,
+   "backlog": [
+    5.8,
+    9.1,
+    11.4,
+    14.4,
+    17.2,
+    20.2
+   ],
+   "installs": 675,
+   "runs_with_second": 20,
+   "refuted": 25,
+   "yields": 28,
+   "staged": 622,
+   "solved_by": {
+    "keeper": 282,
+    "pibt": 393
+   },
+   "scope": {
+    "2": 246,
+    "3": 228,
+    "4": 201
+   },
+   "contained": 1639,
+   "blocked": 9966,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.84,
+    0.66
+   ],
+   "worst_repeat": 8,
+   "planner_failures": 0,
+   "solver_calls": 675,
+   "solver_ms": 2.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "comb K3 G++": {
+   "runs": 20,
+   "ended": {
+    "drained": 20
+   },
+   "tasks": [
+    1163,
+    1163
+   ],
+   "by_100_200_300": [
+    228,
+    446,
+    634
+   ],
+   "flow_mean": 133.5,
+   "flow_p95": 275,
+   "flow_max": 339,
+   "oldest_open": 0,
+   "backlog": [
+    6.8,
+    10.4,
+    14.2,
+    17.9,
+    21.9,
+    26.4
+   ],
+   "installs": 640,
+   "runs_with_second": 20,
+   "refuted": 8,
+   "yields": 29,
+   "staged": 1112,
+   "solved_by": {
+    "keeper": 384,
+    "pibt": 256
+   },
+   "scope": {
+    "2": 17,
+    "3": 27,
+    "4": 596
+   },
+   "contained": 4915,
+   "blocked": 10531,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    1.0,
+    0.63
+   ],
+   "worst_repeat": 7,
+   "planner_failures": 0,
+   "solver_calls": 640,
+   "solver_ms": 4.4,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  }
+ },
+ "not_drained": [
+  [
+   "comb K3 D++",
+   "comb",
+   30000,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30001,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30004,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30007,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30008,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30009,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30010,
+   "frozen",
+   "chain to finished incident robot",
+   []
+  ],
+  [
+   "comb K3 D++",
+   "comb",
+   30016,
+   "frozen",
+   "chain to finished incident robot",
+   []
+  ]
+ ]
+}

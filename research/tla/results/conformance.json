@@ -1,0 +1,530 @@
+{
+ "definition": "real incidents projected onto SharedTraffic and replayed by TLC; at most 400 aligned states each",
+ "runs_without_such_incident": 65,
+ "incidents": 33,
+ "accepted": 33,
+ "aligned_states": 7215,
+ "completed_after_external_wait": 2,
+ "rows": [
+  {
+   "seed": 2,
+   "K": 3,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 73,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 2,
+   "K": 3,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R3",
+    "R4"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 73,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 2,
+   "K": 4,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 74,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 2,
+   "K": 4,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 68,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 2,
+   "K": 5,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 74,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 2,
+   "K": 5,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 72,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 4,
+   "K": 3,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 79,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 79
+  },
+  {
+   "seed": 4,
+   "K": 3,
+   "delays": false,
+   "incident": 2,
+   "participants": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "states": 104,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 104
+  },
+  {
+   "seed": 4,
+   "K": 3,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R3",
+    "R4"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 76,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 4,
+   "K": 4,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 79,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 79
+  },
+  {
+   "seed": 4,
+   "K": 4,
+   "delays": false,
+   "incident": 2,
+   "participants": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "states": 104,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 104
+  },
+  {
+   "seed": 4,
+   "K": 4,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 154,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 154
+  },
+  {
+   "seed": 4,
+   "K": 5,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 79,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 79
+  },
+  {
+   "seed": 4,
+   "K": 5,
+   "delays": false,
+   "incident": 2,
+   "participants": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "states": 104,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 104
+  },
+  {
+   "seed": 4,
+   "K": 5,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 154,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 154
+  },
+  {
+   "seed": 6,
+   "K": 3,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 72,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 6,
+   "K": 3,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R3",
+    "R4"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 80,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 6,
+   "K": 4,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 73,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 6,
+   "K": 4,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R3",
+    "R4"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 80,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 6,
+   "K": 5,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 74,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 7,
+   "K": 3,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2"
+   ],
+   "states": 89,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 89
+  },
+  {
+   "seed": 7,
+   "K": 4,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2"
+   ],
+   "states": 89,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 89
+  },
+  {
+   "seed": 7,
+   "K": 5,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2"
+   ],
+   "states": 89,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 89
+  },
+  {
+   "seed": 8,
+   "K": 3,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 79,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 79
+  },
+  {
+   "seed": 8,
+   "K": 3,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R3",
+    "R4"
+   ],
+   "states": 400,
+   "final": "EXECUTING",
+   "external_wait_ticks": 74,
+   "accepted": true,
+   "matched": 400
+  },
+  {
+   "seed": 8,
+   "K": 4,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 79,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 79
+  },
+  {
+   "seed": 8,
+   "K": 4,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 114,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 114
+  },
+  {
+   "seed": 8,
+   "K": 4,
+   "delays": true,
+   "incident": 2,
+   "participants": [
+    "R1",
+    "R2"
+   ],
+   "states": 119,
+   "final": "COMPLETED",
+   "external_wait_ticks": 4,
+   "accepted": true,
+   "matched": 119
+  },
+  {
+   "seed": 8,
+   "K": 5,
+   "delays": false,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 79,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 79
+  },
+  {
+   "seed": 8,
+   "K": 5,
+   "delays": true,
+   "incident": 1,
+   "participants": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "states": 114,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 114
+  },
+  {
+   "seed": 8,
+   "K": 5,
+   "delays": true,
+   "incident": 2,
+   "participants": [
+    "R1",
+    "R3"
+   ],
+   "states": 144,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 144
+  },
+  {
+   "seed": 1043,
+   "K": 3,
+   "delays": false,
+   "incident": 2,
+   "participants": [
+    "R1",
+    "R3"
+   ],
+   "states": 44,
+   "final": "COMPLETED",
+   "external_wait_ticks": 0,
+   "accepted": true,
+   "matched": 44
+  },
+  {
+   "seed": 1043,
+   "K": 3,
+   "delays": false,
+   "incident": 3,
+   "participants": [
+    "R2",
+    "R3"
+   ],
+   "states": 119,
+   "final": "COMPLETED",
+   "external_wait_ticks": 7,
+   "accepted": true,
+   "matched": 119
+  }
+ ],
+ "wall_seconds": 27.4
+}

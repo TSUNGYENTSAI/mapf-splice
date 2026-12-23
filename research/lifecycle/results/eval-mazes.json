@@ -1,0 +1,478 @@
+{
+ "group": "mazes",
+ "sources": {
+  "kernel.py": "059d8ff029c740c1",
+  "solvers.py": "4b90ad1d127b7ed4",
+  "adapter.py": "1df0b10dbe463426",
+  "runner.py": "de11e6a16d541788"
+ },
+ "table": {
+  "mazes K3 A": {
+   "runs": 60,
+   "ended": {
+    "frozen": 60
+   },
+   "tasks": [
+    220,
+    1890
+   ],
+   "by_100_200_300": [
+    200,
+    214,
+    217
+   ],
+   "flow_mean": 23.0,
+   "flow_p95": 86,
+   "flow_max": 302,
+   "oldest_open": 427,
+   "backlog": [
+    10.0,
+    18.8,
+    27.8
+   ],
+   "installs": 19,
+   "runs_with_second": 3,
+   "refuted": 0,
+   "yields": 0,
+   "staged": 0,
+   "solved_by": {
+    "pibt": 19
+   },
+   "scope": {
+    "2": 16,
+    "3": 3
+   },
+   "contained": 3231,
+   "blocked": 33772,
+   "finished_held": 178,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.06,
+    0.1
+   ],
+   "worst_repeat": 0,
+   "planner_failures": 0,
+   "solver_calls": 25,
+   "solver_ms": 43.8,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 43,
+    "cycle with incident robots": 7,
+    "incident held: unsupported-or-failed/confirmed-deadlock": 6
+   }
+  },
+  "mazes K3 A++": {
+   "runs": 60,
+   "ended": {
+    "frozen": 60
+   },
+   "tasks": [
+    429,
+    1890
+   ],
+   "by_100_200_300": [
+    382,
+    423,
+    429
+   ],
+   "flow_mean": 25.3,
+   "flow_p95": 87,
+   "flow_max": 143,
+   "oldest_open": 152,
+   "backlog": [
+    8.2,
+    15.8,
+    24.5
+   ],
+   "installs": 186,
+   "runs_with_second": 35,
+   "refuted": 8,
+   "yields": 69,
+   "staged": 134,
+   "solved_by": {
+    "pibt": 130,
+    "keeper": 56
+   },
+   "scope": {
+    "2": 98,
+    "3": 69,
+    "4": 8,
+    "5": 8,
+    "6": 3
+   },
+   "contained": 314,
+   "blocked": 26445,
+   "finished_held": 5351,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.11,
+    0.73
+   ],
+   "worst_repeat": 5,
+   "planner_failures": 0,
+   "solver_calls": 186,
+   "solver_ms": 2.3,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle with incident robots": 54,
+    "cycle outside": 6
+   }
+  },
+  "mazes K3 D++": {
+   "runs": 60,
+   "ended": {
+    "drained": 40,
+    "frozen": 20
+   },
+   "tasks": [
+    1507,
+    1890
+   ],
+   "by_100_200_300": [
+    653,
+    1124,
+    1378
+   ],
+   "flow_mean": 84.2,
+   "flow_p95": 248,
+   "flow_max": 747,
+   "oldest_open": 519,
+   "backlog": [
+    7.0,
+    11.3,
+    16.7
+   ],
+   "installs": 1002,
+   "runs_with_second": 59,
+   "refuted": 25,
+   "yields": 187,
+   "staged": 1284,
+   "solved_by": {
+    "pibt": 555,
+    "keeper": 447
+   },
+   "scope": {
+    "2": 376,
+    "3": 325,
+    "4": 153,
+    "5": 101,
+    "6": 47
+   },
+   "contained": 2425,
+   "blocked": 19433,
+   "finished_held": 3568,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.49,
+    0.74
+   ],
+   "worst_repeat": 26,
+   "planner_failures": 0,
+   "solver_calls": 1002,
+   "solver_ms": 6.0,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "cycle outside": 16,
+    "other": 3,
+    "incident held: not-attempted/draining": 1
+   }
+  },
+  "mazes K3 F++": {
+   "runs": 60,
+   "ended": {
+    "drained": 60
+   },
+   "tasks": [
+    1890,
+    1890
+   ],
+   "by_100_200_300": [
+    730,
+    1365,
+    1690
+   ],
+   "flow_mean": 87.8,
+   "flow_p95": 289,
+   "flow_max": 715,
+   "oldest_open": 0,
+   "backlog": [
+    6.7,
+    10.1,
+    13.6
+   ],
+   "installs": 1396,
+   "runs_with_second": 60,
+   "refuted": 31,
+   "yields": 267,
+   "staged": 1848,
+   "solved_by": {
+    "pibt": 792,
+    "keeper": 604
+   },
+   "scope": {
+    "2": 525,
+    "3": 391,
+    "4": 220,
+    "5": 150,
+    "6": 110
+   },
+   "contained": 3384,
+   "blocked": 18088,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.84,
+    0.7
+   ],
+   "worst_repeat": 16,
+   "planner_failures": 0,
+   "solver_calls": 1396,
+   "solver_ms": 8.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {}
+  },
+  "mazes K3 G++": {
+   "runs": 60,
+   "ended": {
+    "drained": 59,
+    "escalated": 1
+   },
+   "tasks": [
+    1886,
+    1890
+   ],
+   "by_100_200_300": [
+    625,
+    1154,
+    1578
+   ],
+   "flow_mean": 112.3,
+   "flow_p95": 320,
+   "flow_max": 741,
+   "oldest_open": 449,
+   "backlog": [
+    7.1,
+    11.8,
+    16.2
+   ],
+   "installs": 1385,
+   "runs_with_second": 60,
+   "refuted": 12,
+   "yields": 231,
+   "staged": 4031,
+   "solved_by": {
+    "pibt": 340,
+    "keeper": 1045
+   },
+   "scope": {
+    "2": 32,
+    "3": 310,
+    "4": 319,
+    "5": 323,
+    "6": 401
+   },
+   "contained": 11781,
+   "blocked": 19046,
+   "finished_held": 0,
+   "install_wait_p95": 3,
+   "bystander_moving": [
+    0.36,
+    0.66
+   ],
+   "worst_repeat": 37,
+   "planner_failures": 0,
+   "solver_calls": 1385,
+   "solver_ms": 37.2,
+   "late": 0,
+   "stale_reports": 0,
+   "why": {
+    "no-net-progress": 1
+   }
+  }
+ },
+ "not_drained": [
+  [
+   "mazes K3 D++",
+   "maze-30001",
+   30001,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30002",
+   30002,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30008",
+   30008,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30012",
+   30012,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30014",
+   30014,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30019",
+   30019,
+   "frozen",
+   "incident held: not-attempted/draining",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30025",
+   30025,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30026",
+   30026,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30029",
+   30029,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30030",
+   30030,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30031",
+   30031,
+   "frozen",
+   "other",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30035",
+   30035,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30036",
+   30036,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30040",
+   30040,
+   "frozen",
+   "other",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30043",
+   30043,
+   "frozen",
+   "other",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30045",
+   30045,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30048",
+   30048,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30050",
+   30050,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30056",
+   30056,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 D++",
+   "maze-30057",
+   30057,
+   "frozen",
+   "cycle outside",
+   []
+  ],
+  [
+   "mazes K3 G++",
+   "maze-30047",
+   30047,
+   "escalated",
+   "no-net-progress",
+   [
+    [
+     "no-net-progress",
+     [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     []
+    ]
+   ]
+  ]
+ ]
+}
