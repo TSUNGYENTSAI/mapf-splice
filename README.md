@@ -19,12 +19,13 @@ independent routing plus rolling traffic authority. MAPF is invoked only as a
 bounded intervention for a confirmed local deadlock.
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-b-local-recovery.gif" width="100%" alt="R1 through R3 enter local recovery while active non-participant R4 keeps its existing plan">
+  <img src="docs/assets/story-media/v0.2/story-b-local-recovery.gif" width="100%" alt="R1 through R3 enter local recovery while R4 keeps working outside the group">
 </p>
 
 > **The central claim:** R1–R3 can enter a coordinated recovery transaction
-> while R4 remains active, keeps its current plan generation, and continues to
-> arbitrate traffic through the same global occupancy and reservation authority.
+> while R4 finishes its task, takes the next one, and keeps arbitrating traffic
+> through the same global occupancy and reservation authority. The incident is over
+> as soon as the new plans are published, so the next one can be handled at once.
 
 ## The operational scenario
 
@@ -222,15 +223,15 @@ uv sync --frozen
 
 ### Quick start
 
-Serve the Web Inspector over the canonical v0.1 corpus:
+Serve the Web Inspector over the canonical corpus:
 
 ```bash
 uv run mapf-splice-inspect --lifelong-cases validation/lifelong
 ```
 
 The command prints `MAPF Splice Inspector: http://127.0.0.1:8765` and opens that
-page in your browser. It loads an eight-case catalog and plays the six Story
-Displays (A–F), backed by canonical replays from the same deterministic kernel
+page in your browser. It loads a nine-case catalog and plays the seven Story
+Displays (A–G), backed by canonical replays from the same deterministic kernel
 the tests exercise. Add `--no-open` to serve without launching a browser, or
 `--port <n>` to change the port.
 
@@ -271,7 +272,7 @@ Each story display presents three synchronized views:
   transactions, or lifecycle state.
 - **Lifecycle view** — the exact recorded stage or checkpoint currently shown.
 
-The six stories below are ordered by the runtime argument rather than by their
+The seven stories below are ordered by the runtime argument rather than by their
 letter labels.
 
 ## Executable design evidence
@@ -282,15 +283,15 @@ letter labels.
 incident while an unrelated robot remains active?
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-b-local-recovery.gif" width="100%" alt="Local recovery of R1 through R3 while R4 remains outside the participant set">
+  <img src="docs/assets/story-media/v0.2/story-b-local-recovery.gif" width="100%" alt="Local recovery of R1 through R3 while R4 remains outside the participant set">
 </p>
 
 **What to inspect**
 
 - R1–R3 become the affected scope and drain their existing authority.
-- R4 stays outside the participant set and retains its exact plan generation.
+- R4 stays outside the participant set; the splice leaves its plan untouched.
+- R4 keeps working: it delivers at T20 and is on its way to the next pickup at T21.
 - R4 still participates in global occupancy and reservation arbitration.
-- The replay retains all 82 emitted runtime items from T12 through T34.
 
 This is the core fleet-level decision: **coordinate locally without pretending
 the rest of the fleet disappeared.**
@@ -301,7 +302,7 @@ the rest of the fleet disappeared.**
 hard deadlock?
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-c-detect-contain-confirm.gif" width="100%" alt="Prospective dependency graph changes into a confirmed wait-for graph after containment and drain">
+  <img src="docs/assets/story-media/v0.2/story-c-detect-contain-confirm.gif" width="100%" alt="Prospective dependency graph changes into a confirmed wait-for graph after containment and drain">
 </p>
 
 **What to inspect**
@@ -321,7 +322,7 @@ look; current authority decides whether recovery is justified.**
 asynchronous executor?
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-a-paths-to-actions.gif" width="100%" alt="Synchronized MAPF paths are compiled into actions and explicit cross-robot precedence">
+  <img src="docs/assets/story-media/v0.2/story-a-paths-to-actions.gif" width="100%" alt="Synchronized MAPF paths are compiled into actions and explicit cross-robot precedence">
 </p>
 
 **What to inspect**
@@ -340,7 +341,7 @@ contract.
 half-installed recovery?
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-d-atomic-splice.gif" width="100%" alt="R1 through R3 change plan generations in one atomic publication while R4 remains unchanged">
+  <img src="docs/assets/story-media/v0.2/story-d-atomic-splice.gif" width="100%" alt="R1 through R3 change plan generations in one atomic publication while R4 remains unchanged">
 </p>
 
 **What to inspect**
@@ -359,7 +360,7 @@ This is optimistic concurrency control applied to live multi-robot plans.
 amounts of time?
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-e-asynchronous-adg.gif" width="100%" alt="R1 waits while predecessor R2 is running and starts only after the ADG dependency completes">
+  <img src="docs/assets/story-media/v0.2/story-e-asynchronous-adg.gif" width="100%" alt="R1 waits while predecessor R2 is running and starts only after the ADG dependency completes">
 </p>
 
 **What to inspect**
@@ -378,7 +379,7 @@ timed.
 demo stop once the robots escape the first incident?
 
 <p align="center">
-  <img src="docs/assets/story-media/v0.1/story-f-lifelong-operation.gif" width="100%" alt="The fleet recovers, resumes work, redispatches, encounters another incident, and drains cleanly">
+  <img src="docs/assets/story-media/v0.2/story-f-lifelong-operation.gif" width="100%" alt="The fleet recovers, resumes work, redispatches, encounters another incident, and drains cleanly">
 </p>
 
 **What to inspect**
@@ -391,6 +392,26 @@ demo stop once the robots escape the first incident?
 
 Recovery is therefore a bounded control episode inside the task lifecycle, not
 a special terminal mode.
+
+### Story G — Recover Again Before Anyone Arrives
+
+**Question:** What happens if another deadlock forms while the robots of the last
+recovery are still on their way?
+
+<p align="center">
+  <img src="docs/assets/story-media/v0.2/story-g-successive-recoveries.gif" width="100%" alt="R1 meets R4 head-on while the first recovery is still being driven, a second splice separates them, and an idle robot makes room at the end">
+</p>
+
+**What to inspect**
+
+- R1–R3 get new plans at T18. The incident is closed in the same tick.
+- R1 and R4 meet head-on; R2 and R3 are still driving on their plans from T18.
+- The second splice at T29 replaces the plans of R1 and R4 only. The first arrival
+  is at T32.
+- At the end R1 is idle on the cell that R4 has to reach, and is sent one cell aside.
+
+Version 0.1.0 kept the first incident open until R1–R3 had arrived. In this run it
+stopped for good after T33, with R1 and R4 facing each other.
 
 ## Responsibility boundaries
 
@@ -452,17 +473,17 @@ uv run python tools/story_media/capture_story_media.py --all
 uv run python tools/story_media/capture_story_media.py --verify-only
 ```
 
-The [media freeze manifest](docs/assets/story-media/v0.1/media-freeze.json)
+The [media freeze manifest](docs/assets/story-media/v0.2/media-freeze.json)
 binds each asset to its source commit, replay SHA-256, first and terminal
 checkpoints, emitted-item sequence, viewport, tool versions, timing, and output
-hashes. The files show the 0.1.0 kernel; check out that commit to regenerate them.
+hashes.
 
 ## Scope and non-goals
 
-MAPF Splice v0.1 is an executable reference architecture and validation corpus,
+MAPF Splice is an executable reference architecture and validation corpus,
 not a deployable fleet-management product.
 
-**Modeled in v0.1**
+**Modeled**
 
 - point robots on a discrete warehouse grid;
 - deterministic pickup-and-delivery task lifecycles;
@@ -474,7 +495,7 @@ not a deployable fleet-management product.
 - versioned, atomic multi-robot plan replacement;
 - deterministic replay and an offline Inspector.
 
-**Deliberately outside v0.1**
+**Deliberately outside the scope**
 
 - robot footprints, swept volume, and heterogeneous kinematics;
 - physical braking enforcement or hardware safety certification;

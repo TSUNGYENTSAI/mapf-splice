@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import threading
@@ -390,8 +391,9 @@ def verify(output: Path) -> None:
         if story_id == "F" and record["montage_gap_count"] != 5:
             raise SystemExit("Story F must contain five montage gaps")
     readme = (ROOT / "README.md").read_text()
-    for link in __import__("re").findall(r"!\[[^]]*\]\(([^)]+)\)", readme):
-        if not (ROOT / link).exists():
+    for link in re.findall(r'!\[[^]]*\]\(([^)]+)\)|<img src="([^"]+)"', readme):
+        link = "".join(link)
+        if not link.startswith("https://") and not (ROOT / link).exists():
             raise SystemExit(f"broken README image link: {link}")
 
 
